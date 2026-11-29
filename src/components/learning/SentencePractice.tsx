@@ -42,9 +42,9 @@ export default function SentencePractice({
     );
   return (
     <section aria-label="Өгүүлбэрээр үг сурах" className="p-4 md:p-5">
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
         <p className="text-xs text-slate-400">Үг дээр дараад утгыг нь үзээрэй.</p>
-        <div className="flex items-center gap-2 text-xs text-slate-500">
+        <div className="ml-auto flex items-center gap-2 text-xs text-slate-500">
           <button
             type="button"
             aria-label="Өмнөх өгүүлбэр"

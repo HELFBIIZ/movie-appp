@@ -15,6 +15,7 @@ type Props = {
   source: LearningSource;
   onSource: (source: LearningSource) => void;
   movieContext?: MoviePlayerContext;
+  sidebar?: boolean;
 };
 export default function LearningDock({
   movieId,
@@ -22,21 +23,24 @@ export default function LearningDock({
   source,
   onSource,
   movieContext,
+  sidebar = false,
 }: Props) {
   const controller = useLearningController(movieId, source, movieContext);
   const { lesson, videoRef, setTime, setReady } = controller;
   return (
     <section
       aria-label="SceneChain Learning Dock"
-      className="my-5 overflow-hidden rounded-2xl border border-white/10 bg-slate-950"
+      className={`overflow-hidden rounded-2xl border border-white/10 bg-slate-950 ${sidebar ? 'lg:flex lg:max-h-[calc(100dvh-6rem)] lg:flex-col' : 'my-5'}`}
     >
-      <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
+      <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3">
         <h2 className="font-semibold">Киногоор үг суръя</h2>
         <Link href="/learning" className="text-xs text-amber-200">
           Миний ахиц →
         </Link>
       </div>
-      <div className="p-3 md:p-4">
+      <div
+        className={`p-3 md:p-4 ${sidebar ? 'min-h-0 lg:overflow-y-auto lg:overscroll-contain' : ''}`}
+      >
         <details
           open={source === 'local' && !lesson.videoUrl ? true : undefined}
           className="mb-3 text-sm"

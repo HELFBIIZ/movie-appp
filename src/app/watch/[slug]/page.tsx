@@ -155,7 +155,9 @@ function WatchMovie({ slug }: { slug: string }) {
     <main className="min-h-screen bg-slate-950 text-white page-enter">
       <Header />
 
-      <div className="mx-auto max-w-6xl px-4 py-8">
+      <div
+        className={`mx-auto px-4 py-8 ${learning && showMoviePlayer ? 'max-w-[1600px]' : 'max-w-6xl'}`}
+      >
         <Link
           href={`/movie/${movie.slug}`}
           className="mb-6 inline-block text-sm text-[#c9a227] transition-all hover:text-amber-300 hover:-translate-x-1"
@@ -183,91 +185,106 @@ function WatchMovie({ slug }: { slug: string }) {
           }}
         />
 
-        <WatchAccessGate
-          showMoviePlayer={showMoviePlayer}
-          gate={gate}
-          returnTo={`/watch/${slug}${learning ? '?learn=1' : ''}`}
-        />
-
-        {gate.status === 'allowed' && (
-          <>
-            <MoviePlayer
+        <div
+          className={
+            learning && showMoviePlayer
+              ? 'grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_24rem]'
+              : 'min-w-0'
+          }
+        >
+          <div className="min-w-0">
+            <WatchAccessGate
               showMoviePlayer={showMoviePlayer}
-              movie={movie}
-              source={source}
-              season={season}
-              episode={episode}
-              isTV={isTV}
-              subtitleUrl={subtitleUrl}
-              subtitleLabel={subtitleLabel}
-              setSource={setSource}
-              visibleTabs={visibleTabs}
-              activeEmbed={activeEmbed}
-              xp={gate.xp}
-              movieIframeRef={movieIframeRef}
-              nativeVideoRef={handleNativeVideo}
-              onPlayerFailure={handlePlayerFailure}
-              onProgress={handleProgress}
+              gate={gate}
+              returnTo={`/watch/${slug}${learning ? '?learn=1' : ''}`}
             />
 
-            {showMoviePlayer && (
-              <div id="watch-subtitle-panel" className="mt-4">
-                <SubtitlePanel
-                  tmdbId={movie.tmdbId}
-                  isTV={isTV}
+            {gate.status === 'allowed' && (
+              <>
+                <MoviePlayer
+                  showMoviePlayer={showMoviePlayer}
+                  movie={movie}
+                  source={source}
                   season={season}
                   episode={episode}
-                  title={movie.title}
-                  year={movie.year}
-                  slug={movie.slug}
-                  onSubtitleChange={handleSubtitleChange}
+                  isTV={isTV}
+                  subtitleUrl={subtitleUrl}
+                  subtitleLabel={subtitleLabel}
+                  setSource={setSource}
+                  visibleTabs={visibleTabs}
+                  activeEmbed={activeEmbed}
+                  xp={gate.xp}
+                  movieIframeRef={movieIframeRef}
+                  nativeVideoRef={handleNativeVideo}
+                  onPlayerFailure={handlePlayerFailure}
+                  onProgress={handleProgress}
                 />
-              </div>
+
+                {showMoviePlayer && (
+                  <div id="watch-subtitle-panel" className="mt-4">
+                    <SubtitlePanel
+                      tmdbId={movie.tmdbId}
+                      isTV={isTV}
+                      season={season}
+                      episode={episode}
+                      title={movie.title}
+                      year={movie.year}
+                      slug={movie.slug}
+                      onSubtitleChange={handleSubtitleChange}
+                    />
+                  </div>
+                )}
+
+                <EpisodeSelector
+                  isTV={isTV}
+                  totalEpisodes={totalEpisodes}
+                  totalSeasons={totalSeasons}
+                  season={season}
+                  episode={episode}
+                  setSeason={setSeason}
+                  setEpisode={setEpisode}
+                />
+              </>
             )}
-
-            <EpisodeSelector
-              isTV={isTV}
-              totalEpisodes={totalEpisodes}
-              totalSeasons={totalSeasons}
-              season={season}
-              episode={episode}
-              setSeason={setSeason}
-              setEpisode={setEpisode}
-            />
-
+          </div>
+          {learning && (
+            <aside className={showMoviePlayer ? 'min-w-0 lg:sticky lg:top-20' : 'min-w-0'}>
+              <LearningDock
+                key={subSlug}
+                movieId={slug}
+                movieTitle={movie.title}
+                source={learningSource}
+                onSource={setLearningSource}
+                sidebar={showMoviePlayer}
+                movieContext={{
+                  tmdbId: movie.tmdbId,
+                  provider: source,
+                  allowed: gate.status === 'allowed' && showMoviePlayer,
+                  iframeRef: movieIframeRef,
+                  nativeVideoNode,
+                  onSelectProvider: setSource,
+                  englishSubtitleUrl: subtitleLabel === 'English' ? subtitleUrl : undefined,
+                  mongolianSubtitleUrl: subtitleLabel === 'Mongolian' ? subtitleUrl : undefined,
+                  subtitleSelectionSource,
+                  mediaType: isTV ? 'tv' : 'movie',
+                  season,
+                  episode,
+                  subtitleKey: subSlug,
+                }}
+              />
+            </aside>
+          )}
+        </div>
+        {gate.status === 'allowed' && (
+          <>
             <details className="mt-6 text-sm text-slate-400">
               <summary className="w-fit cursor-pointer">
                 {isTV ? 'Цувралын тухай' : 'Киноны тухай'}
               </summary>
               <p className="mt-3 leading-6">{movie.plot}</p>
             </details>
-
             <MovieComments slug={movie.slug} title={movie.title} />
           </>
-        )}
-        {learning && (
-          <LearningDock
-            key={subSlug}
-            movieId={slug}
-            movieTitle={movie.title}
-            source={learningSource}
-            onSource={setLearningSource}
-            movieContext={{
-              tmdbId: movie.tmdbId,
-              provider: source,
-              allowed: gate.status === 'allowed' && showMoviePlayer,
-              iframeRef: movieIframeRef,
-              nativeVideoNode,
-              onSelectProvider: setSource,
-              englishSubtitleUrl: subtitleLabel === 'English' ? subtitleUrl : undefined,
-              mongolianSubtitleUrl: subtitleLabel === 'Mongolian' ? subtitleUrl : undefined,
-              subtitleSelectionSource,
-              mediaType: isTV ? 'tv' : 'movie',
-              season,
-              episode,
-              subtitleKey: subSlug,
-            }}
-          />
         )}
       </div>
 
