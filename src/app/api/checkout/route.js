@@ -10,6 +10,7 @@
 //   200 { ok, payment:{txnId,status,amountMnt,provider}, subscription? }
 //   401 UNAUTHENTICATED · 429 RATE_LIMITED · 404 UNKNOWN_PLAN · 400 INVALID_INPUT
 import { NextResponse } from 'next/server';
+import { checkoutBrowserOrigin } from '@/lib/checkout-origin';
 import {
   requireUser,
   rateLimit,
@@ -119,11 +120,11 @@ export async function POST(request) {
         payment,
         wire: { checkoutUrl: wireRequest.checkoutUrl },
       });
-    const appUrl =
-      process.env.NEXT_PUBLIC_APP_URL ||
-      (process.env.NODE_ENV === 'production'
-        ? 'https://vxnta-movie-app.onrender.com'
-        : new URL(request.url).origin);
+    const appUrl = checkoutBrowserOrigin(
+      request.url,
+      process.env.NEXT_PUBLIC_APP_URL,
+      process.env.NODE_ENV === 'production',
+    );
     const returnQuery = new URLSearchParams({ txn: payment.txnId, returnTo: wireRequest.returnTo });
     const pi = payment.providerRef
       ? { id: payment.providerRef }
