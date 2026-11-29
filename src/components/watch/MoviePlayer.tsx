@@ -15,6 +15,7 @@ type Props = {
   isTV?: boolean;
   subtitleUrl?: string | null;
   subtitleLabel?: string;
+  subtitleOffset?: number;
   setSource: (value: string) => void;
   visibleTabs: PlayerTab[];
   activeEmbed: string | null;
@@ -23,6 +24,7 @@ type Props = {
   nativeVideoRef?: (node: HTMLVideoElement | null) => void;
   onPlayerFailure?: () => void;
   onProgress?: (seconds: number) => void;
+  onVariantChange?: (variant: number) => void;
 };
 
 export default function MoviePlayer({
@@ -34,6 +36,7 @@ export default function MoviePlayer({
   isTV = false,
   subtitleUrl = null,
   subtitleLabel = 'Mongolian',
+  subtitleOffset = 0,
   setSource,
   visibleTabs,
   activeEmbed,
@@ -42,11 +45,15 @@ export default function MoviePlayer({
   nativeVideoRef,
   onPlayerFailure,
   onProgress,
+  onVariantChange,
 }: Props) {
   const [frameStatus, setFrameStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
   const [hlsVariant, setHlsVariant] = useState(0);
   const [hlsTotal, setHlsTotal] = useState(1);
   const failedFor = useRef<string | null>(null);
+  useEffect(() => {
+    onVariantChange?.(hlsVariant);
+  }, [hlsVariant, onVariantChange]);
   const isDirectHls = source === 'hls';
   const failureHandler = useRef(onPlayerFailure);
   useEffect(() => {
@@ -129,6 +136,7 @@ export default function MoviePlayer({
               variant={hlsVariant}
               subtitleUrl={subtitleUrl ?? ''}
               subtitleLabel={subtitleLabel}
+              subtitleOffset={subtitleOffset}
               isLastVariant={hlsVariant >= Math.max(0, hlsTotal - 1)}
               onStreamInfo={(info) => setHlsTotal(Math.max(1, info.total))}
               onProgress={onProgress}

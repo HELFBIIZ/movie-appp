@@ -242,7 +242,15 @@ test('provider URL builders preserve movie, TV and missing ID behavior', () => {
         for (const name of Object.keys(before))
           assert.equal(
             after[name](movie, isTV, season, episode, subSlug),
-            before[name](movie, isTV, season, episode, subSlug),
+            // Encoded path separators are now rejected by the caption URL
+            // allowlist, rather than forwarded as a nonexistent subtitle URL.
+            before[name](
+              movie,
+              isTV,
+              season,
+              episode,
+              name === 'embedMasterUrl' && subSlug?.includes('/') ? undefined : subSlug,
+            ),
           );
       }
     }

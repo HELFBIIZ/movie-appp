@@ -2,9 +2,13 @@ import { NextResponse } from 'next/server';
 import { getGenerated } from '@/lib/generated-store';
 import { readCaptionCache } from '@/db/learning';
 import { mongolianTrack } from '@/lib/learning/captions';
+import { readCaptionOffset, retimeVtt } from '@/lib/watch/caption-timing';
 
 export async function GET(request, { params }) {
-  const { slug } = await params;
+  const { slug: pathSlug } = await params;
+  const slug = pathSlug.replace(/\.vtt$/, '');
+  const offset = readCaptionOffset(request.url);
+  if (offset === null) return new NextResponse('Invalid subtitle offset', { status: 400 });
   let entry = getGenerated(slug);
   try {
     const uploaded = await readCaptionCache(`uploaded:${slug}`);
@@ -37,7 +41,7 @@ export async function GET(request, { params }) {
     return NextResponse.json(meta);
   }
 
-  return new NextResponse(track.content, {
+  return new NextResponse(retimeVtt(track.content, offset), {
     headers: {
       'Content-Type': 'text/vtt; charset=utf-8',
       'Cache-Control': 'public, max-age=300',

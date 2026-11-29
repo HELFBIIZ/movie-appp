@@ -17,6 +17,8 @@ export type MoviePlayerContext = {
   season?: number;
   episode?: number;
   subtitleKey?: string;
+  subtitleDelay?: number;
+  onCaptionOffsetsChange?: (offsets: { enOffset: number; mnOffset: number }) => void;
 };
 export function useMoviePlayer(enabled: boolean, context?: MoviePlayerContext) {
   const [observed, setObserved] = useState({ key: '', state: emptyCineState() });

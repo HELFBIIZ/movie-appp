@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { dismissPlacement } from './learning-fixtures';
 import { mkdirSync, readFileSync } from 'node:fs';
+import { retimeVtt } from '../../src/lib/watch/caption-timing';
 
 const english =
   'WEBVTT\n\n00:01.000 --> 00:04.000\nWe can try again.\n\n00:06.000 --> 00:09.000\nThe train is here.\n';
@@ -40,6 +41,12 @@ test('native captions stay in the video in fullscreen and learning follows its r
   });
   await page.route('**/api/subtitles/mongolian/inception', (route) =>
     route.fulfill({ body: mongolian, contentType: 'text/vtt' }),
+  );
+  await page.route('**/api/subtitles/mongolian/inception.vtt?offset=*', (route) =>
+    route.fulfill({
+      body: retimeVtt(mongolian, Number(new URL(route.request().url()).searchParams.get('offset'))),
+      contentType: 'text/vtt',
+    }),
   );
   await page.route('**/api/learning/subtitles?**', (route) =>
     route.fulfill({
@@ -99,6 +106,42 @@ test('native captions stay in the video in fullscreen and learning follows its r
   mkdirSync('.refactor-evidence/preview', { recursive: true });
   await page.screenshot({ path: '.refactor-evidence/preview/native-caption-fullscreen.png' });
   await page.evaluate(() => document.exitFullscreen());
+  const timing = page.locator('#watch-subtitle-timing');
+  await timing.locator('summary').click();
+  await timing.getByRole('spinbutton', { name: 'Зөрүү (секунд)', exact: true }).fill('2');
+  await timing.getByRole('button', { name: 'Хэрэглэх', exact: true }).click();
+  await expect
+    .poll(() =>
+      video.evaluate((video: HTMLVideoElement) => video.textTracks[0]?.cues?.[0]?.startTime),
+    )
+    .toBe(3);
+  await video.evaluate((video: HTMLVideoElement) => {
+    video.pause();
+    video.currentTime = 4;
+  });
+  await expect(page.getByTestId('active-cue')).toContainText('We can try again.');
+  await expect
+    .poll(() =>
+      video.evaluate(
+        (video: HTMLVideoElement) =>
+          (video.textTracks[0]?.activeCues?.[0] as VTTCue | undefined)?.text ?? '',
+      ),
+    )
+    .toContain('Бид дахин');
+  await page.getByText('Хадмал тааруулах', { exact: true }).click();
+  await page.getByLabel('Англи мөрийн зөрүү (секунд)', { exact: true }).fill('1');
+  await page.getByLabel('Монгол мөрийн зөрүү (секунд)', { exact: true }).fill('1');
+  await expect
+    .poll(() =>
+      video.evaluate((video: HTMLVideoElement) => video.textTracks[0]?.cues?.[0]?.startTime),
+    )
+    .toBe(4);
+  await expect(video).toHaveJSProperty('currentTime', 4);
+  mkdirSync('.refactor-evidence/preview', { recursive: true });
+  await page.screenshot({
+    path: '.refactor-evidence/preview/caption-timing-shared.png',
+    fullPage: true,
+  });
   await page.getByText('Subtitles', { exact: true }).click();
   await page.getByRole('button', { name: 'Хадмал унтраах', exact: true }).click();
   await expect(video.locator('track')).toHaveCount(0);

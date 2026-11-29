@@ -1,4 +1,10 @@
-export type SelectedCaption = { url: string | null; label: string; enabled: boolean };
+import { timedCaptionUrl } from './caption-timing.ts';
+export type SelectedCaption = {
+  url: string | null;
+  label: string;
+  enabled: boolean;
+  offset?: number;
+};
 export function playerCaptionUrl(
   origin: string,
   slug?: string,
@@ -19,12 +25,18 @@ export function playerCaptionUrl(
         )
       )
         return null;
-      return url.href;
+      return timedCaptionUrl(url.href, selection.offset ?? 0, origin);
     } catch {
       return null;
     }
   }
-  return slug ? `${origin}/api/subtitles/mongolian/${encodeURIComponent(slug)}` : null;
+  return slug
+    ? timedCaptionUrl(
+        `${origin}/api/subtitles/mongolian/${encodeURIComponent(slug)}`,
+        selection?.offset ?? 0,
+        origin,
+      )
+    : null;
 }
 export function captionLanguage(label: string) {
   return (

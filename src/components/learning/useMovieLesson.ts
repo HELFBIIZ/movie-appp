@@ -13,6 +13,7 @@ import {
   internalMongolianSource,
   parseExistingVtt,
   transcriptFingerprint,
+  shiftCues,
 } from '@/lib/learning/movie';
 import type { MoviePlayerContext } from './useMoviePlayer';
 
@@ -42,6 +43,7 @@ export function useMovieLesson(
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [retry, setRetry] = useState(0);
+  const [loadedSettingsKey, setLoadedSettingsKey] = useState('');
   const change = useCallback(
     (next: typeof initial) => {
       const valid = settingsSchema.parse(next);
@@ -77,7 +79,9 @@ export function useMovieLesson(
         if (saved.mongolian) parseExistingVtt(saved.mongolian);
         settingsRef.current = saved;
         setSettings(saved);
+        setLoadedSettingsKey(settingsKey);
       } catch {
+        setLoadedSettingsKey(settingsKey);
         setError('Өмнөх хадмалын тохиргоог уншиж чадсангүй. Хуучин өгөгдлийг устгаагүй.');
       }
       try {
@@ -179,9 +183,24 @@ export function useMovieLesson(
     [settings.english],
   );
   const cues = useMemo(
-    () => movieCues(mn, en, settings.enOffset, settings.mnOffset),
-    [mn, en, settings.enOffset, settings.mnOffset],
+    () =>
+      shiftCues(
+        movieCues(mn, en, settings.enOffset, settings.mnOffset),
+        context?.subtitleDelay ?? 0,
+      ),
+    [mn, en, settings.enOffset, settings.mnOffset, context?.subtitleDelay],
   );
+  const onCaptionOffsetsChange = context?.onCaptionOffsetsChange;
+  useEffect(() => {
+    if (loadedSettingsKey === settingsKey)
+      onCaptionOffsetsChange?.({ enOffset: settings.enOffset, mnOffset: settings.mnOffset });
+  }, [
+    loadedSettingsKey,
+    settingsKey,
+    settings.enOffset,
+    settings.mnOffset,
+    onCaptionOffsetsChange,
+  ]);
   async function loadFile(file: File, language: 'english' | 'mongolian') {
     try {
       if (file.size > MAX_VTT_BYTES || !/\.vtt$/i.test(file.name))

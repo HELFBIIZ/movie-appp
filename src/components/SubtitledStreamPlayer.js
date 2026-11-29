@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { Loader2, RefreshCw, Subtitles } from 'lucide-react';
 import { captionLanguage } from '@/lib/watch/captions';
+import { timedCaptionUrl } from '@/lib/watch/caption-timing';
 
-/** @param {{ tmdbId: number|string, isTV?: boolean, season?: number, episode?: number, variant?: number, subtitleUrl?: string, subtitleLabel?: string, externalVideoRef?: (node: HTMLVideoElement|null) => void, onKeyLoadError?: () => void, onStreamInfo?: (info: {total:number,provider?:string,quality?:string}) => void, onProgress?: (seconds:number) => void, isLastVariant?:boolean }} props */
+/** @param {{ tmdbId: number|string, isTV?: boolean, season?: number, episode?: number, variant?: number, subtitleUrl?: string, subtitleLabel?: string, subtitleOffset?: number, externalVideoRef?: (node: HTMLVideoElement|null) => void, onKeyLoadError?: () => void, onStreamInfo?: (info: {total:number,provider?:string,quality?:string}) => void, onProgress?: (seconds:number) => void, isLastVariant?:boolean }} props */
 export default function SubtitledStreamPlayer({
   tmdbId,
   isTV = false,
@@ -12,6 +13,7 @@ export default function SubtitledStreamPlayer({
   variant = 0,
   subtitleUrl = '',
   subtitleLabel = 'Mongolian',
+  subtitleOffset = 0,
   externalVideoRef,
   onKeyLoadError,
   onStreamInfo,
@@ -20,6 +22,10 @@ export default function SubtitledStreamPlayer({
 }) {
   const internalVideoRef = useRef(null);
   const videoRef = internalVideoRef;
+  const trackUrl =
+    subtitleUrl && subtitleOffset !== 0 && typeof window !== 'undefined'
+      ? timedCaptionUrl(subtitleUrl, subtitleOffset, window.location.origin) || ''
+      : subtitleUrl;
   const setVideoRef = useCallback(
     (node) => {
       internalVideoRef.current = node;
@@ -160,7 +166,7 @@ export default function SubtitledStreamPlayer({
   const showTrack = useCallback((node) => {
     if (node) node.track.mode = 'showing';
   }, []);
-  const subtitleStatus = subtitleState.url === subtitleUrl ? subtitleState.status : 'loading';
+  const subtitleStatus = subtitleState.url === trackUrl ? subtitleState.status : 'loading';
   return (
     <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-slate-800 bg-black">
       <video
@@ -171,17 +177,17 @@ export default function SubtitledStreamPlayer({
         playsInline
         crossOrigin="anonymous"
       >
-        {subtitleUrl && (
+        {trackUrl && (
           <track
-            key={subtitleUrl}
+            key={trackUrl}
             ref={showTrack}
             kind="subtitles"
-            src={subtitleUrl}
+            src={trackUrl}
             srcLang={captionLanguage(subtitleLabel) || 'mn'}
             label={subtitleLabel}
             default
-            onLoad={() => setSubtitleState({ url: subtitleUrl, status: 'on' })}
-            onError={() => setSubtitleState({ url: subtitleUrl, status: 'error' })}
+            onLoad={() => setSubtitleState({ url: trackUrl, status: 'on' })}
+            onError={() => setSubtitleState({ url: trackUrl, status: 'error' })}
           />
         )}
       </video>

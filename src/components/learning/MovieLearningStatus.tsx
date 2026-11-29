@@ -53,6 +53,16 @@ export default function MovieLearningStatus({
           {lesson.hasEnglish ? 'Хадмал тааруулах' : 'Англи хадмал нэмэх'}
         </summary>
         <div className="mt-3 space-y-3 rounded-xl border border-white/10 p-4">
+          <a
+            href="#watch-subtitle-timing"
+            onClick={() => {
+              const panel = document.getElementById('watch-subtitle-timing');
+              if (panel instanceof HTMLDetailsElement) panel.open = true;
+            }}
+            className="block text-amber-200 underline"
+          >
+            Кинотой хадмалын цаг тааруулах
+          </a>
           {!['cine', 'hls'].includes(context.provider) && (
             <button
               type="button"
@@ -100,7 +110,7 @@ export default function MovieLearningStatus({
           <div className="grid gap-3 sm:grid-cols-2">
             {(['en', 'mn'] as const).map((language) => (
               <label key={language} className="block">
-                {language === 'en' ? 'Англи' : 'Монгол'} хадмалын зөрүү (секунд)
+                {language === 'en' ? 'Англи' : 'Монгол'} мөрийн зөрүү (секунд)
                 <input
                   type="number"
                   min={-120}

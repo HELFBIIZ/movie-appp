@@ -60,7 +60,7 @@ export function internalMongolianSource(
   }
 }
 
-export function shiftCues(cues: Cue[], offset: number): Cue[] {
+export function shiftCues<T extends Cue>(cues: T[], offset: number): T[] {
   if (!Number.isFinite(offset) || Math.abs(offset) > 600)
     throw new Error('Offset: −600…600 секунд.');
   return cues
