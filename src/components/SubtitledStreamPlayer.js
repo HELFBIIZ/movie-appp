@@ -164,7 +164,20 @@ export default function SubtitledStreamPlayer({
   }, [stream, videoRef]);
 
   const showTrack = useCallback((node) => {
-    if (node) node.track.mode = 'showing';
+    if (!node) return;
+    const loaded = () => setSubtitleState({ url: node.getAttribute('src'), status: 'on' });
+    const failed = () => setSubtitleState({ url: node.getAttribute('src'), status: 'error' });
+    // Track load/error events do not bubble reliably to React's delegated
+    // listeners. Subscribe to the actual element, including cached tracks.
+    node.addEventListener('load', loaded);
+    node.addEventListener('error', failed);
+    node.track.mode = 'showing';
+    if (node.readyState === 2) loaded();
+    else if (node.readyState === 3) failed();
+    return () => {
+      node.removeEventListener('load', loaded);
+      node.removeEventListener('error', failed);
+    };
   }, []);
   const subtitleStatus = subtitleState.url === trackUrl ? subtitleState.status : 'loading';
   return (
@@ -186,8 +199,6 @@ export default function SubtitledStreamPlayer({
             srcLang={captionLanguage(subtitleLabel) || 'mn'}
             label={subtitleLabel}
             default
-            onLoad={() => setSubtitleState({ url: trackUrl, status: 'on' })}
-            onError={() => setSubtitleState({ url: trackUrl, status: 'error' })}
           />
         )}
       </video>

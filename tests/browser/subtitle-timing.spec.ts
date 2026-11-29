@@ -59,7 +59,7 @@ test('all players distinguish supplied captions from internal CC and retain inde
   for (const provider of ['cine', 'superembed', 'embedapi']) {
     await player.selectOption(provider);
     await timing.locator('summary').click();
-    await expect(timing).toContainText('тухайн тоглуулагчийн хадмалын тохиргооноос');
+    await expect(timing).toContainText('өөрийн CC хадмалд энэ өөрчлөлт үйлчлэхгүй');
     await expect(frame).not.toHaveAttribute('src', /offset|sub_url/);
   }
   await page.reload();

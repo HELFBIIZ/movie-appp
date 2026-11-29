@@ -137,6 +137,7 @@ test('native captions stay in the video in fullscreen and learning follows its r
     )
     .toBe(4);
   await expect(video).toHaveJSProperty('currentTime', 4);
+  await expect(video.locator('..').getByRole('status')).toHaveText('Mongolian');
   mkdirSync('.refactor-evidence/preview', { recursive: true });
   await page.screenshot({
     path: '.refactor-evidence/preview/caption-timing-shared.png',
