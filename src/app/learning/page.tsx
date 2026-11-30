@@ -19,13 +19,18 @@ import type { LearningItem } from '@/lib/learning/types';
 export default function LearningDashboard() {
   const account = useLearningAccount();
   const { profile, history } = usePlacementProfile();
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState<number | null>(null);
   const [cards, setCards] = useState<LearningItem[] | null>(null);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- A static build's date must never be compared with the browser's current date during hydration.
+    setNow(Date.now());
     const timer = setInterval(() => setNow(Date.now()), 30_000);
     return () => clearInterval(timer);
   }, []);
-  const stats = useMemo(() => learningMetrics(account.snapshot, now), [account.snapshot, now]);
+  const stats = useMemo(() => {
+    const metrics = learningMetrics(account.snapshot, now ?? 0);
+    return now === null ? { ...metrics, days: [] } : metrics;
+  }, [account.snapshot, now]);
   const goal = profile ? placementBands[profile.band].words : 3;
   const words = account.snapshot.progress.items.filter((item) => item.kind === 'word');
   function review(id: string, correct: boolean) {
@@ -119,7 +124,7 @@ export default function LearningDashboard() {
             {stats.due.length > 0 && (
               <button
                 type="button"
-                onClick={() => setCards(recallQueue(stats.due, now, goal))}
+                onClick={() => setCards(recallQueue(stats.due, now ?? Date.now(), goal))}
                 className="rounded-xl border border-white/15 px-4 py-3 text-sm"
               >
                 {stats.due.length} үгээ давтах
@@ -145,7 +150,7 @@ export default function LearningDashboard() {
           <h2 className="px-5 pt-5 font-semibold">Миний үгс</h2>
           <VocabularyPanel
             items={words}
-            now={now}
+            now={now ?? 0}
             onReview={review}
             onRemove={(id) =>
               account.update((snapshot) => ({

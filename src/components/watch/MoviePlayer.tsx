@@ -154,6 +154,7 @@ export default function MoviePlayer({
               className="h-full w-full"
               frameBorder="0"
               allowFullScreen
+              sandbox="allow-scripts allow-same-origin allow-forms allow-presentation"
               allow="autoplay *; fullscreen *; picture-in-picture *; encrypted-media *; clipboard-write *"
               title={`${movie.title} player`}
             />
