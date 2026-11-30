@@ -9,7 +9,9 @@ export type WordLesson = {
   example: string;
   translation: string;
   contextual: boolean;
-  source: 'authored' | 'mymemory';
+  source: 'authored' | 'mymemory' | 'wordnet';
+  baseWord?: string;
+  definition?: string;
 };
 export function normalizeWord(value: string): string {
   return value.normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ');
@@ -45,6 +47,12 @@ export function teachingLesson(word: string, sentence: string, offset?: number):
       };
   }
   const rules: Array<{ word: string; when: RegExp; meaning: string; tip: string }> = [
+    {
+      word: 'destroyed',
+      when: /\b(?:was|were|been|be|is|are)\s+(?:completely\s+|totally\s+)?destroyed\b/i,
+      meaning: 'сүйдсэн; устгагдсан',
+      tip: 'destroy — сүйтгэх. Was destroyed гэвэл «сүйдсэн» гэсэн утгатай.',
+    },
     {
       word: 'train',
       when: /\btrain\s+(?:me|you|him|her|them|us|hard|daily|every|for|to)\b/i,
@@ -115,13 +123,15 @@ export function teachingLesson(word: string, sentence: string, offset?: number):
   const rule = rules.find(
     (entry) => entry.word === normalized && matches(entry.when, sentence, offset).length > 0,
   );
-  const basic = teachingBasics[normalized];
+  const basic = Object.hasOwn(teachingBasics, normalized) ? teachingBasics[normalized] : undefined;
   const meaning = rule?.meaning ?? basic?.meaning ?? dictionaryMeaning(normalized);
   return meaning
     ? {
         word: normalized,
         meaning,
-        tip: rule?.tip ?? '',
+        tip:
+          rule?.tip ??
+          (normalized === 'destroyed' ? 'destroy — сүйтгэх. Destroyed нь өнгөрсөн хэлбэр.' : ''),
         example: rule ? '' : (basic?.example ?? ''),
         translation: rule ? '' : (basic?.translation ?? ''),
         contextual: !!rule,

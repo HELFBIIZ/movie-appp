@@ -221,7 +221,8 @@ const meanings: Record<string, string> = {
   against: 'эсрэг; түшиж',
 };
 export function dictionaryMeaning(word: string): string | null {
-  return meanings[word.toLocaleLowerCase('en').trim()] ?? null;
+  const key = word.toLocaleLowerCase('en').trim();
+  return Object.hasOwn(meanings, key) ? meanings[key] : null;
 }
 export function dictionaryMeanings(): string[] {
   return [...new Set(Object.values(meanings).map((meaning) => meaning.split(';')[0].trim()))];

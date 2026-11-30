@@ -109,7 +109,7 @@ test('unknown word shows provider failure honestly and can retry without losing 
   page,
 }) => {
   let ready = false;
-  await page.route('**/api/learning/word?word=astonished', (route) =>
+  await page.route(/\/api\/learning\/word\?word=astonished(?:&form=verb)?$/, (route) =>
     route.fulfill(
       ready
         ? {

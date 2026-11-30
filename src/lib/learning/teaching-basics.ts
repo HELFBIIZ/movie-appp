@@ -3,6 +3,16 @@ export const teachingBasics: Record<
   string,
   { meaning: string; example: string; translation: string }
 > = {
+  destroy: {
+    meaning: 'сүйтгэх; устгах',
+    example: 'A fire can destroy a house.',
+    translation: 'Гал түймэр байшинг сүйтгэж болно.',
+  },
+  destroyed: {
+    meaning: 'сүйтгэсэн; устгасан; сүйдсэн',
+    example: 'The storm destroyed the house.',
+    translation: 'Шуурга байшинг сүйтгэсэн.',
+  },
   last: {
     meaning: 'сүүлчийн',
     example: 'This is the last train.',

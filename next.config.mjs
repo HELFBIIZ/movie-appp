@@ -105,6 +105,7 @@ const nextConfig = {
   },
   // Runtime fs reads that Next's tracer can't see statically must ship to Vercel.
   outputFileTracingIncludes: {
+    '/api/learning/word': ['./data/learning/**'],
     '/api/subtitles/**': ['./data/subtitles/**/*.vtt'],
     '/api/subtitles/*': ['./data/subtitles/**/*.vtt'],
     '/**': ['./data/db/schema.sql', './data/db/seeds.sql'],

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { Check, Volume2 } from 'lucide-react';
+import Link from 'next/link';
 import { meaningChoices } from '@/lib/learning/teaching';
 import { isDue } from '@/lib/learning/srs';
 import { hasMongolianMeaning } from '@/lib/learning/sentence-text';
@@ -47,7 +48,8 @@ export default function WordCoach({
     () => false,
   );
   const displayedWord = word.replace(/\bi\b/g, 'I');
-  const meaning = edited?.trim() || lesson?.meaning || '';
+  const meaning = edited === null ? (lesson?.meaning ?? '') : edited.trim();
+  const canLearn = hasMongolianMeaning(meaning);
   const existing = scoped.find(
     (item) => item.kind === 'word' && item.word === word && item.meaning === meaning,
   );
@@ -70,7 +72,7 @@ export default function WordCoach({
     window.speechSynthesis.speak(utterance);
   }
   function start() {
-    if (!cue || !meaning || !lesson) return;
+    if (!cue || !canLearn || !lesson) return;
     const note: WordNote = {
       word,
       meaning,
@@ -204,9 +206,19 @@ export default function WordCoach({
         </div>
       ) : (
         <>
-          <p className="mt-3 text-2xl leading-9 text-white" lang="mn">
-            {meaning}
-          </p>
+          {meaning ? (
+            <p className="mt-3 text-2xl leading-9 text-white" lang="mn">
+              {meaning}
+            </p>
+          ) : (
+            <div className="mt-3">
+              <p className="text-xs text-slate-400">Англи тайлбар</p>
+              <p className="mt-2 text-lg leading-7 text-white" lang="en">
+                {lesson?.definition}
+              </p>
+              <p className="mt-3 text-sm text-slate-400">Монгол утгыг доор нэмж болно.</p>
+            </div>
+          )}
           {lesson?.tip && <p className="mt-3 text-sm leading-6 text-slate-300">{lesson.tip}</p>}
           <div className="mt-5 rounded-xl bg-white/5 p-4">
             <p className="text-base leading-7 text-slate-100" lang="en">
@@ -230,6 +242,11 @@ export default function WordCoach({
           </div>
           <details className="mt-4 text-sm text-slate-400">
             <summary className="w-fit cursor-pointer">Өөр жишээ · утга засах</summary>
+            {lesson?.definition && lesson.meaning && (
+              <p className="mt-3 leading-6" lang="en">
+                {lesson.definition}
+              </p>
+            )}
             {lesson?.example && (
               <div className="mt-3 leading-6">
                 <p lang="en">{lesson.example}</p>
@@ -240,6 +257,16 @@ export default function WordCoach({
             )}
             {lesson?.source === 'mymemory' && (
               <p className="mt-3 text-xs">Автомат орчуулга · MyMemory</p>
+            )}
+            {lesson?.source === 'wordnet' && (
+              <Link
+                href="/dictionary-sources"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 block text-xs underline"
+              >
+                Толь · MonWN / WordNet · эх сурвалж
+              </Link>
             )}
             <label className="mt-3 block text-xs">
               Миний тайлбар
@@ -254,7 +281,7 @@ export default function WordCoach({
           </details>
           <button
             type="button"
-            disabled={!progress || !meaning}
+            disabled={!progress || !canLearn}
             onClick={start}
             className="mt-5 w-full rounded-xl bg-[#c9a227] px-4 py-3 font-semibold text-slate-950 disabled:opacity-40"
           >
