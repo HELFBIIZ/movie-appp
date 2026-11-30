@@ -13,8 +13,6 @@ import WatchAccessGate from '@/components/watch/WatchAccessGate';
 import MoviePlayer from '@/components/watch/MoviePlayer';
 import MovieComments from '@/components/MovieComments';
 import EpisodeSelector from '@/components/watch/EpisodeSelector';
-import SubtitleTimingControls from '@/components/watch/SubtitleTimingControls';
-import { useSubtitleTiming } from '@/components/watch/useSubtitleTiming';
 import { useWatchAccess } from '@/components/watch/useWatchAccess';
 import { getPlayerTabs } from '@/lib/watch/providers';
 import type { LearningSource } from '@/components/learning/useLearningController';
@@ -89,7 +87,6 @@ function WatchMovie({ slug }: { slug: string }) {
     [slug],
   );
   const [source, setSource] = useState('vidsrc');
-  const [streamVariant, setStreamVariant] = useState(0);
   const [learning, setLearning] = useState(false);
   useEffect(() => {
     const start = () => {
@@ -125,14 +122,7 @@ function WatchMovie({ slug }: { slug: string }) {
   const subSlug = isTV
     ? `${slug}-S${String(season).padStart(2, '0')}E${String(episode).padStart(2, '0')}`
     : slug;
-  const timing = useSubtitleTiming(subSlug, source, source === 'hls' ? streamVariant : 0);
-  const playerSubtitleOffset =
-    timing.delay +
-    (subtitleLabel === 'English'
-      ? timing.alignment.enOffset
-      : subtitleLabel === 'Mongolian'
-        ? timing.alignment.mnOffset
-        : 0);
+  const playerSubtitleOffset = 0;
   // Binge (1, MN track), CineSrc (2), SuperEmbed (3), EmbedMaster (4, MN
   // track), Embed API Stream (5) and a first-party HLS resolver (6).
   const visibleTabs = getPlayerTabs(movie, isTV, season, episode, subSlug, {
@@ -232,18 +222,8 @@ function WatchMovie({ slug }: { slug: string }) {
                   nativeVideoRef={handleNativeVideo}
                   onPlayerFailure={handlePlayerFailure}
                   onProgress={handleProgress}
-                  onVariantChange={setStreamVariant}
                 />
 
-                {showMoviePlayer && (
-                  <SubtitleTimingControls
-                    key={`${subSlug}:${source}:${source === 'hls' ? streamVariant : 0}`}
-                    provider={source}
-                    delay={timing.delay}
-                    onChange={timing.setDelay}
-                    error={timing.error}
-                  />
-                )}
                 {showMoviePlayer && (
                   <div id="watch-subtitle-panel" className="mt-4">
                     <SubtitlePanel
@@ -294,8 +274,7 @@ function WatchMovie({ slug }: { slug: string }) {
                   season,
                   episode,
                   subtitleKey: subSlug,
-                  subtitleDelay: timing.delay,
-                  onCaptionOffsetsChange: timing.onAlignmentChange,
+                  subtitleDelay: 0,
                 }}
               />
             </aside>

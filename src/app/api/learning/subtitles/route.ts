@@ -7,6 +7,7 @@ import { getGenerated } from '@/lib/generated-store';
 import { osSearch, osDownloadContent } from '@/lib/opensubtitles';
 import { normalizeToVtt } from '@/lib/subtitles-format';
 import { parseExistingVtt } from '@/lib/learning/movie';
+import { automaticMongolianTiming } from '@/lib/watch/mongolian-timing';
 import {
   captionMatches,
   mongolianTrack,
@@ -21,6 +22,10 @@ const resultSchema = z.object({
   partial: z.boolean().default(true),
 });
 const ongoing = new Map<string, Promise<z.infer<typeof resultSchema>>>();
+function automaticResult(key: string, value: z.infer<typeof resultSchema>) {
+  const mn = automaticMongolianTiming(key, value.mongolian);
+  return { ...value, mongolian: mn.content, automaticDelaySeconds: mn.delay };
+}
 
 function cleanResult(value: z.infer<typeof resultSchema>, fallback = '', fallbackPartial = false) {
   const original = mongolianTrack(value.mongolian);
@@ -71,18 +76,21 @@ export async function GET(request: NextRequest) {
   if (cached.success) {
     const local = getGenerated(key);
     return NextResponse.json(
-      cleanResult(
-        uploaded.success
-          ? {
-              ...cached.data,
-              english: uploaded.data.english || cached.data.english,
-              mongolian: uploaded.data.mongolian || cached.data.mongolian,
-              partial: uploaded.data.mongolian ? uploaded.data.partial : cached.data.partial,
-              notice: `${uploaded.data.notice} ${cached.data.notice}`,
-            }
-          : cached.data,
-        local?.content ?? '',
-        Boolean(local?.meta.partial),
+      automaticResult(
+        key,
+        cleanResult(
+          uploaded.success
+            ? {
+                ...cached.data,
+                english: uploaded.data.english || cached.data.english,
+                mongolian: uploaded.data.mongolian || cached.data.mongolian,
+                partial: uploaded.data.mongolian ? uploaded.data.partial : cached.data.partial,
+                notice: `${uploaded.data.notice} ${cached.data.notice}`,
+              }
+            : cached.data,
+          local?.content ?? '',
+          Boolean(local?.meta.partial),
+        ),
       ),
       { headers: { 'Cache-Control': 'private, no-store' } },
     );
@@ -162,7 +170,6 @@ export async function GET(request: NextRequest) {
         }
         if (!english) notices.push('EN хадмалын хэсгээс хайх эсвэл өөрийн .vtt нэмнэ үү.');
         if (!mongolian) notices.push('Монгол хадмал олдсонгүй. Өөрийн MN .vtt нэмэх боломжтой.');
-        notices.push('Киноны хувилбар, хадмалын цагийг тулгаж шалгаарай.');
         const value = cleanResult({ english, mongolian, notice: notices.join(' '), partial });
         await writeCaptionCache(
           key,
@@ -175,7 +182,7 @@ export async function GET(request: NextRequest) {
   const value = await ongoing.get(key);
   if (!value)
     return NextResponse.json({ error: { code: 'CAPTIONS_UNAVAILABLE' } }, { status: 503 });
-  return NextResponse.json(cleanResult(value), {
+  return NextResponse.json(automaticResult(key, cleanResult(value)), {
     headers: { 'Cache-Control': 'private, no-store' },
   });
 }

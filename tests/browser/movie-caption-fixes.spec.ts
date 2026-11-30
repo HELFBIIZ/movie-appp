@@ -59,7 +59,7 @@ test('legacy caption replacement keeps a backup and corrected sentence meaning s
   await page.goto('/watch/inception?learn=1');
   const practice = page.getByRole('region', { name: 'Өгүүлбэрээр үг сурах' });
   await expect(practice).toContainText('The door is open.');
-  await page.getByText('Хадмал тааруулах', { exact: true }).click();
+  await page.getByText('Хадмалын файл', { exact: true }).click();
   await page.getByRole('button', { name: 'Сайтын хадмалыг дахин авах', exact: true }).click();
   await expect(practice).toContainText('We can try again.');
   expect(

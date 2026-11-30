@@ -43,6 +43,15 @@ CREATE TABLE IF NOT EXISTS session_tokens (
   expires_at TEXT NOT NULL,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+CREATE TABLE IF NOT EXISTS account_devices (
+  user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+  device_hash TEXT NOT NULL,
+  bound_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS session_devices (
+  session_id TEXT PRIMARY KEY REFERENCES sessions(id) ON DELETE CASCADE,
+  device_hash TEXT NOT NULL
+);
 CREATE INDEX IF NOT EXISTS idx_session_user  ON session_tokens(user_id, expires_at);
 CREATE INDEX IF NOT EXISTS idx_session_expir ON session_tokens(expires_at);
 CREATE TABLE IF NOT EXISTS subscription_plans (

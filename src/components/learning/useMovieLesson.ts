@@ -16,6 +16,7 @@ import {
   shiftCues,
 } from '@/lib/learning/movie';
 import type { MoviePlayerContext } from './useMoviePlayer';
+import { automaticBrowserMongolianTiming } from '@/lib/watch/mongolian-timing-browser';
 
 const settingsSchema = captionSettingsSchema;
 const initial = initialCaptionSettings;
@@ -74,7 +75,18 @@ export function useMovieLesson(
           (movieId === 'spider-man-brand-new-day'
             ? localStorage.getItem('vxnta.scenechain.movie.969681.v1')
             : null);
-        const saved = raw ? settingsSchema.parse(JSON.parse(raw)) : initial;
+        const previous = raw ? settingsSchema.parse(JSON.parse(raw)) : initial;
+        // Server-issued movie captions carry their own correction. Old browser
+        // offsets would apply it twice; retain a backup without reusing them.
+        if (raw && (previous.enOffset !== 0 || previous.mnOffset !== 0))
+          localStorage.setItem(`${settingsKey}.previous-offsets`, raw);
+        const saved = {
+          ...previous,
+          enOffset: 0,
+          mnOffset: 0,
+          mongolian: await automaticBrowserMongolianTiming(subtitleKey, previous.mongolian),
+        };
+        if (controller.signal.aborted) return;
         if (saved.english) parseExistingVtt(saved.english);
         if (saved.mongolian) parseExistingVtt(saved.mongolian);
         settingsRef.current = saved;
@@ -113,7 +125,18 @@ export function useMovieLesson(
     };
     void load();
     return () => controller.abort();
-  }, [enabled, allowed, movieId, settingsKey, season, episode, mediaType, change, retry]);
+  }, [
+    enabled,
+    allowed,
+    movieId,
+    subtitleKey,
+    settingsKey,
+    season,
+    episode,
+    mediaType,
+    change,
+    retry,
+  ]);
   const englishSelection = context?.englishSubtitleUrl;
   const mongolianSelection = context?.mongolianSubtitleUrl;
   const selectionSource = context?.subtitleSelectionSource;
@@ -183,12 +206,8 @@ export function useMovieLesson(
     [settings.english],
   );
   const cues = useMemo(
-    () =>
-      shiftCues(
-        movieCues(mn, en, settings.enOffset, settings.mnOffset),
-        context?.subtitleDelay ?? 0,
-      ),
-    [mn, en, settings.enOffset, settings.mnOffset, context?.subtitleDelay],
+    () => shiftCues(movieCues(mn, en, 0, 0), context?.subtitleDelay ?? 0),
+    [mn, en, context?.subtitleDelay],
   );
   const onCaptionOffsetsChange = context?.onCaptionOffsetsChange;
   useEffect(() => {
@@ -205,7 +224,11 @@ export function useMovieLesson(
     try {
       if (file.size > MAX_VTT_BYTES || !/\.vtt$/i.test(file.name))
         throw new Error('1 MB хүртэлх .vtt сонгоно уу.');
-      const text = await file.text();
+      const original = await file.text();
+      const text =
+        language === 'mongolian'
+          ? await automaticBrowserMongolianTiming(subtitleKey, original)
+          : original;
       if (!parseExistingVtt(text).length) throw new Error('Хадмалын мөр олдсонгүй.');
       change({
         ...settingsRef.current,

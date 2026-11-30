@@ -92,7 +92,7 @@ for (const title of [
     await expect(page.getByRole('list', { name: 'Хадмалын жагсаалт' })).toContainText(
       'Train fixture episode 1.',
     );
-    await page.getByText('Хадмал тааруулах', { exact: true }).click();
+    await page.getByText('Хадмалын файл', { exact: true }).click();
     await expect(page.getByText('Киноны хугацаа: 00:02', { exact: true })).toBeVisible();
     await page.getByRole('button', { name: 'train — утгыг харах', exact: true }).click();
     await page.getByRole('button', { name: 'Энэ үгийг суръя', exact: true }).click();

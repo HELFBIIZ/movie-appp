@@ -7,6 +7,7 @@ import {
   verifySecret,
   createSession,
   buildSessionCookie,
+  buildDeviceCookie,
   rateLimit,
   logSecurity,
 } from '../../../../db/index.mjs';
@@ -39,9 +40,16 @@ export async function POST(request) {
     return NextResponse.json({ error: { code: 'INVALID_CREDENTIALS' } }, { status: 401 });
   }
 
-  const session = await createSession(user.id);
+  const session = await createSession(
+    user.id,
+    undefined,
+    request.cookies.get('mn_device')?.value ?? null,
+  );
   if (session.error) {
-    return NextResponse.json({ error: { code: session.error.code } }, { status: 500 });
+    return NextResponse.json(
+      { error: { code: session.error.code } },
+      { status: session.error.status || 500 },
+    );
   }
 
   // Gamification + audit wiring: one streak flip and DAILY_LOGIN award per day
@@ -66,5 +74,7 @@ export async function POST(request) {
     streak,
   });
   response.headers.set('Set-Cookie', buildSessionCookie(session.token, session.expiresAt));
+  if (session.deviceToken)
+    response.headers.append('Set-Cookie', buildDeviceCookie(session.deviceToken));
   return response;
 }

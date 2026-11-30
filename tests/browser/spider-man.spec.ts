@@ -70,7 +70,7 @@ test('CineSrc contract fixture wires movie captions, real clock ACK and ready wo
   );
   await page.goto(watch + '?learn=1');
   await expect(page.getByTestId('active-cue')).toContainText('The train is here.');
-  await page.getByText('Хадмал тааруулах', { exact: true }).click();
+  await page.getByText('Хадмалын файл', { exact: true }).click();
   await expect(page.getByText('Киноны хугацаа: 01:12', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'train — утгыг харах', exact: true }).click();
   const dialog = page.getByRole('dialog', { name: 'Үгийн тайлбар' });

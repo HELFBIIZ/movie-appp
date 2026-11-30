@@ -24,6 +24,13 @@ import crypto from 'crypto';
 import { createClient } from '@libsql/client';
 import { fulfillPayment } from './payment-fulfillment.mjs';
 import { levelForXp } from '../lib/xp-levels.mjs';
+import {
+  DEVICE_COOKIE,
+  issueDeviceSession,
+  readDeviceSession,
+  resetAccountDevice,
+} from './account-device.mjs';
+export { buildDeviceCookie } from './account-device.mjs';
 
 const REPO_DATA_DIR = path.join(process.cwd(), 'data', 'db');
 // Netlify/AWS Lambda filesystem is read-only except /tmp — keep the writable
@@ -104,6 +111,8 @@ async function getClient() {
         // instead of OAuth failing with "no such table" forever.
         const needTables = [
           'users',
+          'account_devices',
+          'session_devices',
           'favorites',
           'movies',
           'webhook_events',
@@ -443,7 +452,6 @@ export async function findUserForLogin(identifier) {
 // payload only after server re-verification. A logged-out user's session is
 // deleted server-side — no trusting `SignedOut` flags stored in a cookie.
 // ────────────────────────────────────────────────────────────────────────
-const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7; // 7 days
 const COOKIE_NAME = 'mn_session';
 /** Deterministic token hash for sessions — sha256, per the schema comment.
  *  (hashSecret is salted-scrypt and is therefore NON-reproducible; it must
@@ -451,31 +459,41 @@ const COOKIE_NAME = 'mn_session';
 function hashSessionToken(token) {
   return crypto.createHash('sha256').update(String(token)).digest('hex');
 }
-export async function createSession(userId, token = crypto.randomBytes(32).toString('base64url')) {
-  const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
-  await qRun(
-    `INSERT INTO sessions (id, user_id, token_hash, expires_at, created_at)
-     VALUES (?, ?, ?, ?, datetime('now'))`,
-    [crypto.randomUUID(), userId, hashSessionToken(token), expiresAt.toISOString()],
+async function requestDeviceToken(explicit) {
+  if (explicit !== undefined) return explicit;
+  try {
+    const { cookies } = await import('next/headers.js');
+    return (await cookies()).get(DEVICE_COOKIE)?.value ?? null;
+  } catch {
+    return null;
+  }
+}
+export async function createSession(
+  userId,
+  token = crypto.randomBytes(32).toString('base64url'),
+  deviceToken,
+) {
+  return issueDeviceSession(
+    await getClient(),
+    userId,
+    await requestDeviceToken(deviceToken),
+    token,
   );
-  return { token, expiresAt };
 }
 /** Server-side session lookup — throws nothing, returns user payload or null. */
-export async function getUserBySessionToken(token) {
+export async function getUserBySessionToken(token, deviceToken) {
   if (!token || typeof token !== 'string') return null;
-  return qOne(
-    `SELECT s.id AS sessionId, u.id, u.email, u.username,
-            r.code AS roleCode, u.role_id AS roleId
-     FROM sessions s
-     JOIN users u ON u.id = s.user_id
-     JOIN roles r ON r.id = u.role_id
-     WHERE s.token_hash = ? AND s.expires_at > datetime('now') LIMIT 1`,
-    [hashSessionToken(token)],
-  );
+  return readDeviceSession(await getClient(), token, await requestDeviceToken(deviceToken));
 }
 export async function deleteSession(token) {
   if (!token) return;
-  await qRun('DELETE FROM sessions WHERE token_hash = ?', [hashSessionToken(token)]);
+  await batchWrite([
+    {
+      sql: 'DELETE FROM session_devices WHERE session_id IN (SELECT id FROM sessions WHERE token_hash=?)',
+      args: [hashSessionToken(token)],
+    },
+    { sql: 'DELETE FROM sessions WHERE token_hash=?', args: [hashSessionToken(token)] },
+  ]);
 }
 export function buildSessionCookie(token, expiresAt) {
   return `${COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${Math.floor((expiresAt.getTime() - Date.now()) / 1000)}`;
@@ -486,10 +504,13 @@ export function clearSessionCookie() {
 // ────────────────────────────────────────────────────────────────────────
 // AUTH GUARD HELPERS — every protected handler uses these, never raw bools.
 // ────────────────────────────────────────────────────────────────────────
-export async function requireUser(token) {
-  const user = await getUserBySessionToken(token);
+export async function requireUser(token, deviceToken) {
+  const user = await getUserBySessionToken(token, deviceToken);
   if (!user) return { error: { status: 401, code: 'UNAUTHENTICATED' } };
   return { user };
+}
+export async function resetUserDevice({ userId, reviewedBy }) {
+  return resetAccountDevice(await getClient(), userId, reviewedBy);
 }
 export async function requireRole(token, ...roles) {
   const { user, error } = await requireUser(token);

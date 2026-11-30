@@ -3,7 +3,13 @@
 // Returns { user: {id,email,username,roleId} } + sets httpOnly session cookie.
 // Client can NEVER see the hash; client tells us zero security facts.
 import { NextResponse } from 'next/server';
-import { createUser, createSession, buildSessionCookie, rateLimit } from '../../../../db/index.mjs';
+import {
+  createUser,
+  createSession,
+  buildSessionCookie,
+  buildDeviceCookie,
+  rateLimit,
+} from '../../../../db/index.mjs';
 
 export async function POST(request) {
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'local';
@@ -38,9 +44,16 @@ export async function POST(request) {
     );
   }
 
-  const session = await createSession(result.user.id);
+  const session = await createSession(
+    result.user.id,
+    undefined,
+    request.cookies.get('mn_device')?.value ?? null,
+  );
   if (session.error) {
-    return NextResponse.json({ error: { code: session.error.code } }, { status: 500 });
+    return NextResponse.json(
+      { error: { code: session.error.code } },
+      { status: session.error.status || 500 },
+    );
   }
 
   const response = NextResponse.json({
@@ -54,5 +67,7 @@ export async function POST(request) {
     xp: result.xp,
   });
   response.headers.set('Set-Cookie', buildSessionCookie(session.token, session.expiresAt));
+  if (session.deviceToken)
+    response.headers.append('Set-Cookie', buildDeviceCookie(session.deviceToken));
   return response;
 }

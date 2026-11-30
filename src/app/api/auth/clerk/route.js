@@ -11,6 +11,7 @@ import {
   resolveExternalUser,
   createSession,
   buildSessionCookie,
+  buildDeviceCookie,
   rateLimit,
   logSecurity,
 } from '../../../../db/index.mjs';
@@ -62,9 +63,16 @@ export async function POST(request) {
     return NextResponse.json({ error: { code: resolved.error } }, { status: 400 });
   }
 
-  const session = await createSession(resolved.userId);
+  const session = await createSession(
+    resolved.userId,
+    undefined,
+    request.cookies.get('mn_device')?.value ?? null,
+  );
   if (session.error) {
-    return NextResponse.json({ error: { code: session.error.code } }, { status: 500 });
+    return NextResponse.json(
+      { error: { code: session.error.code } },
+      { status: session.error.status || 500 },
+    );
   }
 
   // Same daily grant the password login gives, so neither sign-in path is
@@ -92,5 +100,7 @@ export async function POST(request) {
     streak,
   });
   response.headers.set('Set-Cookie', buildSessionCookie(session.token, session.expiresAt));
+  if (session.deviceToken)
+    response.headers.append('Set-Cookie', buildDeviceCookie(session.deviceToken));
   return response;
 }

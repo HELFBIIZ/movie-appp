@@ -263,6 +263,22 @@ export default function AdminUsersPage() {
                       >
                         {user.deletedAt ? 'Restore' : 'Ban'}
                       </button>
+                      {!['ADMIN', 'SUPER_ADMIN'].includes(user.roleCode) && (
+                        <button
+                          disabled={busy === `reset_device:${user.id}`}
+                          onClick={() => {
+                            if (
+                              window.confirm(
+                                'Энэ хэрэглэгчийн бүх нэвтрэлтийг хааж, дараагийн нэвтэрсэн төхөөрөмжтэй холбоно. Үргэлжлүүлэх үү?',
+                              )
+                            )
+                              void act(user.id, 'reset_device');
+                          }}
+                          className="rounded-lg border border-slate-600 px-3 py-1.5 text-xs text-slate-300 disabled:opacity-50"
+                        >
+                          Төхөөрөмж солих
+                        </button>
+                      )}
                     </div>
                   </td>
                 </tr>

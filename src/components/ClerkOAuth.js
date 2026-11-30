@@ -4,6 +4,7 @@ import { useContext, useEffect, useRef, useState } from 'react';
 import { ClerkAvailability } from './ClerkAvailability';
 import { useRouter } from 'next/navigation';
 import { useClerk, useUser } from '@clerk/nextjs';
+import { authMessage } from '@/lib/auth-messages';
 
 // Google / Apple sign-in.
 //
@@ -43,7 +44,7 @@ function EnabledClerkOAuth({ className = '', label = 'Continue with' }) {
         if (cancelled) return;
         bridged.current = false;
         setBusy(false);
-        setError(e.message || 'OAUTH_FAILED');
+        setError(authMessage(e.message || 'OAUTH_FAILED'));
       }
     })();
     return () => {

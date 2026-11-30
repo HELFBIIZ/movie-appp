@@ -24,7 +24,7 @@ export default function SubtitledStreamPlayer({
   const internalVideoRef = useRef(null);
   const videoRef = internalVideoRef;
   const trackUrl =
-    subtitleUrl && subtitleOffset !== 0 && typeof window !== 'undefined'
+    subtitleUrl && typeof window !== 'undefined'
       ? timedCaptionUrl(subtitleUrl, subtitleOffset, window.location.origin) || ''
       : subtitleUrl;
   const setVideoRef = useCallback(

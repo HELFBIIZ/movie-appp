@@ -6,6 +6,7 @@ import {
   setUserDeleted,
   getUserRoleByUserId,
   activatePaymentSuccess,
+  resetUserDevice,
 } from '../../../../db/index.mjs';
 import { parseJsonBody, reqStr, oneOf, all, badInput } from '../../../../lib/validate';
 
@@ -30,7 +31,13 @@ export async function POST(request) {
 
   const body = await parseJsonBody(request);
   const userId = reqStr(body?.userId, { min: 8, max: 64, pattern: /^[a-zA-Z0-9-]+$/ });
-  const action = oneOf(body?.action, ['approve_vip', 'revoke_vip', 'ban', 'restore']);
+  const action = oneOf(body?.action, [
+    'approve_vip',
+    'revoke_vip',
+    'ban',
+    'restore',
+    'reset_device',
+  ]);
   const txnId = body?.txnId ? reqStr(body.txnId, { min: 4, max: 64 }) : null;
   const check = all(userId, action);
   if (check.error) return badInput('userId + action required', check.error.field);
@@ -61,6 +68,14 @@ export async function POST(request) {
     return NextResponse.json({
       ok: true,
       result: await revokeUserSubscriptions({ userId: userId.value, reviewedBy: user.id }),
+    });
+  }
+  if (action.value === 'reset_device') {
+    if (['ADMIN', 'SUPER_ADMIN'].includes(target.roleCode))
+      return NextResponse.json({ error: { code: 'DEVICE_LIMIT_NOT_APPLICABLE' } }, { status: 400 });
+    return NextResponse.json({
+      ok: true,
+      result: await resetUserDevice({ userId: userId.value, reviewedBy: user.id }),
     });
   }
 

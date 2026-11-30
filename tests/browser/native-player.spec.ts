@@ -39,7 +39,7 @@ test('native captions stay in the video in fullscreen and learning follows its r
       },
     });
   });
-  await page.route('**/api/subtitles/mongolian/inception', (route) =>
+  await page.route(/\/api\/subtitles\/mongolian\/inception(?:\.vtt)?$/, (route) =>
     route.fulfill({ body: mongolian, contentType: 'text/vtt' }),
   );
   await page.route('**/api/subtitles/mongolian/inception.vtt?offset=*', (route) =>
@@ -106,18 +106,15 @@ test('native captions stay in the video in fullscreen and learning follows its r
   mkdirSync('.refactor-evidence/preview', { recursive: true });
   await page.screenshot({ path: '.refactor-evidence/preview/native-caption-fullscreen.png' });
   await page.evaluate(() => document.exitFullscreen());
-  const timing = page.locator('#watch-subtitle-timing');
-  await timing.locator('summary').click();
-  await timing.getByRole('spinbutton', { name: 'Зөрүү (секунд)', exact: true }).fill('2');
-  await timing.getByRole('button', { name: 'Хэрэглэх', exact: true }).click();
+  await expect(page.locator('#watch-subtitle-timing')).toHaveCount(0);
   await expect
     .poll(() =>
       video.evaluate((video: HTMLVideoElement) => video.textTracks[0]?.cues?.[0]?.startTime),
     )
-    .toBe(3);
+    .toBe(1);
   await video.evaluate((video: HTMLVideoElement) => {
     video.pause();
-    video.currentTime = 4;
+    video.currentTime = 2;
   });
   await expect(page.getByTestId('active-cue')).toContainText('We can try again.');
   await expect
@@ -128,15 +125,10 @@ test('native captions stay in the video in fullscreen and learning follows its r
       ),
     )
     .toContain('Бид дахин');
-  await page.getByText('Хадмал тааруулах', { exact: true }).click();
-  await page.getByLabel('Англи мөрийн зөрүү (секунд)', { exact: true }).fill('1');
-  await page.getByLabel('Монгол мөрийн зөрүү (секунд)', { exact: true }).fill('1');
-  await expect
-    .poll(() =>
-      video.evaluate((video: HTMLVideoElement) => video.textTracks[0]?.cues?.[0]?.startTime),
-    )
-    .toBe(4);
-  await expect(video).toHaveJSProperty('currentTime', 4);
+  await page.getByText('Хадмалын файл', { exact: true }).click();
+  await expect(page.getByLabel('Англи мөрийн зөрүү (секунд)', { exact: true })).toHaveCount(0);
+  await expect(page.getByLabel('Монгол мөрийн зөрүү (секунд)', { exact: true })).toHaveCount(0);
+  await expect(video).toHaveJSProperty('currentTime', 2);
   await expect(video.locator('..').getByRole('status')).toHaveText('Mongolian');
   mkdirSync('.refactor-evidence/preview', { recursive: true });
   await page.screenshot({

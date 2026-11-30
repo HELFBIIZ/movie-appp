@@ -22,7 +22,13 @@ audio or playable film timeline was available to verify. A loaded VTT track or a
 The earlier asset audit checked 690 subtitle files and preserved 597,360 Mongolian
 cue texts and durations through retiming. It did not establish provenance, film
 identity, matching editions, translation accuracy or synchronization to movie audio.
-Offsets are explicit per film/episode, player and native variant; none are guessed.
+Movie timing is now issued by the server; learner timing controls and old browser
+offsets are not used. The current Brand New Day Mongolian cue fingerprint receives
+the user's reported +62-second delay. English timing is unchanged. A changed or
+already-corrected file cannot receive that correction again. Other titles do not
+inherit this delay. This report is not an audio verification of the whole catalog.
+Custom caption URLs always carry the provider-required .vtt extension, including
+zero-offset tracks; Brand New Day uses a new revision URL to avoid an old cached file.
 
 Browser recovery tests exercise the real HTML5/HLS libraries with original local
 media and controlled failure responses. These are protocol and regression evidence,

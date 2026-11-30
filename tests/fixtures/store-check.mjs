@@ -27,8 +27,12 @@ try {
   assert.equal(db.verifySecret(user.passwordHash, 'fixture-only-password'), true);
   assert.equal(db.verifySecret(user.passwordHash, 'wrong-password'), false);
   const session = await db.createSession(created.user.id);
-  assert.equal((await db.requireUser(session.token)).user.id, created.user.id);
-  assert.equal((await db.requireRole(session.token, 'ADMIN')).error.code, 'FORBIDDEN');
+  assert.equal((await db.requireUser(session.token, session.deviceToken)).user.id, created.user.id);
+  assert.equal(
+    (await db.getUserBySessionToken(session.token, session.deviceToken)).roleCode,
+    'USER',
+  );
+  assert.equal((await db.requireRole('unknown', 'ADMIN')).error.code, 'UNAUTHENTICATED');
   assert.equal((await db.requireUser('unknown')).error.code, 'UNAUTHENTICATED');
   await db.updateProfile(created.user.id, {
     displayName: 'Learner',

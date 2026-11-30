@@ -276,7 +276,7 @@ test('selected captions reach supported embeds, off means off, and external sour
     url = '/api/subtitles/source/12345678-1234-1234-1234-123456789abc';
   assert.equal(
     playerCaptionUrl(origin, 'inception', { url, label: 'Mongolian', enabled: true }),
-    origin + url,
+    origin + url + '.vtt',
   );
   assert.equal(
     playerCaptionUrl(origin, 'inception', { url, label: 'Mongolian', enabled: false }),

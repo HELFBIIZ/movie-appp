@@ -44,6 +44,14 @@ test('caption offset requests accept bounded milliseconds and reject ambiguous o
 test('custom caption URLs remain same-origin and expose only validated VTT paths, not arbitrary proxy targets', () => {
   const origin = 'https://example.test';
   assert.equal(
+    timedCaptionUrl('/api/subtitles/mongolian/inception', 0, origin),
+    `${origin}/api/subtitles/mongolian/inception.vtt`,
+  );
+  assert.equal(
+    timedCaptionUrl('/api/subtitles/mongolian/spider-man-brand-new-day', 0, origin),
+    `${origin}/api/subtitles/mongolian/spider-man-brand-new-day.vtt?rev=mn62-v1`,
+  );
+  assert.equal(
     timedCaptionUrl('/api/subtitles/mongolian/inception', 2, origin),
     `${origin}/api/subtitles/mongolian/inception.vtt?offset=2`,
   );

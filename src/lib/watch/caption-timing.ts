@@ -52,10 +52,11 @@ export function timedCaptionUrl(input: string, offset: number, origin: string): 
       )
     )
       return null;
-    if (offset === 0) return url.href;
     // Providers that accept external files require a .vtt path and CORS headers.
     url.pathname += '.vtt';
-    url.searchParams.set('offset', String(Math.round(offset * 1000) / 1000));
+    if (offset !== 0) url.searchParams.set('offset', String(Math.round(offset * 1000) / 1000));
+    if (url.pathname === '/api/subtitles/mongolian/spider-man-brand-new-day.vtt')
+      url.searchParams.set('rev', 'mn62-v1');
     return url.href;
   } catch {
     return null;

@@ -6,7 +6,7 @@ async function setup(page: Page) {
   await dismissPlacement(page);
   await page.route('**/api/watch/inception', (route) => route.fulfill({ json: { allowed: true } }));
   await page.route('https://bingeapi.st/**', (route) => route.abort());
-  await page.route('**/api/subtitles/mongolian/inception', (route) =>
+  await page.route(/\/api\/subtitles\/mongolian\/inception(?:\.vtt)?$/, (route) =>
     route.fulfill({
       contentType: 'text/vtt',
       body: 'WEBVTT\n\n00:01.000 --> 00:04.000\nБид дахин оролдож болно.\n',

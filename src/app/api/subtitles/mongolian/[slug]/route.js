@@ -3,6 +3,7 @@ import { getGenerated } from '@/lib/generated-store';
 import { readCaptionCache } from '@/db/learning';
 import { mongolianTrack } from '@/lib/learning/captions';
 import { readCaptionOffset, retimeVtt } from '@/lib/watch/caption-timing';
+import { automaticMongolianTiming } from '@/lib/watch/mongolian-timing';
 
 export async function GET(request, { params }) {
   const { slug: pathSlug } = await params;
@@ -30,10 +31,12 @@ export async function GET(request, { params }) {
 
   const track = mongolianTrack(entry.content);
   if (!track) return new NextResponse('Mongolian subtitles unavailable', { status: 404 });
+  const automatic = automaticMongolianTiming(slug, track.content);
   const meta = {
     ...entry.meta,
     cueCount: track.cueCount,
     partial: Boolean(entry.meta.partial || track.partial),
+    automaticDelaySeconds: automatic.delay,
   };
 
   const wantsMeta = new URL(request.url).searchParams.get('meta') === '1';
@@ -41,12 +44,13 @@ export async function GET(request, { params }) {
     return NextResponse.json(meta);
   }
 
-  return new NextResponse(retimeVtt(track.content, offset), {
+  return new NextResponse(retimeVtt(automatic.content, offset), {
     headers: {
       'Content-Type': 'text/vtt; charset=utf-8',
       'Cache-Control': 'public, max-age=300',
       'Access-Control-Allow-Origin': '*',
       'X-Subtitle-Partial': meta.partial ? 'true' : 'false',
+      'X-Subtitle-Automatic-Delay': String(automatic.delay),
     },
   });
 }

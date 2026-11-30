@@ -244,13 +244,14 @@ test('provider URL builders preserve movie, TV and missing ID behavior', () => {
             after[name](movie, isTV, season, episode, subSlug),
             // Encoded path separators are now rejected by the caption URL
             // allowlist, rather than forwarded as a nonexistent subtitle URL.
+            // Custom captions now use the .vtt filename required by providers.
             before[name](
               movie,
               isTV,
               season,
               episode,
               name === 'embedMasterUrl' && subSlug?.includes('/') ? undefined : subSlug,
-            ),
+            )?.replace(/(sub_url\[\]=[^&]+)/, '$1.vtt') ?? null,
           );
       }
     }
