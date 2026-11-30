@@ -2,8 +2,10 @@ import { expect, type Page } from '@playwright/test';
 import { emptySnapshot } from '../../src/lib/learning/snapshot';
 
 export async function dismissPlacement(page: Page) {
-  await page.addInitScript(() =>
-    sessionStorage.setItem('vxnta.scenechain.placement.dismissed.v1', '1'),
+  await page.addInitScript(
+    () =>
+      window.top === window &&
+      sessionStorage.setItem('vxnta.scenechain.placement.dismissed.v1', '1'),
   );
 }
 // Original, locally authored media is a browser-test fixture, never a replacement movie.

@@ -187,12 +187,16 @@ test('switching watch routes cannot retain another movie access grant or subtitl
     router.push('/watch/spider-man-brand-new-day');
   });
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Spider-Man: Brand New Day');
-  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(
+    page.locator('iframe[title$=" player"], video[aria-label="Шууд видео тоглуулагч"]'),
+  ).toHaveCount(0);
   release?.();
   await expect(
     page.getByRole('heading', { name: 'Кино үзэхэд VIP эрх хэрэгтэй', exact: true }),
   ).toBeVisible();
-  await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(
+    page.locator('iframe[title$=" player"], video[aria-label="Шууд видео тоглуулагч"]'),
+  ).toHaveCount(0);
 });
 
 test('diagnostics and direct stream requests reject guests before exposing configuration or resolving media', async ({
