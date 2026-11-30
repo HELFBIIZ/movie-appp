@@ -10,6 +10,7 @@ export function createHtmlVideoSession(
   function available() {
     return (
       video.isConnected &&
+      !video.error &&
       video.readyState >= 1 &&
       Number.isFinite(video.duration) &&
       video.duration > 0 &&
@@ -18,12 +19,17 @@ export function createHtmlVideoSession(
   }
   function update() {
     if (disposed) return;
+    if (video.error) {
+      failed();
+      return;
+    }
     if (
       !available() ||
       !Number.isFinite(video.currentTime) ||
       video.currentTime < 0 ||
       video.currentTime > video.duration + 1
     ) {
+      replay = null;
       publish(emptyCineState());
       return;
     }
@@ -44,7 +50,12 @@ export function createHtmlVideoSession(
     });
   }
   function failed() {
+    replay = null;
     if (!disposed) publish({ ...emptyCineState(), status: 'error' });
+  }
+  function reset() {
+    replay = null;
+    update();
   }
   const events = [
     'loadedmetadata',
@@ -54,10 +65,11 @@ export function createHtmlVideoSession(
     'seeking',
     'play',
     'pause',
-    'emptied',
   ];
   for (const event of events) video.addEventListener(event, update);
   video.addEventListener('error', failed);
+  video.addEventListener('loadstart', reset);
+  video.addEventListener('emptied', reset);
   update();
   function seek(seconds: number) {
     if (
@@ -98,6 +110,8 @@ export function createHtmlVideoSession(
       replay = null;
       for (const event of events) video.removeEventListener(event, update);
       video.removeEventListener('error', failed);
+      video.removeEventListener('loadstart', reset);
+      video.removeEventListener('emptied', reset);
     },
   };
 }

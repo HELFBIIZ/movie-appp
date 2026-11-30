@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { Loader2, RefreshCw, Subtitles } from 'lucide-react';
 import { captionLanguage } from '@/lib/watch/captions';
 import { timedCaptionUrl } from '@/lib/watch/caption-timing';
+import { playbackFailure, playbackFailureMessage } from '@/lib/watch/playback-failure';
 
 /** @param {{ tmdbId: number|string, isTV?: boolean, season?: number, episode?: number, variant?: number, subtitleUrl?: string, subtitleLabel?: string, subtitleOffset?: number, externalVideoRef?: (node: HTMLVideoElement|null) => void, onKeyLoadError?: () => void, onStreamInfo?: (info: {total:number,provider?:string,quality?:string}) => void, onProgress?: (seconds:number) => void, isLastVariant?:boolean }} props */
 export default function SubtitledStreamPlayer({
@@ -62,7 +63,9 @@ export default function SubtitledStreamPlayer({
           params.set('episode', String(episode));
         }
         if (force) params.set('refresh', '1');
-        const response = await fetch('/api/stream/tmdb?' + params, { signal: controller.signal });
+        const response = await fetch('/api/stream/tmdb?' + params, {
+          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(20000)]),
+        });
         const data = await response.json();
         if (!response.ok)
           throw new Error(
@@ -82,7 +85,11 @@ export default function SubtitledStreamPlayer({
         });
       } catch (failure) {
         if (!controller.signal.aborted)
-          setError(failure.message || 'Тоглуулах эх сурвалж нээгдсэнгүй.');
+          setError(
+            failure.name === 'TimeoutError'
+              ? playbackFailureMessage('timeout')
+              : failure.message || 'Тоглуулах эх сурвалж нээгдсэнгүй.',
+          );
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -109,18 +116,33 @@ export default function SubtitledStreamPlayer({
     const video = videoRef.current;
     if (!video || !stream?.url) return;
     let disposed = false;
+    let failed = false;
     let hls = null;
     let retryTimer;
     const play = () => {
-      if (!disposed) void video.play().catch(() => {});
+      if (!disposed && !failed) void video.play().catch(() => {});
     };
-    const fail = () => {
-      if (disposed) return;
-      setError('Видео ачаалсангүй. Өөр эх сурвалж сонгох эсвэл дахин оролдоорой.');
+    const fail = (reason = 'unavailable') => {
+      if (disposed || failed) return;
+      failed = true;
+      clearTimeout(startupTimer);
+      setError(playbackFailureMessage(reason));
+      // HLS network errors need not set HTMLMediaElement.error. Empty the
+      // failed source so the learning adapter loses its old playback clock.
+      hls?.destroy();
+      hls = null;
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
       if (!callbacks.current.isLastVariant && callbacks.current.onKeyLoadError && !retryTimer)
         retryTimer = setTimeout(() => {
           if (!disposed) callbacks.current.onKeyLoadError?.();
         }, 1200);
+    };
+    const mediaFailed = () => fail();
+    const metadataLoaded = () => {
+      if (video.readyState >= 1 && Number.isFinite(video.duration) && video.duration > 0)
+        clearTimeout(startupTimer);
     };
     async function attach() {
       // An authorized HTML5 file is also supported; tests use original local media.
@@ -135,12 +157,15 @@ export default function SubtitledStreamPlayer({
       } catch {
         /* Native HLS remains available. */
       }
-      if (disposed) return;
+      if (disposed || failed) return;
       if (Hls?.isSupported()) {
         hls = new Hls({ capLevelToPlayerSize: false });
         hls.on(Hls.Events.MANIFEST_PARSED, play);
         hls.on(Hls.Events.ERROR, (_event, data) => {
-          if (data?.fatal) fail();
+          const status = data?.response?.code;
+          // A denied or missing source will not recover by repeating the same
+          // request. Retain the existing, bounded next-variant behavior.
+          if (data?.fatal || [401, 403, 404, 410].includes(status)) fail(playbackFailure(status));
         });
         hls.loadSource(stream.url);
         hls.attachMedia(video);
@@ -149,13 +174,17 @@ export default function SubtitledStreamPlayer({
         video.src = stream.url;
       } else fail();
     }
-    video.addEventListener('error', fail);
-    void attach();
+    video.addEventListener('error', mediaFailed);
+    video.addEventListener('loadedmetadata', metadataLoaded);
+    const startupTimer = setTimeout(() => fail('timeout'), 25000);
+    void attach().catch(() => fail());
     return () => {
       disposed = true;
       clearTimeout(retryTimer);
+      clearTimeout(startupTimer);
       video.removeEventListener('loadedmetadata', play);
-      video.removeEventListener('error', fail);
+      video.removeEventListener('loadedmetadata', metadataLoaded);
+      video.removeEventListener('error', mediaFailed);
       hls?.destroy();
       video.pause();
       video.removeAttribute('src');

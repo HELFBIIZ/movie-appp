@@ -19,6 +19,13 @@ export default function MovieLearningStatus({
     );
   return (
     <div className="mb-3 text-xs text-slate-400">
+      {player.time === null && player.status !== 'error' && (
+        <p role="status" className="mb-3 text-slate-400">
+          {['cine', 'hls'].includes(context.provider)
+            ? 'Кинотой хараахан холбогдоогүй. Одоогоор өгүүлбэрээ гараар сонгоно.'
+            : 'Энэ тоглуулагчтай өгүүлбэр автоматаар дагахгүй. Гараар сонгож болно.'}
+        </p>
+      )}
       {!lesson.hasEnglish && !lesson.loading && (
         <p role="status" className="mb-3 text-amber-200">
           Англи хадмал олдсонгүй. Файлаар нэмж болно.

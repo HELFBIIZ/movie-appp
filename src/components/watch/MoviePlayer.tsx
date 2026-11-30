@@ -112,7 +112,11 @@ export default function MoviePlayer({
           </label>
           <button
             type="button"
-            onClick={advance}
+            onClick={() => {
+              const index = visibleTabs.findIndex((tab) => tab.id === source);
+              const next = visibleTabs[(index + 1) % visibleTabs.length];
+              if (next) setSource(next.id);
+            }}
             className="rounded-lg border border-white/10 px-2.5 py-2 text-xs text-slate-300 transition-colors hover:border-amber-300/50 hover:text-amber-200"
           >
             Өөр плеер

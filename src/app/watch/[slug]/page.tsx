@@ -214,6 +214,7 @@ function WatchMovie({ slug }: { slug: string }) {
             {gate.status === 'allowed' && (
               <>
                 <MoviePlayer
+                  key={subSlug}
                   showMoviePlayer={showMoviePlayer}
                   movie={movie}
                   source={source}

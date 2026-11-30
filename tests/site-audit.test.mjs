@@ -13,6 +13,7 @@ import { clerkCspSources } from '../src/lib/clerk-csp.mjs';
 import { verifiedClerkEmail } from '../src/lib/verified-email.ts';
 
 class Video extends EventTarget {
+  error = null;
   isConnected = true;
   readyState = 0;
   duration = Number.NaN;
@@ -68,6 +69,49 @@ test('native sentence replay uses the video boundaries and cancellation stops lo
   video.dispatchEvent(new Event('timeupdate'));
   assert.equal(video.currentTime, 6);
   assert.equal(session.replay(7, 6), false);
+  session.dispose();
+});
+
+test('a failed native source cannot regain a learning clock from late pause or time events', () => {
+  const video = new Video();
+  video.duration = 30;
+  video.readyState = 1;
+  const states = [];
+  const session = createHtmlVideoSession(video, (state) => states.push(state));
+  session.replay(3, 6, true);
+  video.error = { code: 2 };
+  video.dispatchEvent(new Event('error'));
+  video.currentTime = 8;
+  video.dispatchEvent(new Event('pause'));
+  video.dispatchEvent(new Event('timeupdate'));
+  assert.equal(states.at(-1).status, 'error');
+  assert.equal(states.at(-1).time, null);
+  assert.equal(states.at(-1).capabilities.seek, false);
+  assert.equal(video.currentTime, 8);
+  assert.equal(session.seek(5), false);
+  assert.equal(session.play(), false);
+  video.error = null;
+  video.dispatchEvent(new Event('loadedmetadata'));
+  assert.equal(states.at(-1).time, 8);
+  session.dispose();
+});
+
+test('source replacement cancels sentence loops before the new native metadata arrives', () => {
+  const video = new Video();
+  video.duration = 30;
+  video.readyState = 1;
+  const states = [];
+  const session = createHtmlVideoSession(video, (state) => states.push(state));
+  session.replay(3, 6, true);
+  video.dispatchEvent(new Event('loadstart'));
+  video.readyState = 0;
+  video.dispatchEvent(new Event('emptied'));
+  assert.equal(states.at(-1).time, null);
+  video.readyState = 1;
+  video.currentTime = 8;
+  video.dispatchEvent(new Event('loadedmetadata'));
+  assert.equal(video.currentTime, 8);
+  assert.equal(states.at(-1).time, 8);
   session.dispose();
 });
 test('converted legacy SRT becomes strict native VTT with every cue intact', () => {
