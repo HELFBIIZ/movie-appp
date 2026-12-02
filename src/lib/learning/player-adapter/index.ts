@@ -12,11 +12,17 @@ const unsupported: PlayerCapabilities = {
   seek: false,
 };
 
-// Conservative static defaults. CineSrc's documented protocol is implemented in
-// cinesrc.ts; capabilities are promoted only from observed, validated events.
+// Conservative static defaults. CineSrc and Binge protocols have adapters;
+// capabilities are promoted only from observed, validated events.
 // This registry does not assert that a particular film/stream was verified.
 export const iframeProviders = [
-  { id: 'vidsrc', origin: 'https://bingeapi.st', capabilities: unsupported },
+  {
+    id: 'vidsrc',
+    origin: 'https://bingeapi.st',
+    capabilities: unsupported,
+    documentation: 'https://bingeapi.com/docs/',
+    verification: 'runtime-events-required',
+  },
   {
     id: 'cine',
     origin: 'https://cinesrc.st',

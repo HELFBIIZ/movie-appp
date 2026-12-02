@@ -91,7 +91,7 @@ function WatchMovie({ slug }: { slug: string }) {
   useEffect(() => {
     const start = () => {
       setLearning(true);
-      setSource('cine');
+      setSource((current) => (['vidsrc', 'cine', 'hls'].includes(current) ? current : 'cine'));
     };
     window.addEventListener('vxnta:start-learning', start);
     return () => window.removeEventListener('vxnta:start-learning', start);
@@ -182,7 +182,7 @@ function WatchMovie({ slug }: { slug: string }) {
           enabled={learning}
           onChange={(next) => {
             setLearning(next);
-            if (next && learningSource === 'movie' && !['cine', 'hls'].includes(source))
+            if (next && learningSource === 'movie' && !['vidsrc', 'cine', 'hls'].includes(source))
               setSource('cine');
           }}
         />
@@ -265,6 +265,7 @@ function WatchMovie({ slug }: { slug: string }) {
                   provider: source,
                   allowed: gate.status === 'allowed' && showMoviePlayer,
                   iframeRef: movieIframeRef,
+                  embedUrl: activeEmbed,
                   nativeVideoNode,
                   onSelectProvider: setSource,
                   englishSubtitleUrl: subtitleLabel === 'English' ? subtitleUrl : undefined,

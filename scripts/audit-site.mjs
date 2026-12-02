@@ -152,6 +152,18 @@ const duplicates = [
       .map((movie) => movie.slug),
   ),
 ];
+const films = catalog.filter((movie) => movie.mediaType === 'movie');
+const aliasIdentityConflicts = Object.entries(aliases).flatMap(([alias, original]) => {
+  const selected = catalog.find((movie) => movie.slug === alias);
+  const source = catalog.find((movie) => movie.slug === original);
+  return selected &&
+    source &&
+    selected.tmdbId &&
+    source.tmdbId &&
+    (Number(selected.tmdbId) !== Number(source.tmdbId) || selected.mediaType !== source.mediaType)
+    ? [{ alias, original, selectedTmdbId: selected.tmdbId, sourceTmdbId: source.tmdbId }]
+    : [];
+});
 const report = {
   generatedAt: new Date().toISOString(),
   verificationScope:
@@ -161,6 +173,12 @@ const report = {
     uniqueSlugs: new Set(catalog.map((movie) => movie.slug)).size,
     missingTmdbIds: catalog.filter((movie) => !movie.tmdbId).length,
     tvEntries: catalog.filter((movie) => movie.mediaType === 'tv').length,
+    filmEntries: films.length,
+    filmsWithMongolianCues: films.filter((movie) => movie.subtitleAvailable).length,
+    filmsMissingMongolianCues: films.filter((movie) => !movie.subtitleAvailable).length,
+    filmsWithPartialMongolian: films.filter(
+      (movie) => movie.subtitleAvailable && movie.subtitlePartial,
+    ).length,
     defaultSubtitleAvailable: catalog.filter((movie) => movie.subtitleAvailable).length,
     defaultSubtitleMissing: catalog.filter((movie) => !movie.subtitleAvailable).length,
     subtitleAssets: tracks.length,
@@ -179,6 +197,7 @@ const report = {
   ),
   duplicates,
   subtitleAliases: aliases,
+  subtitleAliasIdentityConflicts: aliasIdentityConflicts,
   databaseTables: [
     ...new Set(
       [

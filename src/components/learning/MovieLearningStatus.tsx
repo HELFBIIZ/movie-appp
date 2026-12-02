@@ -21,7 +21,7 @@ export default function MovieLearningStatus({
     <div className="mb-3 text-xs text-slate-400">
       {player.time === null && player.status !== 'error' && (
         <p role="status" className="mb-3 text-slate-400">
-          {['cine', 'hls'].includes(context.provider)
+          {['vidsrc', 'cine', 'hls'].includes(context.provider)
             ? 'Кинотой хараахан холбогдоогүй. Одоогоор өгүүлбэрээ гараар сонгоно.'
             : 'Энэ тоглуулагчтай өгүүлбэр автоматаар дагахгүй. Гараар сонгож болно.'}
         </p>
@@ -60,7 +60,7 @@ export default function MovieLearningStatus({
           {lesson.hasEnglish ? 'Хадмалын файл' : 'Англи хадмал нэмэх'}
         </summary>
         <div className="mt-3 space-y-3 rounded-xl border border-white/10 p-4">
-          {!['cine', 'hls'].includes(context.provider) && (
+          {!['vidsrc', 'cine', 'hls'].includes(context.provider) && (
             <button
               type="button"
               onClick={() => context.onSelectProvider('cine')}
