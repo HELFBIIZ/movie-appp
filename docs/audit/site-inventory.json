@@ -1,11 +1,15 @@
 {
-  "generatedAt": "2026-11-27T02:01:46.966Z",
+  "generatedAt": "2026-12-01T02:36:36.229Z",
   "verificationScope": "Static effective catalog and local assets only. A Cyrillic cue is not proof of Mongolian semantic accuracy, licensed provenance, media identity, or actual player playback.",
   "totals": {
     "catalogEntries": 1715,
     "uniqueSlugs": 1715,
     "missingTmdbIds": 129,
     "tvEntries": 914,
+    "filmEntries": 801,
+    "filmsWithMongolianCues": 689,
+    "filmsMissingMongolianCues": 112,
+    "filmsWithPartialMongolian": 470,
     "defaultSubtitleAvailable": 689,
     "defaultSubtitleMissing": 1026,
     "subtitleAssets": 690,
@@ -13,8 +17,8 @@
     "detectedPartial": 469,
     "translatedCuePresence": 597360,
     "untranslatedCuePresence": 328734,
-    "pageRoutes": 18,
-    "apiRoutes": 53
+    "pageRoutes": 19,
+    "apiRoutes": 54
   },
   "categories": {
     "upcoming": 123,
@@ -25,13 +29,33 @@
   },
   "duplicates": [],
   "subtitleAliases": {
-    "whiplash-1961": "whiplash",
     "fury-2014": "fury",
     "taxi-driver-1976": "taxi-driver",
     "the-handmaiden-2016": "the-handmaiden",
     "the-hateful-eight-2015": "the-hateful-eight"
   },
+  "subtitleAliasIdentityConflicts": [
+    {
+      "alias": "fury-2014",
+      "original": "fury",
+      "selectedTmdbId": 228150,
+      "sourceTmdbId": 3232
+    },
+    {
+      "alias": "the-handmaiden-2016",
+      "original": "the-handmaiden",
+      "selectedTmdbId": 290098,
+      "sourceTmdbId": "290098"
+    },
+    {
+      "alias": "the-hateful-eight-2015",
+      "original": "the-hateful-eight",
+      "selectedTmdbId": 273248,
+      "sourceTmdbId": 320534
+    }
+  ],
   "databaseTables": [
+    "account_devices",
     "checkout_requests",
     "external_identities",
     "favorites",
@@ -54,6 +78,7 @@
     "rewards",
     "roles",
     "security_logs",
+    "session_devices",
     "session_tokens",
     "sessions",
     "subscription_plans",
@@ -24982,7 +25007,7 @@
       "mongolianCues": 0,
       "subtitlePartial": true,
       "subtitleEpisodeFiles": 0,
-      "unscopedSeriesFile": true,
+      "unscopedSeriesFile": false,
       "movieIdentityVerified": false,
       "translationQualityVerified": false
     },
@@ -55716,6 +55741,7 @@
     "/admin",
     "/admin/payments",
     "/admin/users",
+    "/dictionary-sources",
     "/genre/[slug]",
     "/help",
     "/learn",
@@ -55916,6 +55942,16 @@
       "path": "/api/favorites",
       "methods": ["GET", "POST"],
       "source": "src/app/api/favorites/route.js",
+      "sessionGuardReferenced": false,
+      "adminGuardReferenced": false,
+      "subscriptionGuardReferenced": false,
+      "webhookOrCron": false,
+      "clerkGuardReferenced": false
+    },
+    {
+      "path": "/api/health",
+      "methods": ["GET"],
+      "source": "src/app/api/health/route.ts",
       "sessionGuardReferenced": false,
       "adminGuardReferenced": false,
       "subscriptionGuardReferenced": false,

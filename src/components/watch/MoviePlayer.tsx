@@ -1,10 +1,11 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObject } from 'react';
 import type { Movie } from '@/types/movie';
 import type { WatchXp } from '@/types/api';
 import type { PlayerTab } from '@/lib/watch/providers';
 import SubtitledStreamPlayer from '@/components/SubtitledStreamPlayer';
+import { connectBingeFrame } from '@/lib/learning/player-adapter/binge-bridge';
 
 type Props = {
   showMoviePlayer: boolean;
@@ -59,6 +60,17 @@ export default function MoviePlayer({
   useEffect(() => {
     failureHandler.current = onPlayerFailure;
   }, [onPlayerFailure]);
+
+  useLayoutEffect(() => {
+    const frame = movieIframeRef.current;
+    if (!showMoviePlayer || source !== 'vidsrc' || !frame || !movie.tmdbId) return;
+    const connection = connectBingeFrame(frame, movie.tmdbId, () => {}, {
+      mediaType: isTV ? 'tv' : 'movie',
+      season,
+      episode,
+    });
+    return () => connection.dispose();
+  }, [showMoviePlayer, source, movie.tmdbId, isTV, season, episode, activeEmbed, movieIframeRef]);
 
   const advance = useCallback(() => {
     failureHandler.current?.();
@@ -151,9 +163,12 @@ export default function MoviePlayer({
           ) : (
             <iframe
               ref={movieIframeRef}
-              key={`${movie.tmdbId}-${source}-${season}-${episode}`}
+              key={`${movie.tmdbId}-${source}-${season}-${episode}-${activeEmbed}`}
               src={activeEmbed ?? undefined}
-              onLoad={() => setFrameStatus('ready')}
+              onLoad={(event) => {
+                event.currentTarget.dataset.loadedSrc = event.currentTarget.src;
+                setFrameStatus('ready');
+              }}
               onError={() => setFrameStatus('failed')}
               className="h-full w-full"
               frameBorder="0"
@@ -165,12 +180,14 @@ export default function MoviePlayer({
           )}
         </div>
 
-        {(source === 'vidsrc' || source === 'embedmaster') && (
-          <div className="flex items-start gap-2 border-t border-slate-800 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-300">
-            <span aria-hidden="true">💡</span>
-            <span>Монгол хадмал тоглуулагч дотор CC товчоор сонгогдоно.</span>
-          </div>
-        )}
+        {['vidsrc', 'embedmaster'].includes(source) &&
+          subtitleUrl &&
+          subtitleLabel === 'Mongolian' && (
+            <div className="flex items-start gap-2 border-t border-slate-800 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-300">
+              <span aria-hidden="true">💡</span>
+              <span>Монгол хадмал тоглуулагч дотор CC товчоор сонгогдоно.</span>
+            </div>
+          )}
         {source === 'cine' && (
           <div className="border-t border-slate-800 bg-amber-500/10 px-4 py-2 text-xs text-amber-300">
             Тоглуулагчийн CC хадмал ба сургалтын хадмал тусдаа. Утга зөрвөл сургалтын «Утга

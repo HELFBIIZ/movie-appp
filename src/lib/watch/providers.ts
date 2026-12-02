@@ -19,6 +19,8 @@ export function vidsrcUrl(
     ? `https://bingeapi.st/embed/tv/${movie.tmdbId}/${season || 1}/${episode || 1}`
     : `https://bingeapi.st/embed/movie/${movie.tmdbId}`;
   const params = ['theme=dark', 'color=c9a227'];
+  // Episode selection belongs to our page so its EN/MN tracks change together.
+  if (isTV) params.push('episodes=0', 'next=0', 'autonext=0');
   if (subUrl) {
     params.push(`sub_url=${encodeURIComponent(subUrl)}`);
     params.push(`sub_lang=${captionLanguage(selection?.label || 'Mongolian')}`);
