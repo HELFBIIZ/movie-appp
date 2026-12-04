@@ -479,6 +479,10 @@ html {
   html {
     scroll-behavior: auto;
   }
+
+  .scroll-smooth {
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Gradient text */
