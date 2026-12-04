@@ -17,6 +17,7 @@ const generatedMovies = (fetchedCatalog.movies || [])
   .filter((movie) => movie?.slug && !curatedSlugs.has(movie.slug))
   .map((movie) => ({
     ...movie,
+    ratingSource: 'TMDB' as const,
     poster: movie.poster || makePosterUrl(movie.title),
     banner: movie.banner || makeBannerUrl(movie.title),
   }));
@@ -25,6 +26,7 @@ const kdramaCatalogMovies = (kdramaCatalog || [])
   .filter((movie) => movie?.slug)
   .map((movie) => ({
     ...movie,
+    ratingSource: 'TMDB' as const,
     poster: kdramaArt[movie.slug]?.poster || makePosterUrl(movie.title),
     banner: kdramaArt[movie.slug]?.banner || makeBannerUrl(movie.title),
     tmdbId: kdramaArt[movie.slug]?.tmdbId || null,
@@ -34,6 +36,7 @@ const westernCatalogMovies = (westernCatalog || [])
   .filter((movie) => movie?.slug)
   .map((movie) => ({
     ...movie,
+    ratingSource: 'TMDB' as const,
     poster: movie.poster || makePosterUrl(movie.title),
     banner: movie.banner || makeBannerUrl(movie.title),
   }));

@@ -48,7 +48,7 @@ export function Carousel({ children, opts = {}, className = '' }) {
 
     el.scrollBy({
       left: direction * scrollAmount,
-      behavior: 'smooth',
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
     });
   };
 
@@ -76,7 +76,7 @@ export function CarouselItem({ children, className = '' }) {
   return <div className={`flex-shrink-0 snap-start ${className}`}>{children}</div>;
 }
 
-export function CarouselNext({ className = '' }) {
+export function CarouselNext({ className = '', 'aria-label': ariaLabel = 'Scroll next' }) {
   const { scrollByAmount, canScrollNext } = React.useContext(CarouselContext);
 
   return (
@@ -85,14 +85,14 @@ export function CarouselNext({ className = '' }) {
       onClick={() => scrollByAmount(1)}
       disabled={!canScrollNext}
       className={`absolute right-0 top-1/2 -translate-y-1/2 z-10 rounded-full border border-gray-200 bg-white p-2 text-lg shadow-md transition-opacity hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
-      aria-label="Scroll next"
+      aria-label={ariaLabel}
     >
       →
     </button>
   );
 }
 
-export function CarouselPrevious({ className = '' }) {
+export function CarouselPrevious({ className = '', 'aria-label': ariaLabel = 'Scroll previous' }) {
   const { scrollByAmount, canScrollPrev } = React.useContext(CarouselContext);
 
   return (
@@ -101,7 +101,7 @@ export function CarouselPrevious({ className = '' }) {
       onClick={() => scrollByAmount(-1)}
       disabled={!canScrollPrev}
       className={`absolute left-0 top-1/2 -translate-y-1/2 z-10 rounded-full border border-gray-200 bg-white p-2 text-lg shadow-md transition-opacity hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
-      aria-label="Scroll previous"
+      aria-label={ariaLabel}
     >
       ←
     </button>
