@@ -170,6 +170,10 @@ test('search and mobile navigation preserve their existing results and URLs', as
 });
 
 test('homepage sections stay ordered and usable at desktop and mobile widths', async ({ page }) => {
+  test.skip(
+    process.env.VXNTA_VISUAL_BASELINE === '1',
+    'The visual baseline predates the homepage section contract.',
+  );
   await page.goto('/');
   await ready(page);
 
