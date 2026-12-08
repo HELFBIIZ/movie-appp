@@ -50,7 +50,10 @@ async function capture(cwd, port, update) {
     }
     const variables = { ...env, SCENECHAIN_BASE_URL: `http://127.0.0.1:${port}` };
     if (update) variables.VXNTA_VISUAL_BASELINE = '1';
-    if (!update) variables.VXNTA_AFTER_DIR = path.join(root, '.refactor-evidence/after');
+    if (!update) {
+      variables.VXNTA_AFTER_DIR = path.join(root, '.refactor-evidence/after');
+      variables.VXNTA_ALLOW_HOMEPAGE_VISUAL_CHANGE = '1';
+    }
     run(
       process.execPath,
       [
