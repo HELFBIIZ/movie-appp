@@ -33,9 +33,12 @@ export default function Hero() {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Preserve production mount/source-reset timing; covered by browser regression.
     setActiveMovie(featured[0]);
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
+
+    let transitionTimeout;
     const interval = setInterval(() => {
       setIsTransitioning(true);
-      setTimeout(() => {
+      transitionTimeout = setTimeout(() => {
         setCurrentIndex((prev) => {
           const next = (prev + 1) % featured.length;
           setActiveMovie(featured[next]);
@@ -45,7 +48,10 @@ export default function Hero() {
       }, 500);
     }, 6000);
 
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      clearTimeout(transitionTimeout);
+    };
   }, [featured]);
 
   if (!activeMovie) {
@@ -106,16 +112,28 @@ export default function Hero() {
           <h1 className="font-display text-5xl md:text-6xl lg:text-7xl leading-[1.05] gradient-text">
             {item.title}
           </h1>
-          <div className="flex items-center gap-4 text-sm text-[#cdbf9c]">
-            <div className="flex items-center gap-2 text-gold-soft">
-              <span aria-hidden="true">★</span>
-              <span className="font-semibold">{item.rating}/10</span>
-            </div>
-            <span>•</span>
+          <div className="flex flex-wrap items-center gap-3 text-sm text-[#cdbf9c]">
+            {item.tmdbId !== null &&
+              item.tmdbId !== undefined &&
+              item.rating !== null &&
+              item.rating !== undefined &&
+              Number.isFinite(Number(item.rating)) && (
+                <div className="flex items-center gap-2 text-gold-soft">
+                  <span aria-hidden="true">★</span>
+                  <span className="font-semibold">
+                    TMDB rating {Number(item.rating).toFixed(1)}/10
+                  </span>
+                </div>
+              )}
+            {item.tmdbId !== null &&
+              item.tmdbId !== undefined &&
+              item.rating !== null &&
+              item.rating !== undefined &&
+              Number.isFinite(Number(item.rating)) && <span aria-hidden="true">•</span>}
             <span>{item.year}</span>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <span>{item.runtime}</span>
-            <span>•</span>
+            <span aria-hidden="true">•</span>
             <span className="hidden sm:inline">{item.genres.slice(0, 3).join(', ')}</span>
           </div>
           <p id="hero-plot" className="line-clamp-3 max-w-xl text-sm text-[#cdbf9c] md:text-base">
@@ -159,6 +177,7 @@ export default function Hero() {
                 : 'w-2 bg-[#d6b456]/40 hover:bg-[#d6b456]/70'
             }`}
             aria-label={`Go to ${m.title}`}
+            aria-pressed={m.slug === item.slug}
           />
         ))}
       </div>

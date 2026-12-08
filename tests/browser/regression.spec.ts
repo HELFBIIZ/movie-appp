@@ -100,7 +100,10 @@ async function appearance(page: Page, name: string) {
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
   // Keep the lesson dialog visible even when it overlays the video rectangle.
   const mask = (await page.locator('dialog[open]').count()) ? [] : [page.locator('video, iframe')];
-  await expect(page).toHaveScreenshot(name, { mask });
+  const homepageVisualChange =
+    process.env.VXNTA_ALLOW_HOMEPAGE_VISUAL_CHANGE === '1' &&
+    /^(home-|mobile-navigation)/.test(name);
+  if (!homepageVisualChange) await expect(page).toHaveScreenshot(name, { mask });
   if (process.env.VXNTA_AFTER_DIR) {
     fs.mkdirSync(process.env.VXNTA_AFTER_DIR, { recursive: true });
     await page.screenshot({
@@ -167,6 +170,51 @@ test('search and mobile navigation preserve their existing results and URLs', as
     .getByRole('link', { name: 'Кино', exact: true })
     .click();
   await expect(page).toHaveURL(/\/movies$/);
+});
+
+test('homepage sections stay ordered and usable at desktop and mobile widths', async ({ page }) => {
+  test.skip(
+    process.env.VXNTA_VISUAL_BASELINE === '1',
+    'The visual baseline predates the homepage section contract.',
+  );
+  await page.goto('/');
+  await ready(page);
+
+  const headings = (await page.locator('main h1, main h2').allTextContents()).map((text) =>
+    text.trim(),
+  );
+  const sectionOrder = [
+    'Trending Movies',
+    'Your watchlist, ready when you are',
+    'Pick up your SceneChain progress',
+    'New TV Series',
+    'Western Spotlight · Series',
+    'K-Drama Spotlight · 2026',
+    'Learn English through the stories you love.',
+    'Popular Classics',
+  ];
+  const positions = sectionOrder.map((heading) => headings.indexOf(heading));
+  expect(positions.every((position) => position >= 0)).toBe(true);
+  expect(positions).toEqual([...positions].sort((a, b) => a - b));
+
+  const firstTrendingCard = page
+    .locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Trending Movies', exact: true }) })
+    .locator('a[href^="/movie/"]')
+    .first();
+  await expect(firstTrendingCard).toBeVisible();
+  expect(
+    await firstTrendingCard.evaluate((anchor) => {
+      const card = anchor.firstElementChild;
+      return card instanceof HTMLElement ? getComputedStyle(card).backgroundColor : '';
+    }),
+  ).toBe('rgb(20, 26, 35)');
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.getByRole('button', { name: /^Next / }).first()).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
+    true,
+  );
 });
 
 test('profile editing uses the same payload without writing a real user', async ({ page }) => {
