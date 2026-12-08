@@ -37,8 +37,8 @@ export default function SearchAndFilters({ movies }) {
         switch (sortBy) {
           case 'rating':
             return (
-              (b.ratingSource === 'TMDB' ? Number(b.rating) || 0 : 0) -
-              (a.ratingSource === 'TMDB' ? Number(a.rating) || 0 : 0)
+              (b.tmdbId !== null && b.tmdbId !== undefined ? Number(b.rating) || 0 : 0) -
+              (a.tmdbId !== null && a.tmdbId !== undefined ? Number(a.rating) || 0 : 0)
             );
           case 'year':
             return b.year - a.year;

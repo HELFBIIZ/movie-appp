@@ -113,7 +113,8 @@ export default function Hero() {
             {item.title}
           </h1>
           <div className="flex flex-wrap items-center gap-3 text-sm text-[#cdbf9c]">
-            {item.ratingSource === 'TMDB' &&
+            {item.tmdbId !== null &&
+              item.tmdbId !== undefined &&
               item.rating !== null &&
               item.rating !== undefined &&
               Number.isFinite(Number(item.rating)) && (
@@ -124,7 +125,8 @@ export default function Hero() {
                   </span>
                 </div>
               )}
-            {item.ratingSource === 'TMDB' &&
+            {item.tmdbId !== null &&
+              item.tmdbId !== undefined &&
               item.rating !== null &&
               item.rating !== undefined &&
               Number.isFinite(Number(item.rating)) && <span aria-hidden="true">•</span>}

@@ -116,7 +116,8 @@ export default function MovieCarousel({ title, movies, categoryTag, seeAllHref }
                         <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover/movie:opacity-100" />
                       </div>
                       <div className="px-1 pb-1 pt-2">
-                        {movie.ratingSource === 'TMDB' &&
+                        {movie.tmdbId !== null &&
+                        movie.tmdbId !== undefined &&
                         movie.rating !== null &&
                         movie.rating !== undefined &&
                         Number.isFinite(Number(movie.rating)) ? (

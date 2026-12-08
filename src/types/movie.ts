@@ -15,7 +15,6 @@ export interface Movie {
   poster: string;
   banner: string;
   tmdbId?: TmdbId | null;
-  ratingSource?: 'TMDB';
   trailerYouTubeId?: string | null;
   trailerSource?: string;
   episodes?: number;
