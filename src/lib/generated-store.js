@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { completeReviewedCaptions } from './learning/complete-captions.ts';
 
 const DIR = path.join(process.cwd(), 'data', 'subtitles');
 const MANIFEST = path.join(DIR, 'manifest.json');
@@ -47,9 +48,20 @@ export function getGenerated(slug) {
   const file = path.resolve(DIR, entry.file);
   if (!file.startsWith(path.resolve(DIR) + path.sep)) return null;
   if (!fs.existsSync(file)) return null;
+  const original = fs.readFileSync(file, 'utf8');
+  // Completed files (including the fingerprinted +62s MN track) stay intact.
+  const repaired = entry.partial
+    ? completeReviewedCaptions(original)
+    : { content: original, completed: 0 };
   return {
-    content: fs.readFileSync(file, 'utf8'),
-    meta: alias ? { ...entry, aliasOf: alias } : entry,
+    content: repaired.content,
+    meta: {
+      ...entry,
+      ...(alias ? { aliasOf: alias } : {}),
+      ...(repaired.completed
+        ? { reviewedCueCompletions: repaired.completed, completionRevision: 'reviewed-phrases-v1' }
+        : {}),
+    },
   };
 }
 
