@@ -1,154 +1,68 @@
-import { expect, test, type Page } from '@playwright/test';
-import { readFileSync } from 'node:fs';
-import { dismissPlacement } from './learning-fixtures';
+import { expect, test } from '@playwright/test';
+import { cineFixture, seekMovie } from './cine-fixtures';
 
-async function setup(page: Page) {
-  await dismissPlacement(page);
-  await page.route('**/api/watch/inception', (route) => route.fulfill({ json: { allowed: true } }));
-  await page.route('https://bingeapi.st/**', (route) => route.abort());
-  await page.route(/\/api\/subtitles\/mongolian\/inception(?:\.vtt)?$/, (route) =>
-    route.fulfill({
-      contentType: 'text/vtt',
-      body: 'WEBVTT\n\n00:01.000 --> 00:04.000\nБид дахин оролдож болно.\n',
-    }),
-  );
-  await page.route('**/api/learning/subtitles?**', (route) =>
-    route.fulfill({
-      json: {
-        english: 'WEBVTT\n\n00:01.000 --> 00:04.000\nWe can try again.\n',
-        mongolian: '',
-        notice: 'Original media fixture only.',
-      },
-    }),
-  );
-  await page.route('**/qa/recovery.webm', (route) =>
-    route.fulfill({
-      body: readFileSync('tests/fixtures/last-train.webm'),
-      contentType: 'video/webm',
-    }),
-  );
-  await page.goto('/watch/inception', { waitUntil: 'domcontentloaded' });
-  return page.getByRole('combobox', { name: 'Тоглуулагч', exact: true });
-}
-
-test('real HLS denial advances through a bounded candidate list, clears the clock and supports a successful retry', async ({
+test('a real provider error advances once to the backup and never loops through sources', async ({
   page,
+  baseURL,
 }) => {
-  let denied = true;
-  const variants: number[] = [];
-  let manifestRequests = 0;
-  await page.route('**/api/stream/tmdb?**', (route) => {
-    const query = new URL(route.request().url()).searchParams;
-    variants.push(Number(query.get('variant')));
-    return route.fulfill({
-      json: {
-        url: denied ? '/qa/denied.m3u8' : '/qa/recovery.webm',
-        provider: 'Original protocol fixture',
-        candidates: [{}, {}],
-      },
-    });
-  });
-  await page.route('**/qa/denied.m3u8', (route) => {
-    manifestRequests++;
-    return route.fulfill({ status: 403, json: { error: 'Fixture access denied' } });
-  });
-  const player = await setup(page);
-  await player.selectOption('hls');
-  await page.getByRole('button', { name: 'Үг сурах', exact: true }).click();
-  await expect.poll(() => variants, { timeout: 15000 }).toEqual([0, 1]);
+  await cineFixture(page, baseURL!);
+  await page.goto('/watch/inception?learn=1');
+  const select = page.getByRole('combobox', { name: 'Тоглуулагч', exact: true });
+  const video = page.frameLocator('iframe[title="Inception player"]').locator('video');
+  await expect
+    .poll(() => video.evaluate((node: HTMLVideoElement) => node.readyState))
+    .toBeGreaterThan(0);
+  await video.evaluate((node) => node.dispatchEvent(new Event('error')));
+  await expect(select).toHaveValue('vidsrc');
+  await expect(page.getByTestId('movie-caption')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Дахин сонсох', exact: true })).toBeDisabled();
+  await page.locator('iframe[title="Inception player"]').dispatchEvent('error');
+  await expect(select).toHaveValue('vidsrc');
   await expect(
-    page.getByText('Видео эх үүсвэр хандалтыг хаасан байна. Өөр тоглуулагч сонгоорой.', {
-      exact: true,
-    }),
+    page.getByRole('status').filter({ hasText: 'Нөөц плеер ачаалсангүй' }),
   ).toBeVisible();
-  expect(manifestRequests).toBe(2);
-  const practice = page.getByRole('region', { name: 'Өгүүлбэрээр үг сурах' });
-  await expect(practice.getByRole('button', { name: 'Дахин сонсох', exact: true })).toBeDisabled();
-  await expect(
-    page.getByText('Кинотой хараахан холбогдоогүй. Одоогоор өгүүлбэрээ гараар сонгоно.', {
-      exact: true,
-    }),
-  ).toBeVisible();
-  denied = false;
-  await page.getByRole('button', { name: 'Дахин оролдох', exact: true }).click();
-  await expect(practice.getByRole('button', { name: 'Дахин сонсох', exact: true })).toBeEnabled();
-  await expect(
-    page.getByText('Видео эх үүсвэр хандалтыг хаасан байна. Өөр тоглуулагч сонгоорой.', {
-      exact: true,
-    }),
-  ).toHaveCount(0);
-  expect(variants).toEqual([0, 1, 1]);
-  await page.getByRole('button', { name: 'Өөр плеер', exact: true }).click();
-  await expect(player).toHaveValue('vidsrc');
+  await select.selectOption('cine');
+  await expect(page.getByRole('slider', { name: 'Киноны хугацаа', exact: true })).toBeEnabled();
 });
 
-test('a media source that never delivers metadata reaches a visible deadline and can retry', async ({
+test('loading an iframe without media metadata reaches the bounded timeout instead of reporting success', async ({
   page,
+  baseURL,
 }) => {
-  let release: (() => void) | undefined;
-  const pending = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  await page.route('**/qa/pending.webm', async (route) => {
-    await pending;
-    await route.abort().catch(() => {});
-  });
-  await page.route('**/api/stream/tmdb?**', (route) =>
-    route.fulfill({
-      json: {
-        url: '/qa/pending.webm',
-        provider: 'Original protocol fixture',
-        candidates: [{}],
-      },
-    }),
+  await cineFixture(page, baseURL!);
+  await page.route('https://cinesrc.st/embed/**', (route) =>
+    route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>No media</title>' }),
   );
-  try {
-    const player = await setup(page);
-    await player.selectOption('hls');
-    await expect(
-      page.getByText(
-        'Видео нээгдэх хугацаа хэтэрлээ. Дахин оролдох эсвэл өөр тоглуулагч сонгоорой.',
-        { exact: true },
-      ),
-    ).toBeVisible({ timeout: 35000 });
-    await expect(page.getByRole('button', { name: 'Дахин оролдох', exact: true })).toBeEnabled();
-  } finally {
-    release?.();
-  }
+  await page.clock.install();
+  await page.goto('/watch/inception');
+  const select = page.getByRole('combobox', { name: 'Тоглуулагч', exact: true });
+  await expect(select).toHaveValue('cine');
+  await expect(page.getByRole('slider', { name: 'Киноны хугацаа', exact: true })).toBeDisabled();
+  await page.clock.fastForward(46000);
+  await expect(select).toHaveValue('vidsrc');
 });
 
-test('losing a previously playable native source disables sentence replay until a fresh load succeeds', async ({
+test('changing the provider source clears the old captions and clock until real metadata and time return', async ({
   page,
+  baseURL,
 }) => {
-  await page.route('**/api/stream/tmdb?**', (route) =>
-    route.fulfill({
-      json: {
-        url: '/qa/recovery.webm',
-        provider: 'Original protocol fixture',
-        candidates: [{}],
-      },
-    }),
+  await cineFixture(page, baseURL!);
+  await page.goto('/watch/inception?learn=1');
+  const seek = page.getByRole('slider', { name: 'Киноны хугацаа', exact: true });
+  await expect(seek).toBeEnabled();
+  await seekMovie(page, 2);
+  await expect(page.getByTestId('movie-caption')).toContainText('Бид дахин');
+  const body = page.frameLocator('iframe[title="Inception player"]').locator('body');
+  await body.evaluate(() =>
+    parent.postMessage({ type: 'cinesrc:sourceused', sourceId: 'fixture B' }, '*'),
   );
-  await page.route('**/qa/broken.webm', (route) => route.fulfill({ status: 404 }));
-  const player = await setup(page);
-  await player.selectOption('hls');
-  await page.getByRole('button', { name: 'Үг сурах', exact: true }).click();
-  const replay = page
-    .getByRole('region', { name: 'Өгүүлбэрээр үг сурах' })
-    .getByRole('button', { name: 'Дахин сонсох', exact: true });
-  await expect(replay).toBeEnabled();
-  await page
-    .getByLabel('Шууд видео тоглуулагч', { exact: true })
-    .evaluate((video: HTMLVideoElement) => {
-      video.src = '/qa/broken.webm';
-      video.load();
-    });
-  await expect(
-    page.getByText('Видео ачаалсангүй. Дахин оролдох эсвэл өөр тоглуулагч сонгоорой.', {
-      exact: true,
-    }),
-  ).toBeVisible();
-  await expect(replay).toBeDisabled();
-  await page.getByRole('button', { name: 'Дахин оролдох', exact: true }).click();
-  await expect(replay).toBeEnabled();
+  await expect(page.getByTestId('movie-caption')).toBeEmpty();
+  await expect(seek).toBeDisabled();
+  await expect(page.getByRole('button', { name: 'Дахин сонсох', exact: true })).toBeDisabled();
+  await body.evaluate(() => {
+    const video = document.querySelector('video')!;
+    video.dispatchEvent(new Event('loadedmetadata'));
+  });
+  await expect(seek).toBeEnabled();
+  await expect(page.getByTestId('movie-caption')).toContainText('Бид дахин');
 });

@@ -3,6 +3,7 @@ import { useCallback, useLayoutEffect, useRef, useState, type RefObject } from '
 import { createCineSession, emptyCineState } from '@/lib/learning/player-adapter/cinesrc';
 import { createHtmlVideoSession } from '@/lib/learning/player-adapter/html-video';
 import { connectBingeFrame } from '@/lib/learning/player-adapter/binge-bridge';
+import { connectCineFrame } from '@/lib/learning/player-adapter/cine-bridge';
 
 export type MoviePlayerContext = {
   tmdbId: number | string | null | undefined;
@@ -10,6 +11,7 @@ export type MoviePlayerContext = {
   allowed: boolean;
   iframeRef: RefObject<HTMLIFrameElement | null>;
   embedUrl?: string | null;
+  playerInstance?: number;
   nativeVideoNode?: HTMLVideoElement | null;
   onSelectProvider: (provider: string) => void;
   englishSubtitleUrl?: string | null;
@@ -40,7 +42,7 @@ export function useMoviePlayer(enabled: boolean, context?: MoviePlayerContext) {
   const season = context?.season ?? 1;
   const episode = context?.episode ?? 1;
   const embedUrl = context?.embedUrl ?? '';
-  const key = `${enabled}:${allowed}:${provider}:${tmdbId}:${mediaType}:${season}:${episode}:${embedUrl}`;
+  const key = `${enabled}:${allowed}:${provider}:${tmdbId}:${mediaType}:${season}:${episode}:${embedUrl}:${context?.playerInstance ?? 0}`;
   // Install before a fast iframe can send its one-time duration event.
   useLayoutEffect(() => {
     const publish = (state: ReturnType<typeof emptyCineState>) => setObserved({ key, state });
@@ -65,20 +67,11 @@ export function useMoviePlayer(enabled: boolean, context?: MoviePlayerContext) {
         session.current = null;
       };
     }
-    const adapter = createCineSession(frame, tmdbId, publish, identity);
+    const adapter = connectCineFrame(frame, tmdbId, publish, identity);
     session.current = adapter;
-    const onLoad = () => {
-      adapter.reset();
-      adapter.requestClock();
-    };
-    window.addEventListener('message', adapter.receive);
-    frame.addEventListener('load', onLoad);
-    adapter.requestClock();
     return () => {
       adapter.dispose();
       session.current = null;
-      window.removeEventListener('message', adapter.receive);
-      frame.removeEventListener('load', onLoad);
     };
   }, [enabled, allowed, provider, tmdbId, frameRef, nativeVideo, key, mediaType, season, episode]);
   return {

@@ -52,16 +52,21 @@ function isBoundFrame(frame: Frame, tmdbId: number | string, identity: EpisodeId
   if (!frame.isConnected || !frame.contentWindow) return false;
   try {
     const url = new URL(frame.src);
+    const keys = [...url.searchParams.keys()];
+    const allowed = identity.mediaType === 'tv' ? ['s', 'e', 'controls', 'autonext'] : ['controls'];
+    const validOptions =
+      keys.every((key) => allowed.includes(key) && url.searchParams.getAll(key).length === 1) &&
+      (!url.searchParams.has('controls') || url.searchParams.get('controls') === 'false') &&
+      (!url.searchParams.has('autonext') || url.searchParams.get('autonext') === 'false');
     return (
       url.origin === CINESRC_ORIGIN &&
       Number.isSafeInteger(Number(tmdbId)) &&
       Number(tmdbId) > 0 &&
       url.pathname === `/embed/${identity.mediaType}/${tmdbId}` &&
-      (identity.mediaType === 'movie'
-        ? !url.search
-        : url.searchParams.get('s') === String(identity.season) &&
-          url.searchParams.get('e') === String(identity.episode) &&
-          [...url.searchParams.keys()].length === 2) &&
+      validOptions &&
+      (identity.mediaType === 'movie' ||
+        (url.searchParams.get('s') === String(identity.season) &&
+          url.searchParams.get('e') === String(identity.episode))) &&
       !url.hash &&
       !url.username &&
       !url.password
@@ -163,7 +168,10 @@ export function createCineSession(
     if (data.type === 'cinesrc:play') state.capabilities.play = true;
     if (data.type === 'cinesrc:pause') state.capabilities.pause = true;
     if (data.type === 'cinesrc:pause') range = null;
-    if (data.type === 'cinesrc:loadedmetadata') state.duration = data.duration ?? null;
+    if (data.type === 'cinesrc:loadedmetadata') {
+      state.duration = data.duration ?? null;
+      requestClock();
+    }
     if (data.type === 'cinesrc:response') {
       if (data.command === 'getDuration') state.duration = data.result!;
       if (data.command === 'getCurrentTime') reportedTime = data.result!;
@@ -214,11 +222,12 @@ export function createCineSession(
     publish();
   }
   function send(
-    command: 'seek' | 'pause' | 'play' | 'getCurrentTime' | 'getDuration',
-    args: number[] = [],
+    command:
+      'seek' | 'pause' | 'play' | 'getCurrentTime' | 'getDuration' | 'setVolume' | 'setMuted',
+    args: (number | boolean)[] = [],
   ) {
     if (disposed || episodeChanged || !isBoundFrame(frame, tmdbId, identity)) return false;
-    if (!command.startsWith('get') && state.time === null) return false;
+    if (!command.startsWith('get') && command !== 'play' && state.time === null) return false;
     frame.contentWindow!.postMessage({ type: 'cinesrc:command', command, args }, CINESRC_ORIGIN);
     return true;
   }
@@ -256,6 +265,9 @@ export function createCineSession(
       range = null;
     },
     play: () => send('play'),
+    setVolume: (volume: number) =>
+      Number.isFinite(volume) && volume >= 0 && volume <= 1 && send('setVolume', [volume]),
+    setMuted: (muted: boolean) => typeof muted === 'boolean' && send('setMuted', [muted]),
     pause: () => {
       range = null;
       return send('pause');

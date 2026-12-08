@@ -86,12 +86,11 @@ function WatchMovie({ slug }: { slug: string }) {
     },
     [slug],
   );
-  const [source, setSource] = useState('vidsrc');
+  const [source, setSource] = useState('cine');
   const [learning, setLearning] = useState(false);
   useEffect(() => {
     const start = () => {
       setLearning(true);
-      setSource((current) => (['vidsrc', 'cine', 'hls'].includes(current) ? current : 'cine'));
     };
     window.addEventListener('vxnta:start-learning', start);
     return () => window.removeEventListener('vxnta:start-learning', start);
@@ -105,10 +104,6 @@ function WatchMovie({ slug }: { slug: string }) {
   }, [slug]);
   const [learningSource, setLearningSource] = useState<LearningSource>('movie');
   const movieIframeRef = useRef<HTMLIFrameElement>(null);
-  const [nativeVideoNode, setNativeVideoNode] = useState<HTMLVideoElement | null>(null);
-  const handleNativeVideo = useCallback((node: HTMLVideoElement | null) => {
-    setNativeVideoNode(node);
-  }, []);
   const showMoviePlayer = !learning || learningSource === 'movie';
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Preserve production mount/source-reset timing; covered by browser regression.
@@ -123,8 +118,7 @@ function WatchMovie({ slug }: { slug: string }) {
     ? `${slug}-S${String(season).padStart(2, '0')}E${String(episode).padStart(2, '0')}`
     : slug;
   const playerSubtitleOffset = 0;
-  // Binge (1, MN track), CineSrc (2), SuperEmbed (3), EmbedMaster (4, MN
-  // track), Embed API Stream (5) and a first-party HLS resolver (6).
+  // Two providers only: CineSrc with our clock-driven captions, Binge backup.
   const visibleTabs = getPlayerTabs(movie, isTV, season, episode, subSlug, {
     url: subtitleUrl,
     label: subtitleLabel,
@@ -139,7 +133,7 @@ function WatchMovie({ slug }: { slug: string }) {
   // to the first player instead of a stale tab.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Preserve production mount/source-reset timing; covered by browser regression.
-    if (!sourceAvailable) setSource(visibleTabs[0]?.id ?? 'vidsrc');
+    if (!sourceAvailable) setSource(visibleTabs[0]?.id ?? 'cine');
   }, [sourceAvailable, visibleTabs]);
 
   const handlePlayerFailure = useCallback(() => {
@@ -182,8 +176,6 @@ function WatchMovie({ slug }: { slug: string }) {
           enabled={learning}
           onChange={(next) => {
             setLearning(next);
-            if (next && learningSource === 'movie' && !['vidsrc', 'cine', 'hls'].includes(source))
-              setSource('cine');
           }}
         />
 
@@ -219,7 +211,6 @@ function WatchMovie({ slug }: { slug: string }) {
                   activeEmbed={activeEmbed}
                   xp={gate.xp}
                   movieIframeRef={movieIframeRef}
-                  nativeVideoRef={handleNativeVideo}
                   onPlayerFailure={handlePlayerFailure}
                   onProgress={handleProgress}
                 />
@@ -266,7 +257,6 @@ function WatchMovie({ slug }: { slug: string }) {
                   allowed: gate.status === 'allowed' && showMoviePlayer,
                   iframeRef: movieIframeRef,
                   embedUrl: activeEmbed,
-                  nativeVideoNode,
                   onSelectProvider: setSource,
                   englishSubtitleUrl: subtitleLabel === 'English' ? subtitleUrl : undefined,
                   mongolianSubtitleUrl: subtitleLabel === 'Mongolian' ? subtitleUrl : undefined,

@@ -27,7 +27,7 @@ test('external player scripts retain their origin but cannot navigate the site o
   const origin = new URL(test.info().project.use.baseURL || 'http://127.0.0.1:3100').origin;
   await page.route('**/api/watch/inception', (route) => route.fulfill({ json: { allowed: true } }));
   await page.route('https://bingeapi.st/**', (route) => route.abort());
-  await page.route('https://embedmaster.link/**', (route) =>
+  await page.route('https://cinesrc.st/**', (route) =>
     route.fulfill({
       contentType: 'text/html',
       body: `<!doctype html><button id="escape">Fixture play</button><script>
@@ -48,14 +48,14 @@ test('external player scripts retain their origin but cannot navigate the site o
         'iframe[title="Inception player"]',
       ) as HTMLIFrameElement | null;
       if (
-        event.origin === 'https://embedmaster.link' &&
+        event.origin === 'https://cinesrc.st' &&
         event.source === frame?.contentWindow &&
         event.data?.type === 'qa:player-sandbox'
       )
         Reflect.set(window, '__qaSandbox', event.data);
     });
   });
-  await page.getByRole('combobox', { name: 'Тоглуулагч', exact: true }).selectOption('embedmaster');
+  await page.getByRole('combobox', { name: 'Тоглуулагч', exact: true }).selectOption('cine');
   const frame = page.getByTitle('Inception player');
   await expect(frame).toHaveAttribute(
     'sandbox',
@@ -72,7 +72,7 @@ test('external player scripts retain their origin but cannot navigate the site o
       type: 'qa:player-sandbox',
       navigationBlocked: true,
       popupBlocked: true,
-      frameOrigin: 'https://embedmaster.link',
+      frameOrigin: 'https://cinesrc.st',
     });
   await expect(page).toHaveURL(/\/watch\/inception$/);
   expect(page.context().pages()).toHaveLength(contextPages);

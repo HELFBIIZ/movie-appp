@@ -34,11 +34,15 @@ export function cinesrcUrl(
   isTV: boolean,
   season: number,
   episode: number,
+  managed = false,
 ): string | null {
   if (!movie?.tmdbId) return null;
-  return isTV
+  const base = isTV
     ? `https://cinesrc.st/embed/tv/${movie.tmdbId}?s=${season || 1}&e=${episode || 1}`
     : `https://cinesrc.st/embed/movie/${movie.tmdbId}`;
+  return managed === true
+    ? `${base}${isTV ? '&' : '?'}controls=false${isTV ? '&autonext=false' : ''}`
+    : base;
 }
 
 export function superEmbedUrl(
@@ -100,35 +104,15 @@ export function getPlayerTabs(
   return movie?.tmdbId
     ? [
         {
+          id: 'cine',
+          label: 'Плеер 1 · Үндсэн',
+          url: cinesrcUrl(movie, isTV, season, episode, true),
+        },
+        {
           id: 'vidsrc',
-          label: 'Player 1 · Binge',
+          label: 'Плеер 2 · Нөөц',
           url: vidsrcUrl(movie, isTV, season, episode, subSlug, selection),
         },
-        {
-          id: 'cine',
-          label: 'Player 2 · CineSrc',
-          url: cinesrcUrl(movie, isTV, season, episode),
-        },
-        {
-          id: 'superembed',
-          label: 'Player 3 · SuperEmbed',
-          url: superEmbedUrl(movie, isTV, season, episode),
-        },
-        {
-          id: 'embedmaster',
-          label: 'Player 4 · EmbedMaster',
-          url: embedMasterUrl(movie, isTV, season, episode, subSlug, selection),
-        },
-        {
-          id: 'embedapi',
-          label: 'Player 5 · Embed API',
-          url: embedApiStreamUrl(movie, isTV, season, episode),
-        },
-        {
-          id: 'hls',
-          label: 'Player 6 · Шууд HLS',
-          url: null,
-        },
-      ].filter((t) => t.id === 'hls' || t.url)
+      ].filter((tab) => tab.url)
     : [];
 }
