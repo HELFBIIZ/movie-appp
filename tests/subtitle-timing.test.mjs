@@ -87,7 +87,7 @@ test('learning and native VTT use the same film delay without losing translation
   assert.equal(learning[0].end, native[0].end);
   assert.equal(learning[0].translation, 'Сайн байна уу!');
 });
-test('all six player URLs retain supported caption boundaries; internal CC providers receive no invented subtitle command', () => {
+test('exactly two players retain supported caption boundaries without invented subtitle commands', () => {
   const previous = globalThis.window;
   globalThis.window = { location: { origin: 'https://example.test' } };
   try {
@@ -97,12 +97,16 @@ test('all six player URLs retain supported caption boundaries; internal CC provi
       enabled: true,
       offset: 2,
     });
-    assert.equal(tabs.length, 6);
-    for (const id of ['vidsrc', 'embedmaster'])
-      assert.match(tabs.find((tab) => tab.id === id).url, /inception\.vtt%3Foffset%3D2/);
-    for (const id of ['cine', 'superembed', 'embedapi'])
-      assert.doesNotMatch(tabs.find((tab) => tab.id === id).url, /offset|sub_url/);
-    assert.equal(tabs.find((tab) => tab.id === 'hls').url, null);
+    assert.deepEqual(
+      tabs.map((tab) => tab.id),
+      ['cine', 'vidsrc'],
+    );
+    assert.match(tabs[0].url, /controls=false/);
+    assert.doesNotMatch(tabs[0].url, /offset|sub_url/);
+    assert.match(tabs[1].url, /inception\.vtt%3Foffset%3D2/);
+    const tv = getPlayerTabs({ tmdbId: 1396 }, true, 2, 3, 'show-S02E03');
+    assert.equal(tv.length, 2);
+    assert.match(tv[0].url, /s=2&e=3&controls=false&autonext=false/);
   } finally {
     globalThis.window = previous;
   }

@@ -50,7 +50,7 @@ test('CineSrc contract fixture wires movie captions, real clock ACK and ready wo
       },
     }),
   );
-  await page.route('https://cinesrc.st/embed/movie/969681', (route) =>
+  await page.route('https://cinesrc.st/embed/movie/969681?**', (route) =>
     route.fulfill({
       contentType: 'text/html',
       body: `<!doctype html><title>Protocol fixture, not film</title><script>

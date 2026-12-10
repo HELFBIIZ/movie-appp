@@ -4,7 +4,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type RefObje
 import type { Movie } from '@/types/movie';
 import type { WatchXp } from '@/types/api';
 import type { PlayerTab } from '@/lib/watch/providers';
-import SubtitledStreamPlayer from '@/components/SubtitledStreamPlayer';
+import CaptionedCinePlayer from './CaptionedCinePlayer';
+import { playerCaptionUrl } from '@/lib/watch/captions';
 import { connectBingeFrame } from '@/lib/learning/player-adapter/binge-bridge';
 
 type Props = {
@@ -43,19 +44,11 @@ export default function MoviePlayer({
   activeEmbed,
   xp,
   movieIframeRef,
-  nativeVideoRef,
   onPlayerFailure,
   onProgress,
-  onVariantChange,
 }: Props) {
   const [frameStatus, setFrameStatus] = useState<'loading' | 'ready' | 'failed'>('loading');
-  const [hlsVariant, setHlsVariant] = useState(0);
-  const [hlsTotal, setHlsTotal] = useState(1);
   const failedFor = useRef<string | null>(null);
-  useEffect(() => {
-    onVariantChange?.(hlsVariant);
-  }, [hlsVariant, onVariantChange]);
-  const isDirectHls = source === 'hls';
   const failureHandler = useRef(onPlayerFailure);
   useEffect(() => {
     failureHandler.current = onPlayerFailure;
@@ -64,28 +57,49 @@ export default function MoviePlayer({
   useLayoutEffect(() => {
     const frame = movieIframeRef.current;
     if (!showMoviePlayer || source !== 'vidsrc' || !frame || !movie.tmdbId) return;
-    const connection = connectBingeFrame(frame, movie.tmdbId, () => {}, {
-      mediaType: isTV ? 'tv' : 'movie',
-      season,
-      episode,
-    });
+    const connection = connectBingeFrame(
+      frame,
+      movie.tmdbId,
+      (state) => {
+        if (state.time !== null && state.duration !== null) {
+          setFrameStatus('ready');
+          onProgress?.(state.time);
+        }
+        if (state.status === 'error') setFrameStatus('failed');
+      },
+      {
+        mediaType: isTV ? 'tv' : 'movie',
+        season,
+        episode,
+      },
+    );
     return () => connection.dispose();
-  }, [showMoviePlayer, source, movie.tmdbId, isTV, season, episode, activeEmbed, movieIframeRef]);
+  }, [
+    showMoviePlayer,
+    source,
+    movie.tmdbId,
+    isTV,
+    season,
+    episode,
+    activeEmbed,
+    movieIframeRef,
+    onProgress,
+  ]);
 
   const advance = useCallback(() => {
     failureHandler.current?.();
   }, []);
 
   useEffect(() => {
-    if (!showMoviePlayer || isDirectHls || !activeEmbed) return;
+    if (!showMoviePlayer || source !== 'vidsrc' || !activeEmbed) return;
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Reset per-source load state whenever the selected player changes.
     setFrameStatus('loading');
     failedFor.current = null;
     const timer = setTimeout(() => {
       setFrameStatus((current) => (current === 'loading' ? 'failed' : current));
-    }, 12000);
+    }, 45000);
     return () => clearTimeout(timer);
-  }, [activeEmbed, showMoviePlayer, isDirectHls]);
+  }, [activeEmbed, showMoviePlayer, source]);
 
   useEffect(() => {
     if (frameStatus !== 'failed' || !activeEmbed || failedFor.current === activeEmbed) return;
@@ -105,7 +119,7 @@ export default function MoviePlayer({
 
   return (
     <>
-      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-black shadow-lg transition-all hover:shadow-xl animate-scale-in">
+      <div className="overflow-hidden rounded-2xl border border-slate-800 bg-black shadow-lg transition-shadow hover:shadow-xl">
         <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 bg-slate-900/60 px-3 py-2.5 animate-fade-in-down sm:px-4">
           <label className="flex min-w-0 items-center gap-2 text-sm text-slate-400 sm:gap-3">
             <span className="hidden sm:inline">Тоглуулагч</span>
@@ -140,25 +154,30 @@ export default function MoviePlayer({
           ) : null}
         </div>
 
-        <div className="aspect-video w-full">
-          {isDirectHls ? (
-            <SubtitledStreamPlayer
-              key={`${movie.tmdbId}-${season}-${episode}`}
-              externalVideoRef={nativeVideoRef}
+        <div className={source === 'cine' ? 'w-full' : 'aspect-video w-full'}>
+          {source === 'cine' && activeEmbed ? (
+            <CaptionedCinePlayer
+              key={activeEmbed}
+              url={activeEmbed}
+              title={movie.title}
               tmdbId={movie.tmdbId}
               isTV={isTV}
               season={season}
               episode={episode}
-              variant={hlsVariant}
-              subtitleUrl={subtitleUrl ?? ''}
-              subtitleLabel={subtitleLabel}
-              subtitleOffset={subtitleOffset}
-              isLastVariant={hlsVariant >= Math.max(0, hlsTotal - 1)}
-              onStreamInfo={(info) => setHlsTotal(Math.max(1, info.total))}
-              onProgress={onProgress}
-              onKeyLoadError={() =>
-                setHlsVariant((current) => (current + 1) % Math.max(1, hlsTotal))
+              iframeRef={movieIframeRef}
+              captionUrl={
+                subtitleUrl && typeof window !== 'undefined'
+                  ? playerCaptionUrl(window.location.origin, undefined, {
+                      url: subtitleUrl,
+                      label: subtitleLabel,
+                      enabled: true,
+                      offset: subtitleOffset,
+                    })
+                  : null
               }
+              captionLabel={subtitleLabel}
+              onFailure={advance}
+              onProgress={onProgress}
             />
           ) : (
             <iframe
@@ -167,7 +186,6 @@ export default function MoviePlayer({
               src={activeEmbed ?? undefined}
               onLoad={(event) => {
                 event.currentTarget.dataset.loadedSrc = event.currentTarget.src;
-                setFrameStatus('ready');
               }}
               onError={() => setFrameStatus('failed')}
               className="h-full w-full"
@@ -180,23 +198,15 @@ export default function MoviePlayer({
           )}
         </div>
 
-        {['vidsrc', 'embedmaster'].includes(source) &&
-          subtitleUrl &&
-          subtitleLabel === 'Mongolian' && (
-            <div className="flex items-start gap-2 border-t border-slate-800 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-300">
-              <span aria-hidden="true">💡</span>
-              <span>Монгол хадмал тоглуулагч дотор CC товчоор сонгогдоно.</span>
-            </div>
-          )}
-        {source === 'cine' && (
-          <div className="border-t border-slate-800 bg-amber-500/10 px-4 py-2 text-xs text-amber-300">
-            Тоглуулагчийн CC хадмал ба сургалтын хадмал тусдаа. Утга зөрвөл сургалтын «Утга
-            таарахгүй байна» товчийг ашиглаарай.
+        {source === 'vidsrc' && subtitleUrl && subtitleLabel === 'Mongolian' && (
+          <div className="flex items-start gap-2 border-t border-slate-800 bg-emerald-500/10 px-4 py-2 text-xs text-emerald-300">
+            <span aria-hidden="true">💡</span>
+            <span>Монгол хадмал тоглуулагч дотор CC товчоор сонгогдоно.</span>
           </div>
         )}
-        {frameStatus === 'failed' && !isDirectHls && (
+        {frameStatus === 'failed' && source === 'vidsrc' && (
           <p role="status" className="border-t border-slate-800 px-4 py-2 text-xs text-amber-300">
-            Энэ плеер ачаалсангүй. Өөр плеер рүү шилжлээ — сонгож болно.
+            Нөөц плеер ачаалсангүй. Үндсэн плеерийг дахин сонгож болно.
           </p>
         )}
       </div>

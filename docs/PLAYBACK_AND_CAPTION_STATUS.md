@@ -1,11 +1,25 @@
-# Playback and subtitle validation — 2026-11-30
+# Playback and subtitle validation — 2026-12-08
 
-The watch page retains all six player choices, login/VIP checks, existing captions
-and saved learning data. HLS denial/missing-source responses stop the failed media,
-discard its learning clock, and advance once through the existing candidate list.
-Initial API and media startup waits have deadlines. The viewer can retry or use
-“Өөр плеер”, including wrapping from the last player to the first. Native media
-errors and source replacement cancel sentence loops and invalidate old time.
+Үзэх хуудсанд CineSrc үндсэн, Binge нөөц гэсэн хоёр плеер байна. CineSrc-ийн
+баримтжуулсан удирдлага, бодит цагийн мэдээллээр сайтын сонгосон MN/EN хадмалыг
+видео дээр давхар харуулна. Сайтын «Бүтэн дэлгэц» товч хадмалыг хамт томруулна.
+Гар утасны бүтэн дэлгэцийн API байхгүй үед дэлгэц дүүргэж харуулах горимтой.
+Нөөц плеер сонгосон VTT файлыг өөрийн CC цэсээр ашиглана. Хадмалын хэл солиход
+үндсэн плеерийн видео дахин ачаалахгүй. Киноны цагийг таамаглаж гүйлгэхгүй.
+Алдаа эсвэл 45 секундэд медиа цаг ирэхгүй бол үндсэн плеерээс нөөц рүү нэг удаа
+шилжинэ. Нөөцөөс дахин автоматаар тойрч шилжихгүй; хэрэглэгч сонгож болно.
+Нэвтрэлт, VIP, өгөгдлийн сан, хадгалсан сургалтын ахицын логик хэвээр.
+
+Хэсэгчилсэн эх хадмал дахь шалгасан богино өгүүлбэрүүдийг үнэгүй локал жагсаалтаар
+нөхнө. Эх VTT файлуудыг дарж бичихгүй; cue-ийн дугаар, цаг, байгаа монгол мөрийг
+хадгална. Тайлан: [caption-completions.json](audit/caption-completions.json).
+Бусад хэлний бүх мөрийг англи гэж үзэхгүй. Туршсан M2M100 загварын MN үр дүн
+чанарын шалгалтад тэнцээгүй тул түүний орчуулгыг хэрэглээгүй. Нөхөгдөөгүй мөр,
+эх файлгүй кино/анги үлдсэн; бүх каталогийг бүрэн монгол хадмалтай гэж батлаагүй.
+
+Доорх нь өмнөх хувилбаруудын шалгалтын хамрах хүрээ, түүхэн нотолгоо юм.
+Өмнө нь байсан HLS плеерийн UI сонголтыг хассан; локал HTML5 сургалтын adapter
+болон хамгаалалтын тестүүд үлдсэн.
 
 The learning panel explicitly distinguishes a connected movie clock from manual
 sentence browsing. HTML5 playback uses actual media metadata and time events.
@@ -18,8 +32,8 @@ This state is kept only for the exact iframe in memory. Binge TV embeds keep epi
 episode selector (`episodes=0`, `next=0`, `autonext=0`) so the embedded player cannot
 silently change episodes while retaining the previous episode's EN/MN tracks.
 Server changes, errors, document reloads and caption URL changes invalidate the
-previous learning clock. Other iframe selections have no verified clock adapter
-in this app; their internal CC tracks cannot be retimed through the parent page.
+previous learning clock. Undocumented commands are not used to retime a third-party
+player's internal CC tracks.
 API reference: https://bingeapi.com/docs/ (checked 2026-12-01).
 The Mongolian CC hint is shown only when a Mongolian caption URL was selected;
 a title with no such file is not advertised as having working Mongolian CC.

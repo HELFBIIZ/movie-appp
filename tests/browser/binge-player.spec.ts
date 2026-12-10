@@ -82,6 +82,6 @@ test('documented Binge protocol follows real events, waits for seek ACK and clea
     .locator('iframe[title="Inception player"]')
     .evaluate((element) => element.dispatchEvent(new Event('load')));
   await expect(page.getByRole('button', { name: 'Дахин сонсох', exact: true })).toBeDisabled();
-  await providers.selectOption('embedmaster');
+  await providers.selectOption('cine');
   await expect(page.getByRole('button', { name: 'Дахин сонсох', exact: true })).toBeDisabled();
 });

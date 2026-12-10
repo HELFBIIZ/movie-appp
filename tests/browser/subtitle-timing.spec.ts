@@ -74,17 +74,16 @@ test('movie captions use server timing without exposing controls or restoring ol
   const frame = page.getByTitle('Inception player');
   await expect(page.locator('#watch-subtitle-timing')).toHaveCount(0);
   await expect(frame).not.toHaveAttribute('src', /offset/);
+  await expect(player).toHaveValue('cine');
+  await expect(frame).toHaveAttribute('src', /controls=false/);
+  await player.selectOption('vidsrc');
   await expect(frame).toHaveAttribute('src', /inception\.vtt/);
-  await player.selectOption('embedmaster');
-  await expect(frame).toHaveAttribute('src', /inception\.vtt/);
-  for (const provider of ['cine', 'superembed', 'embedapi']) {
-    await player.selectOption(provider);
-    await expect(frame).not.toHaveAttribute('src', /offset|sub_url/);
-  }
+  await player.selectOption('cine');
+  await expect(frame).not.toHaveAttribute('src', /offset|sub_url/);
   await page.reload();
   await expect(page.locator('#watch-subtitle-timing')).toHaveCount(0);
   await expect(frame).not.toHaveAttribute('src', /offset/);
-  await expect(frame).toHaveAttribute('src', /inception\.vtt/);
+  await expect(frame).toHaveAttribute('src', /controls=false/);
 });
 
 test('health check does not treat an ephemeral local seeded database as production persistence or leak connection data', async ({

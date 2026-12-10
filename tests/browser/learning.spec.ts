@@ -55,7 +55,7 @@ test('authorized watch retains six providers and local learning never claims an 
   await page.goto('/watch/inception');
   await expect(page.getByTitle('Inception player')).toBeVisible();
   const providers = page.getByRole('combobox', { name: 'Тоглуулагч', exact: true });
-  await expect(providers.getByRole('option')).toHaveCount(6);
+  await expect(providers.getByRole('option')).toHaveCount(2);
   await providers.selectOption('cine');
   await expect(page.getByTitle('Inception player')).toHaveAttribute('src', /cinesrc\.st/);
   await page.getByRole('button', { name: 'Үг сурах', exact: true }).click();
