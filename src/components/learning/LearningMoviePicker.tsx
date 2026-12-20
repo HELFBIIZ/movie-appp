@@ -2,30 +2,20 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useMemo, useState } from 'react';
-import { movies } from '@/lib/movies';
+import { useState } from 'react';
+import { useCatalog } from '@/components/catalog/useCatalog';
+import { genreLabel } from '@/lib/i18n/mn';
 
 const GENRES = ['Бүгд', 'Action', 'Drama', 'Comedy', 'Thriller', 'Animation', 'Sci-Fi'];
 
 export default function LearningMoviePicker() {
   const [query, setQuery] = useState('');
   const [genre, setGenre] = useState('Бүгд');
-  const [limit, setLimit] = useState(8);
-
-  const results = useMemo(() => {
-    const term = query.trim().toLocaleLowerCase();
-    return movies
-      .filter((movie) => {
-        const matchesGenre = genre === 'Бүгд' || movie.genres.includes(genre);
-        const matchesTerm =
-          !term ||
-          movie.title.toLocaleLowerCase().includes(term) ||
-          movie.year === Number(term) ||
-          movie.genres.some((item) => item.toLocaleLowerCase().includes(term));
-        return matchesGenre && matchesTerm;
-      })
-      .slice(0, limit);
-  }, [query, genre, limit]);
+  const catalog = useCatalog(
+    { q: query.trim(), genre: genre === 'Бүгд' ? '' : genre },
+    { pageSize: 8 },
+  );
+  const results = catalog.items;
 
   return (
     <section
@@ -43,7 +33,6 @@ export default function LearningMoviePicker() {
           value={query}
           onChange={(event) => {
             setQuery(event.target.value);
-            setLimit(8);
           }}
           placeholder="Киноны нэр жишээ нь: Inception"
           className="min-w-0 flex-1 rounded-xl border border-white/15 bg-white/5 px-4 py-3 text-sm text-white outline-none placeholder:text-slate-500 focus:border-amber-300/60"
@@ -55,20 +44,23 @@ export default function LearningMoviePicker() {
             value={genre}
             onChange={(event) => {
               setGenre(event.target.value);
-              setLimit(8);
             }}
             className="min-w-0 flex-1 rounded-xl border border-white/15 bg-slate-900 px-3 py-3 text-sm text-white sm:w-40 sm:flex-none"
           >
             {GENRES.map((item) => (
               <option key={item} value={item}>
-                {item}
+                {item === 'Бүгд' ? item : genreLabel(item)}
               </option>
             ))}
           </select>
         </label>
       </div>
 
-      {results.length === 0 ? (
+      {catalog.loading ? (
+        <p role="status" className="mt-4 text-sm text-slate-400">
+          Хайж байна…
+        </p>
+      ) : results.length === 0 ? (
         <p role="status" className="mt-4 text-sm text-slate-400">
           Тохирох кино олдсонгүй. Өөр нэр эсвэл төрөл оролдоно уу.
         </p>
@@ -93,7 +85,7 @@ export default function LearningMoviePicker() {
                     {movie.title}
                   </span>
                   <span className="mt-1 block text-[11px] text-slate-400">
-                    {movie.year || '—'} · {movie.genres[0] || 'Кино'}
+                    {movie.year || '—'} · {movie.genres[0] ? genreLabel(movie.genres[0]) : 'Кино'}
                   </span>
                   <span className="mt-1 block text-[11px] text-amber-200">Сурах →</span>
                 </span>
@@ -103,10 +95,11 @@ export default function LearningMoviePicker() {
         </ul>
       )}
 
-      {results.length === limit && (
+      {!catalog.loading && catalog.total > results.length && (
         <button
           type="button"
-          onClick={() => setLimit((current) => current + 8)}
+          disabled={catalog.loadingMore}
+          onClick={catalog.loadMore}
           className="mt-4 rounded-lg border border-white/15 px-3 py-2 text-xs text-slate-300 hover:border-amber-300/50 hover:text-amber-200"
         >
           Илүү олон кино харуулах

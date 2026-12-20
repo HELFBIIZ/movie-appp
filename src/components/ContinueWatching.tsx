@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { Play, X } from 'lucide-react';
 import PosterImage from '@/components/catalog/PosterImage';
-import { getMovieBySlug } from '@/lib/movies';
+import { useCatalog } from '@/components/catalog/useCatalog';
 import {
   forgetWatch,
   formatPosition,
@@ -26,8 +26,14 @@ export default function ContinueWatching() {
     };
   }, []);
 
+  // Titles and posters come from the server for just these few slugs.
+  const catalog = useCatalog(
+    { slugs: items.map((item) => item.slug).join(',') },
+    { pageSize: items.length || 1, delay: 0, enabled: items.length > 0 },
+  );
+  const bySlug = new Map(catalog.items.map((movie) => [movie.slug, movie]));
   const entries = items.flatMap((item) => {
-    const movie = getMovieBySlug(item.slug);
+    const movie = bySlug.get(item.slug);
     return movie ? [{ item, movie }] : [];
   });
   if (!entries.length) return null;

@@ -1,0 +1,7779 @@
+{
+  "2012": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 806,
+    "issues": {
+      "total": 1881,
+      "promo": 2
+    }
+  },
+  "12-angry-men": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 332,
+    "issues": {
+      "total": 1445,
+      "promo": 2
+    }
+  },
+  "2001-a-space-odyssey": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 637,
+    "issues": {
+      "total": 641,
+      "tooLong": 8
+    }
+  },
+  "28-days-later": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 916,
+    "issues": {
+      "total": 2095,
+      "promo": 2
+    }
+  },
+  "28-years-later": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 767,
+    "issues": {
+      "total": 1284,
+      "promo": 2
+    }
+  },
+  "28-years-later-the-bone-temple": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 561,
+    "issues": {
+      "total": 1119,
+      "promo": 2
+    }
+  },
+  "365-days-this-day": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1292,
+    "issues": {
+      "total": 1292,
+      "tooLong": 6
+    }
+  },
+  "a-man-called-otto": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 875,
+    "issues": {
+      "total": 1628,
+      "promo": 2
+    }
+  },
+  "a-minecraft-movie": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 721,
+    "issues": {
+      "total": 1439,
+      "promo": 2
+    }
+  },
+  "a-quiet-place": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 71%)",
+    "coverage": "partial",
+    "cues": 80,
+    "issues": {
+      "total": 158,
+      "promo": 2
+    }
+  },
+  "a-quiet-place-day-one": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 133,
+    "issues": {
+      "total": 302,
+      "promo": 2
+    }
+  },
+  "a-quiet-place-part-ii": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 71%)",
+    "coverage": "partial",
+    "cues": 80,
+    "issues": {
+      "total": 158,
+      "promo": 2
+    }
+  },
+  "a-serbian-film": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 563,
+    "issues": {
+      "total": 563,
+      "tooLong": 3
+    }
+  },
+  "a-working-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 548,
+    "issues": {
+      "total": 1253,
+      "promo": 2
+    }
+  },
+  "above-and-below": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1442,
+    "issues": {
+      "total": 1448,
+      "tooLong": 1
+    }
+  },
+  "after-we-fell": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 425,
+    "issues": {
+      "total": 1210,
+      "promo": 2
+    }
+  },
+  "air": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 533,
+    "issues": {
+      "total": 1065,
+      "promo": 2
+    }
+  },
+  "aladdin": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 411,
+    "issues": {
+      "total": 1126,
+      "promo": 2,
+      "duplicates": 1,
+      "overlaps": 3,
+      "tooLong": 2
+    }
+  },
+  "alice-in-wonderland": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 604,
+    "issues": {
+      "total": 1378,
+      "promo": 3
+    }
+  },
+  "alien": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 340,
+    "issues": {
+      "total": 822,
+      "promo": 2
+    }
+  },
+  "alien-romulus": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 652,
+    "issues": {
+      "total": 1209,
+      "promo": 2
+    }
+  },
+  "aliens": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 619,
+    "issues": {
+      "total": 1292,
+      "promo": 3
+    }
+  },
+  "all-quiet-on-the-western-front": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 389,
+    "issues": {
+      "total": 833,
+      "promo": 2
+    }
+  },
+  "all-that-we-never-were": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 429,
+    "issues": {
+      "total": 844,
+      "promo": 2
+    }
+  },
+  "all-the-invisible-children": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 424,
+    "issues": {
+      "total": 743,
+      "promo": 2
+    }
+  },
+  "alone": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 242,
+    "issues": {
+      "total": 571,
+      "promo": 2
+    }
+  },
+  "amelie": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 440,
+    "issues": {
+      "total": 1159,
+      "promo": 2
+    }
+  },
+  "anatomy-of-a-fall": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2127,
+    "issues": {
+      "total": 2141,
+      "tooLong": 11
+    }
+  },
+  "animales": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1207,
+    "issues": {
+      "total": 1208,
+      "tooLong": 6
+    }
+  },
+  "anora": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 1164,
+    "issues": {
+      "total": 2283,
+      "promo": 2
+    }
+  },
+  "another-round": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 847,
+    "issues": {
+      "total": 1901,
+      "promo": 2
+    }
+  },
+  "ant-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 832,
+    "issues": {
+      "total": 1538,
+      "promo": 2
+    }
+  },
+  "ant-man-and-the-wasp-quantumania": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 832,
+    "issues": {
+      "total": 1538,
+      "promo": 2
+    }
+  },
+  "apex": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 284,
+    "issues": {
+      "total": 560,
+      "promo": 2
+    }
+  },
+  "apocalypse-now": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 719,
+    "issues": {
+      "total": 2107,
+      "promo": 2
+    }
+  },
+  "aquaman": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 356,
+    "issues": {
+      "total": 1109,
+      "promo": 2
+    }
+  },
+  "aquaman-and-the-lost-kingdom": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 398,
+    "issues": {
+      "total": 1032,
+      "promo": 2
+    }
+  },
+  "army-of-the-dead": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1592,
+    "issues": {
+      "total": 1620,
+      "tooLong": 6
+    }
+  },
+  "arrival": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 452,
+    "issues": {
+      "total": 1136,
+      "promo": 2
+    }
+  },
+  "atlas-below": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 653,
+    "issues": {
+      "total": 1333,
+      "promo": 2
+    }
+  },
+  "aurora-drift": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 677,
+    "issues": {
+      "total": 1708,
+      "promo": 2,
+      "duplicates": 1
+    }
+  },
+  "avatar": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1950,
+    "issues": {
+      "total": 1963,
+      "duplicates": 1,
+      "tooLong": 2
+    }
+  },
+  "avatar-aang-the-last-airbender": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 97%)",
+    "coverage": "partial",
+    "cues": 989,
+    "issues": {
+      "total": 1131,
+      "tooLong": 31
+    }
+  },
+  "avatar-fire-and-ash": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 2433,
+    "issues": {
+      "total": 2452,
+      "duplicates": 19
+    }
+  },
+  "avatar-the-way-of-water": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 1461,
+    "issues": {
+      "total": 2411,
+      "promo": 2
+    }
+  },
+  "avengers-age-of-ultron": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1968,
+    "issues": {
+      "total": 1972,
+      "duplicates": 1,
+      "tooLong": 4
+    }
+  },
+  "avengers-endgame": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 2321,
+    "issues": {
+      "total": 2331
+    }
+  },
+  "avengers-infinity-war": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1804,
+    "issues": {
+      "total": 1810,
+      "tooLong": 1
+    }
+  },
+  "babylon": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 975,
+    "issues": {
+      "total": 2232,
+      "promo": 2
+    }
+  },
+  "back-to-the-90s": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 913,
+    "issues": {
+      "total": 2178,
+      "promo": 2
+    }
+  },
+  "back-to-the-future": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 600,
+    "issues": {
+      "total": 1309,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "backrooms": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1178,
+    "issues": {
+      "total": 1185,
+      "duplicates": 3,
+      "tooLong": 1
+    }
+  },
+  "bad-boys-for-life": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 663,
+    "issues": {
+      "total": 1490,
+      "promo": 2
+    }
+  },
+  "ballerina": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 362,
+    "issues": {
+      "total": 829,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "barbarian": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 562,
+    "issues": {
+      "total": 1192,
+      "promo": 2
+    }
+  },
+  "barbie": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 417,
+    "issues": {
+      "total": 954,
+      "promo": 2
+    }
+  },
+  "barreda": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1350,
+    "issues": {
+      "total": 1354,
+      "tooLong": 9
+    }
+  },
+  "batman-begins": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 637,
+    "issues": {
+      "total": 1931,
+      "promo": 2
+    }
+  },
+  "batman-knightfall-part-1-knightfall": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 933,
+    "issues": {
+      "total": 935,
+      "duplicates": 1
+    }
+  },
+  "batman-v-superman-dawn-of-justice": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 359,
+    "issues": {
+      "total": 787,
+      "promo": 2
+    }
+  },
+  "bazaar-murder-in-the-building": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1826,
+    "issues": {
+      "total": 1828,
+      "tooLong": 4
+    }
+  },
+  "beast": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 245,
+    "issues": {
+      "total": 496,
+      "promo": 2
+    }
+  },
+  "beauty-and-the-beast": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 750,
+    "issues": {
+      "total": 1627,
+      "promo": 3,
+      "duplicates": 6
+    }
+  },
+  "being-14": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 342,
+    "issues": {
+      "total": 347,
+      "duplicates": 2,
+      "tooLong": 1
+    }
+  },
+  "believers": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 601,
+    "issues": {
+      "total": 1395,
+      "promo": 2
+    }
+  },
+  "between-the-sheets": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 415,
+    "issues": {
+      "total": 416,
+      "tooLong": 1
+    }
+  },
+  "big-baby": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1370,
+    "issues": {
+      "total": 1371,
+      "tooLong": 1
+    }
+  },
+  "big-hero-6": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 452,
+    "issues": {
+      "total": 1221,
+      "promo": 3,
+      "tooLong": 2
+    }
+  },
+  "bird-box": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 689,
+    "issues": {
+      "total": 1444,
+      "promo": 2
+    }
+  },
+  "birds-of-prey-and-the-fantabulous-emancipation-of-one-harley-quinn": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 404,
+    "issues": {
+      "total": 1304,
+      "promo": 2
+    }
+  },
+  "black-adam": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 509,
+    "issues": {
+      "total": 1047,
+      "promo": 2
+    }
+  },
+  "black-box": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 442,
+    "issues": {
+      "total": 915,
+      "promo": 2
+    }
+  },
+  "black-hawk-down": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 440,
+    "issues": {
+      "total": 915,
+      "promo": 2
+    }
+  },
+  "black-panther": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 738,
+    "issues": {
+      "total": 1455,
+      "promo": 2
+    }
+  },
+  "black-panther-wakanda-forever": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 509,
+    "issues": {
+      "total": 1047,
+      "promo": 2
+    }
+  },
+  "black-swan": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 469,
+    "issues": {
+      "total": 892,
+      "promo": 2
+    }
+  },
+  "black-widow": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 439,
+    "issues": {
+      "total": 915,
+      "promo": 2
+    }
+  },
+  "blade-runner": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 386,
+    "issues": {
+      "total": 818,
+      "promo": 2,
+      "duplicates": 5
+    }
+  },
+  "blade-runner-2049": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 386,
+    "issues": {
+      "total": 818,
+      "promo": 2,
+      "duplicates": 5
+    }
+  },
+  "blades-of-the-guardians": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1439,
+    "issues": {
+      "total": 1439,
+      "tooLong": 1
+    }
+  },
+  "borderline": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 294,
+    "issues": {
+      "total": 295,
+      "tooLong": 5
+    }
+  },
+  "buddy": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "partial",
+    "cues": 1914,
+    "issues": {
+      "total": 2140,
+      "duplicates": 3
+    }
+  },
+  "bugonia": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 668,
+    "issues": {
+      "total": 1502,
+      "promo": 2
+    }
+  },
+  "bullet-train": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 73%)",
+    "coverage": "partial",
+    "cues": 334,
+    "issues": {
+      "total": 805,
+      "promo": 3
+    }
+  },
+  "bury-the-devil": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 869,
+    "issues": {
+      "total": 869
+    }
+  },
+  "by-any-means": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 761,
+    "issues": {
+      "total": 1910,
+      "promo": 2
+    }
+  },
+  "caffeine": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1525,
+    "issues": {
+      "total": 1526,
+      "tooLong": 16
+    }
+  },
+  "call-me-by-your-name": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 531,
+    "issues": {
+      "total": 1025,
+      "promo": 2
+    }
+  },
+  "captain-america-brave-new-world": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1600,
+    "issues": {
+      "total": 1604,
+      "tooLong": 7
+    }
+  },
+  "captain-america-civil-war": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 154,
+    "issues": {
+      "total": 336,
+      "promo": 2,
+      "duplicates": 1
+    }
+  },
+  "captain-marvel": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 154,
+    "issues": {
+      "total": 336,
+      "promo": 2,
+      "duplicates": 1
+    }
+  },
+  "carry-on": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 612,
+    "issues": {
+      "total": 1478,
+      "promo": 2
+    }
+  },
+  "cars": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1716,
+    "issues": {
+      "total": 1733,
+      "duplicates": 5,
+      "tooLong": 15
+    }
+  },
+  "cars-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1548,
+    "issues": {
+      "total": 1625,
+      "duplicates": 68,
+      "tooLong": 19
+    }
+  },
+  "cars-3": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1399,
+    "issues": {
+      "total": 1412,
+      "overlaps": 1,
+      "tooLong": 34
+    }
+  },
+  "casino-royale": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 423,
+    "issues": {
+      "total": 1065,
+      "promo": 2
+    }
+  },
+  "catch-me-if-you-can": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 752,
+    "issues": {
+      "total": 1700,
+      "promo": 2
+    }
+  },
+  "chainsaw-man-the-movie-reze-arc": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 470,
+    "issues": {
+      "total": 870,
+      "promo": 2
+    }
+  },
+  "challengers": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 627,
+    "issues": {
+      "total": 1387,
+      "promo": 2
+    }
+  },
+  "charlie-and-the-chocolate-factory": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 344,
+    "issues": {
+      "total": 983,
+      "promo": 2,
+      "duplicates": 1
+    }
+  },
+  "citizen-vigilante": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 608,
+    "issues": {
+      "total": 1619,
+      "promo": 2
+    }
+  },
+  "city-of-god": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 731,
+    "issues": {
+      "total": 1710,
+      "promo": 2
+    }
+  },
+  "civil-war": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 528,
+    "issues": {
+      "total": 929,
+      "promo": 2
+    }
+  },
+  "clash-of-the-thundermans": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1323,
+    "issues": {
+      "total": 1330,
+      "tooLong": 1
+    }
+  },
+  "coco": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 739,
+    "issues": {
+      "total": 1646,
+      "promo": 2
+    }
+  },
+  "coda": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 516,
+    "issues": {
+      "total": 1273,
+      "promo": 2
+    }
+  },
+  "colony": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1261,
+    "issues": {
+      "total": 1261
+    }
+  },
+  "companion": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 661,
+    "issues": {
+      "total": 1295,
+      "promo": 2
+    }
+  },
+  "conclave": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 503,
+    "issues": {
+      "total": 1294,
+      "promo": 2
+    }
+  },
+  "coraline": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1145,
+    "issues": {
+      "total": 1199,
+      "tooLong": 5
+    }
+  },
+  "corpse-bride": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 839,
+    "issues": {
+      "total": 839,
+      "tooLong": 4
+    }
+  },
+  "country-hooker": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 373,
+    "issues": {
+      "total": 954,
+      "promo": 3
+    }
+  },
+  "courage-under-fire": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1781,
+    "issues": {
+      "total": 1802,
+      "tooLong": 27
+    }
+  },
+  "coyote-vs-acme": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1406,
+    "issues": {
+      "total": 1426,
+      "tooLong": 2
+    }
+  },
+  "crawl": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 530,
+    "issues": {
+      "total": 1583,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "crime-101": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 512,
+    "issues": {
+      "total": 1039,
+      "promo": 4
+    }
+  },
+  "cruella": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1572,
+    "issues": {
+      "total": 1576,
+      "tooLong": 3
+    }
+  },
+  "dark-angel": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 568,
+    "issues": {
+      "total": 1123,
+      "promo": 2
+    }
+  },
+  "dawn-of-the-planet-of-the-apes": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 534,
+    "issues": {
+      "total": 1152,
+      "promo": 2
+    }
+  },
+  "dc": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 180,
+    "issues": {
+      "total": 650,
+      "promo": 2
+    }
+  },
+  "dead-poets-society": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 327,
+    "issues": {
+      "total": 561,
+      "promo": 2
+    }
+  },
+  "deadpool": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 643,
+    "issues": {
+      "total": 1367,
+      "promo": 3,
+      "duplicates": 1
+    }
+  },
+  "deadpool-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 827,
+    "issues": {
+      "total": 1867,
+      "promo": 2,
+      "duplicates": 3,
+      "overlaps": 7
+    }
+  },
+  "deadpool-and-wolverine": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 2518,
+    "issues": {
+      "total": 2531,
+      "tooLong": 1
+    }
+  },
+  "dear-santa": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 792,
+    "issues": {
+      "total": 1825,
+      "promo": 2
+    }
+  },
+  "death-on-the-nile": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 378,
+    "issues": {
+      "total": 815,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "deep-water": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1133,
+    "issues": {
+      "total": 1140
+    }
+  },
+  "demon-slayer-kimetsu-no-yaiba-infinity-castle": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1922,
+    "issues": {
+      "total": 1924,
+      "overlaps": 11,
+      "tooLong": 1
+    }
+  },
+  "descendants-wicked-wonderland": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 688,
+    "issues": {
+      "total": 1527,
+      "promo": 2
+    }
+  },
+  "desire": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1339,
+    "issues": {
+      "total": 1343,
+      "tooLong": 10
+    }
+  },
+  "despicable-me": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 628,
+    "issues": {
+      "total": 1293,
+      "promo": 2
+    }
+  },
+  "despicable-me-4": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 628,
+    "issues": {
+      "total": 1293,
+      "promo": 2
+    }
+  },
+  "dhamaal-4": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 912,
+    "issues": {
+      "total": 917,
+      "promo": 2,
+      "tooLong": 3
+    }
+  },
+  "die-hard": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 560,
+    "issues": {
+      "total": 1369,
+      "promo": 2,
+      "duplicates": 3
+    }
+  },
+  "disclosure-day": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1681,
+    "issues": {
+      "total": 1690,
+      "tooLong": 28
+    }
+  },
+  "django-unchained": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 833,
+    "issues": {
+      "total": 1965,
+      "promo": 4
+    }
+  },
+  "doctor-strange": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 575,
+    "issues": {
+      "total": 1269,
+      "promo": 2,
+      "overlaps": 1
+    }
+  },
+  "doctor-strange-in-the-multiverse-of-madness": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 575,
+    "issues": {
+      "total": 1269,
+      "promo": 2,
+      "overlaps": 1
+    }
+  },
+  "don-t-look-up": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 829,
+    "issues": {
+      "total": 1993,
+      "promo": 2
+    }
+  },
+  "don-t-worry-darling": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 253,
+    "issues": {
+      "total": 529,
+      "promo": 2
+    }
+  },
+  "drawn-together": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1100,
+    "issues": {
+      "total": 1100,
+      "tooLong": 5
+    }
+  },
+  "dune": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 70%)",
+    "coverage": "partial",
+    "cues": 633,
+    "issues": {
+      "total": 1328,
+      "promo": 2
+    }
+  },
+  "dune-part-one": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1132,
+    "issues": {
+      "total": 1442,
+      "tooLong": 1
+    }
+  },
+  "dune-part-two": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "unknown",
+    "coverage": "full",
+    "cues": 1247,
+    "issues": {
+      "total": 1250
+    }
+  },
+  "dungeons-and-dragons-honor-among-thieves": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 610,
+    "issues": {
+      "total": 1575,
+      "promo": 2
+    }
+  },
+  "dunkirk": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 682,
+    "issues": {
+      "total": 687,
+      "tooLong": 2
+    }
+  },
+  "elemental": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 559,
+    "issues": {
+      "total": 1270,
+      "promo": 2
+    }
+  },
+  "elio": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 587,
+    "issues": {
+      "total": 1286,
+      "promo": 2
+    }
+  },
+  "elvis": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 71%)",
+    "coverage": "partial",
+    "cues": 513,
+    "issues": {
+      "total": 1589,
+      "promo": 2
+    }
+  },
+  "encanto": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 222,
+    "issues": {
+      "total": 577,
+      "promo": 2
+    }
+  },
+  "enemy-at-the-gates": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 88%)",
+    "coverage": "partial",
+    "cues": 430,
+    "issues": {
+      "total": 1014,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "enola-holmes": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2052,
+    "issues": {
+      "total": 2067,
+      "tooLong": 8
+    }
+  },
+  "et": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1279,
+    "issues": {
+      "total": 1302
+    }
+  },
+  "eternal-sunshine": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 596,
+    "issues": {
+      "total": 1438,
+      "promo": 3
+    }
+  },
+  "eternal-sunshine-of-the-spotless-mind": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 596,
+    "issues": {
+      "total": 1438,
+      "promo": 3
+    }
+  },
+  "eternals": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1624,
+    "issues": {
+      "total": 1629,
+      "tooLong": 12
+    }
+  },
+  "everything-everywhere-all-at-once": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 426,
+    "issues": {
+      "total": 1210,
+      "promo": 2
+    }
+  },
+  "evil-dead-burn": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 922,
+    "issues": {
+      "total": 922
+    }
+  },
+  "evil-dead-rise": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 306,
+    "issues": {
+      "total": 650,
+      "promo": 2
+    }
+  },
+  "exploits-of-a-young-don-juan": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 819,
+    "issues": {
+      "total": 821,
+      "duplicates": 1,
+      "tooLong": 3
+    }
+  },
+  "extraction": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 426,
+    "issues": {
+      "total": 833,
+      "promo": 2
+    }
+  },
+  "eyes-wide-shut": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 452,
+    "issues": {
+      "total": 1221,
+      "promo": 3,
+      "tooLong": 2
+    }
+  },
+  "f1-the-movie": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 805,
+    "issues": {
+      "total": 2089,
+      "promo": 2
+    }
+  },
+  "f9-the-fast-saga": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1399,
+    "issues": {
+      "total": 1406,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "facing-el-chapo": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1070,
+    "issues": {
+      "total": 1075,
+      "tooLong": 4
+    }
+  },
+  "fall": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 570,
+    "issues": {
+      "total": 1360,
+      "promo": 2
+    }
+  },
+  "fall-2-deadpoint": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 996,
+    "issues": {
+      "total": 2490,
+      "promo": 2
+    }
+  },
+  "fantastic-beasts-and-where-to-find-them": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 532,
+    "issues": {
+      "total": 1234,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "fantastic-beasts-the-secrets-of-dumbledore": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 531,
+    "issues": {
+      "total": 1234,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "farewell-my-concubine": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 532,
+    "issues": {
+      "total": 1250,
+      "promo": 2
+    }
+  },
+  "fast-x": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 680,
+    "issues": {
+      "total": 1553,
+      "promo": 2
+    }
+  },
+  "ferrari": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 540,
+    "issues": {
+      "total": 1138,
+      "promo": 2
+    }
+  },
+  "fifty-shades-freed": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 700,
+    "issues": {
+      "total": 1281,
+      "promo": 2
+    }
+  },
+  "fifty-shades-of-grey": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 699,
+    "issues": {
+      "total": 1281,
+      "promo": 2
+    }
+  },
+  "fight-club": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1812,
+    "issues": {
+      "total": 1826,
+      "duplicates": 5,
+      "tooLong": 34
+    }
+  },
+  "final-destination-bloodlines": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 88%)",
+    "coverage": "partial",
+    "cues": 568,
+    "issues": {
+      "total": 1390,
+      "promo": 2
+    }
+  },
+  "final-signal": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 318,
+    "issues": {
+      "total": 722,
+      "promo": 2
+    }
+  },
+  "finding-nemo": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 90%)",
+    "coverage": "partial",
+    "cues": 847,
+    "issues": {
+      "total": 1581,
+      "promo": 2
+    }
+  },
+  "forrest-gump": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1589,
+    "issues": {
+      "total": 1595,
+      "tooLong": 16
+    }
+  },
+  "frankenstein": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 701,
+    "issues": {
+      "total": 1529,
+      "promo": 2
+    }
+  },
+  "free-guy": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 425,
+    "issues": {
+      "total": 1084,
+      "promo": 2,
+      "duplicates": 8
+    }
+  },
+  "from-straight-a-s-to-xxx": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 389,
+    "issues": {
+      "total": 927,
+      "promo": 2
+    }
+  },
+  "frozen": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 728,
+    "issues": {
+      "total": 1689,
+      "promo": 2
+    }
+  },
+  "frozen-ii": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 639,
+    "issues": {
+      "total": 1298,
+      "promo": 2
+    }
+  },
+  "furiosa-a-mad-max-saga": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 455,
+    "issues": {
+      "total": 968,
+      "promo": 2
+    }
+  },
+  "fury": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 504,
+    "issues": {
+      "total": 872,
+      "promo": 3
+    }
+  },
+  "fury-2014": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 504,
+    "issues": {
+      "total": 872,
+      "promo": 3
+    }
+  },
+  "fuze": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 485,
+    "issues": {
+      "total": 1132,
+      "promo": 2,
+      "duplicates": 5
+    }
+  },
+  "gandhari": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1343,
+    "issues": {
+      "total": 1347,
+      "duplicates": 3,
+      "tooLong": 2
+    }
+  },
+  "get-out": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 94%)",
+    "coverage": "partial",
+    "cues": 483,
+    "issues": {
+      "total": 1147,
+      "promo": 2
+    }
+  },
+  "ghost-in-the-cell": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1407,
+    "issues": {
+      "total": 1409,
+      "tooLong": 6
+    }
+  },
+  "ghostbusters-afterlife": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 639,
+    "issues": {
+      "total": 1298,
+      "promo": 2
+    }
+  },
+  "gladiator": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 571,
+    "issues": {
+      "total": 1154,
+      "promo": 2
+    }
+  },
+  "gladiator-ii": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 570,
+    "issues": {
+      "total": 1154,
+      "promo": 2
+    }
+  },
+  "glass-onion": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2099,
+    "issues": {
+      "total": 2111,
+      "tooLong": 26
+    }
+  },
+  "goat": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 792,
+    "issues": {
+      "total": 1833,
+      "promo": 2
+    }
+  },
+  "godzilla-minus-one": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 347,
+    "issues": {
+      "total": 809,
+      "promo": 2
+    }
+  },
+  "godzilla-vs-kong": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 347,
+    "issues": {
+      "total": 809,
+      "promo": 2
+    }
+  },
+  "gone-girl": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 617,
+    "issues": {
+      "total": 1361,
+      "promo": 2
+    }
+  },
+  "good-luck-have-fun-don-t-die": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 463,
+    "issues": {
+      "total": 1123,
+      "promo": 2
+    }
+  },
+  "good-will-hunting": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 90%)",
+    "coverage": "partial",
+    "cues": 633,
+    "issues": {
+      "total": 1734,
+      "promo": 2
+    }
+  },
+  "goodfellas": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 832,
+    "issues": {
+      "total": 2082,
+      "promo": 2,
+      "duplicates": 20
+    }
+  },
+  "graphic-desires": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 90%)",
+    "coverage": "partial",
+    "cues": 343,
+    "issues": {
+      "total": 891,
+      "promo": 2,
+      "overlaps": 1,
+      "tooLong": 1
+    }
+  },
+  "green-book": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 716,
+    "issues": {
+      "total": 1501,
+      "promo": 2,
+      "tooLong": 3
+    }
+  },
+  "greenland-2-migration": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 721,
+    "issues": {
+      "total": 1501,
+      "promo": 2,
+      "tooLong": 3
+    }
+  },
+  "grown-ups": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 397,
+    "issues": {
+      "total": 988,
+      "promo": 2
+    }
+  },
+  "grown-ups-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 397,
+    "issues": {
+      "total": 988,
+      "promo": 2
+    }
+  },
+  "guardians-of-the-galaxy-vol-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 836,
+    "issues": {
+      "total": 1734,
+      "promo": 2
+    }
+  },
+  "guardians-of-the-galaxy-vol-3": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 835,
+    "issues": {
+      "total": 1734,
+      "promo": 2
+    }
+  },
+  "hacksaw-ridge": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1619,
+    "issues": {
+      "total": 1655,
+      "tooLong": 17
+    }
+  },
+  "hair": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1064,
+    "issues": {
+      "total": 1075,
+      "tooLong": 3
+    }
+  },
+  "halloween": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 672,
+    "issues": {
+      "total": 2136,
+      "promo": 2
+    }
+  },
+  "hamlet": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 554,
+    "issues": {
+      "total": 1595,
+      "promo": 2
+    }
+  },
+  "harry-potter-and-the-chamber-of-secrets": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1499,
+    "issues": {
+      "total": 1507,
+      "tooLong": 29
+    }
+  },
+  "harry-potter-and-the-deathly-hallows-part-1": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 485,
+    "issues": {
+      "total": 935,
+      "promo": 3
+    }
+  },
+  "harry-potter-and-the-deathly-hallows-part-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 905,
+    "issues": {
+      "total": 924,
+      "promo": 1,
+      "tooLong": 11
+    }
+  },
+  "harry-potter-and-the-goblet-of-fire": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 485,
+    "issues": {
+      "total": 935,
+      "promo": 3
+    }
+  },
+  "harry-potter-and-the-half-blood-prince": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 485,
+    "issues": {
+      "total": 935,
+      "promo": 3
+    }
+  },
+  "harry-potter-and-the-order-of-the-phoenix": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 485,
+    "issues": {
+      "total": 935,
+      "promo": 3
+    }
+  },
+  "harry-potter-and-the-prisoner-of-azkaban": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 485,
+    "issues": {
+      "total": 935,
+      "promo": 3
+    }
+  },
+  "harry-potter-and-the-sorcerer-s-stone": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 686,
+    "issues": {
+      "total": 691,
+      "promo": 1,
+      "duplicates": 4,
+      "overlaps": 2
+    }
+  },
+  "heads-of-state": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 683,
+    "issues": {
+      "total": 1502,
+      "promo": 2
+    }
+  },
+  "heat": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 506,
+    "issues": {
+      "total": 1256,
+      "promo": 2
+    }
+  },
+  "hercules": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 621,
+    "issues": {
+      "total": 1463,
+      "promo": 2
+    }
+  },
+  "hereditary": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1020,
+    "issues": {
+      "total": 1020,
+      "tooLong": 1
+    }
+  },
+  "heretic": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 480,
+    "issues": {
+      "total": 1257,
+      "promo": 2
+    }
+  },
+  "high-strung": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 475,
+    "issues": {
+      "total": 1125,
+      "promo": 2
+    }
+  },
+  "hokum": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 361,
+    "issues": {
+      "total": 768,
+      "promo": 3,
+      "tooLong": 1
+    }
+  },
+  "home-alone-2-lost-in-new-york": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 501,
+    "issues": {
+      "total": 1098,
+      "promo": 2
+    }
+  },
+  "hope": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 718,
+    "issues": {
+      "total": 1660,
+      "promo": 3,
+      "tooLong": 2
+    }
+  },
+  "hoppers": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "partial",
+    "cues": 3755,
+    "issues": {
+      "total": 8989,
+      "duplicates": 5108,
+      "tooLong": 45
+    }
+  },
+  "hotel-desire": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 88%)",
+    "coverage": "partial",
+    "cues": 716,
+    "issues": {
+      "total": 1134,
+      "promo": 2
+    }
+  },
+  "hotel-transylvania": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 577,
+    "issues": {
+      "total": 1028,
+      "promo": 2
+    }
+  },
+  "how-to-train-your-dragon": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 634,
+    "issues": {
+      "total": 1299,
+      "promo": 2
+    }
+  },
+  "howl-s-moving-castle": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1094,
+    "issues": {
+      "total": 1097,
+      "promo": 3,
+      "overlaps": 1,
+      "tooLong": 14
+    }
+  },
+  "i-swear": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1828,
+    "issues": {
+      "total": 1831,
+      "tooLong": 2
+    }
+  },
+  "i-want-your-sex": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1693,
+    "issues": {
+      "total": 1696,
+      "duplicates": 1,
+      "tooLong": 1
+    }
+  },
+  "ice-age": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 404,
+    "issues": {
+      "total": 902,
+      "promo": 2
+    }
+  },
+  "ice-age-collision-course": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 568,
+    "issues": {
+      "total": 1394,
+      "promo": 2
+    }
+  },
+  "ice-age-continental-drift": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 548,
+    "issues": {
+      "total": 1114,
+      "promo": 2,
+      "duplicates": 1
+    }
+  },
+  "ice-age-dawn-of-the-dinosaurs": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 547,
+    "issues": {
+      "total": 1114,
+      "promo": 2,
+      "duplicates": 1
+    }
+  },
+  "immortal-combat": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1089,
+    "issues": {
+      "total": 1097,
+      "tooLong": 1
+    }
+  },
+  "in-the-grey": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1573,
+    "issues": {
+      "total": 1576,
+      "tooLong": 1
+    }
+  },
+  "in-the-realm-of-the-senses": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 792,
+    "issues": {
+      "total": 2124,
+      "promo": 2,
+      "overlaps": 1,
+      "tooLong": 1
+    }
+  },
+  "inception": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1565,
+    "issues": {
+      "total": 1566,
+      "promo": 1
+    }
+  },
+  "incredibles-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1583,
+    "issues": {
+      "total": 1606,
+      "overlaps": 2,
+      "tooLong": 13
+    }
+  },
+  "indiana-jones-and-the-dial-of-destiny": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 1020,
+    "issues": {
+      "total": 1748,
+      "promo": 2
+    }
+  },
+  "infection": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 837,
+    "issues": {
+      "total": 839,
+      "promo": 2
+    }
+  },
+  "infernal-affairs": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 507,
+    "issues": {
+      "total": 1098,
+      "promo": 2
+    }
+  },
+  "infidelity-in-suburbia": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1465,
+    "issues": {
+      "total": 1477,
+      "promo": 2,
+      "duplicates": 8,
+      "tooLong": 1
+    }
+  },
+  "inglourious-basterds": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1169,
+    "issues": {
+      "total": 1180,
+      "promo": 1,
+      "tooLong": 17
+    }
+  },
+  "inside-out": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 95%)",
+    "coverage": "partial",
+    "cues": 529,
+    "issues": {
+      "total": 1251,
+      "promo": 3
+    }
+  },
+  "inside-out-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 920,
+    "issues": {
+      "total": 1641,
+      "promo": 2
+    }
+  },
+  "insidious": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 819,
+    "issues": {
+      "total": 820,
+      "tooLong": 8
+    }
+  },
+  "insidious-chapter-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 438,
+    "issues": {
+      "total": 931,
+      "promo": 2
+    }
+  },
+  "insidious-chapter-3": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 438,
+    "issues": {
+      "total": 931,
+      "promo": 2
+    }
+  },
+  "insidious-out-of-the-further": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1423,
+    "issues": {
+      "total": 1424
+    }
+  },
+  "insidious-the-last-key": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 438,
+    "issues": {
+      "total": 931,
+      "promo": 2
+    }
+  },
+  "insidious-the-red-door": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 438,
+    "issues": {
+      "total": 931,
+      "promo": 2
+    }
+  },
+  "interstellar": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1970,
+    "issues": {
+      "total": 1974,
+      "promo": 1,
+      "tooLong": 76
+    }
+  },
+  "iron-man": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1334,
+    "issues": {
+      "total": 1340,
+      "tooLong": 33
+    }
+  },
+  "iron-man-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 498,
+    "issues": {
+      "total": 1297,
+      "promo": 2
+    }
+  },
+  "iron-man-3": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 498,
+    "issues": {
+      "total": 1297,
+      "promo": 2
+    }
+  },
+  "it-follows": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 638,
+    "issues": {
+      "total": 638
+    }
+  },
+  "jackass-best-and-last": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1990,
+    "issues": {
+      "total": 1999
+    }
+  },
+  "jai-bhim": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 460,
+    "issues": {
+      "total": 1484,
+      "promo": 2
+    }
+  },
+  "jana-nayagan": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 2486,
+    "issues": {
+      "total": 2550,
+      "promo": 1,
+      "duplicates": 13,
+      "overlaps": 3,
+      "tooLong": 37
+    }
+  },
+  "jaws": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 88%)",
+    "coverage": "partial",
+    "cues": 457,
+    "issues": {
+      "total": 1255,
+      "promo": 2,
+      "duplicates": 5
+    }
+  },
+  "jennifer-s-body": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1160,
+    "issues": {
+      "total": 1166,
+      "tooLong": 5
+    }
+  },
+  "john-wick-chapter-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 386,
+    "issues": {
+      "total": 751,
+      "promo": 2
+    }
+  },
+  "john-wick-chapter-3-parabellum": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 348,
+    "issues": {
+      "total": 811,
+      "promo": 2
+    }
+  },
+  "john-wick-chapter-4": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 449,
+    "issues": {
+      "total": 983,
+      "promo": 2
+    }
+  },
+  "joker": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 884,
+    "issues": {
+      "total": 1659,
+      "promo": 2
+    }
+  },
+  "joker-folie-a-deux": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 71%)",
+    "coverage": "partial",
+    "cues": 705,
+    "issues": {
+      "total": 1659,
+      "promo": 2
+    }
+  },
+  "jump-street": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 631,
+    "issues": {
+      "total": 1486,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "jumper": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 772,
+    "issues": {
+      "total": 772,
+      "overlaps": 1
+    }
+  },
+  "jungle": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 768,
+    "issues": {
+      "total": 1512,
+      "promo": 2
+    }
+  },
+  "jungle-cruise": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 769,
+    "issues": {
+      "total": 1512,
+      "promo": 2
+    }
+  },
+  "jurassic-world-dominion": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 796,
+    "issues": {
+      "total": 1695,
+      "promo": 2
+    }
+  },
+  "jurassic-world-rebirth": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1129,
+    "issues": {
+      "total": 1132,
+      "duplicates": 1
+    }
+  },
+  "just-play-dead": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1261,
+    "issues": {
+      "total": 1277,
+      "duplicates": 11,
+      "tooLong": 1
+    }
+  },
+  "justice-league": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 335,
+    "issues": {
+      "total": 731,
+      "promo": 2
+    }
+  },
+  "kill-bill-the-whole-bloody-affair": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 506,
+    "issues": {
+      "total": 978,
+      "promo": 2
+    }
+  },
+  "kill-bill-vol-1": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 506,
+    "issues": {
+      "total": 978,
+      "promo": 2
+    }
+  },
+  "killers-of-the-flower-moon": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 1067,
+    "issues": {
+      "total": 2418,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "king-richard": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 553,
+    "issues": {
+      "total": 1325,
+      "promo": 2
+    }
+  },
+  "kingdom-of-heaven": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 540,
+    "issues": {
+      "total": 1323,
+      "promo": 2
+    }
+  },
+  "kingdom-of-the-planet-of-the-apes": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 73%)",
+    "coverage": "partial",
+    "cues": 584,
+    "issues": {
+      "total": 951,
+      "promo": 2
+    }
+  },
+  "kingsman-the-secret-service": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 734,
+    "issues": {
+      "total": 1598,
+      "promo": 3,
+      "tooLong": 1
+    }
+  },
+  "kissing-is-the-easy-part": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1891,
+    "issues": {
+      "total": 1896,
+      "tooLong": 1
+    }
+  },
+  "knives-out": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 90%)",
+    "coverage": "partial",
+    "cues": 649,
+    "issues": {
+      "total": 1918,
+      "promo": 2
+    }
+  },
+  "kpop-demon-hunters": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 701,
+    "issues": {
+      "total": 1449,
+      "promo": 2
+    }
+  },
+  "kraken": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 542,
+    "issues": {
+      "total": 542,
+      "tooLong": 5
+    }
+  },
+  "kraven-the-hunter": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 328,
+    "issues": {
+      "total": 944,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "kung-fu-panda": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 593,
+    "issues": {
+      "total": 1358,
+      "promo": 2
+    }
+  },
+  "kung-fu-soccer": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 559,
+    "issues": {
+      "total": 1526,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "l-ete-en-pente-douce": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 845,
+    "issues": {
+      "total": 846,
+      "duplicates": 1
+    }
+  },
+  "la-familia-beneton-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 690,
+    "issues": {
+      "total": 1290,
+      "promo": 2
+    }
+  },
+  "la-la-land": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 88%)",
+    "coverage": "partial",
+    "cues": 439,
+    "issues": {
+      "total": 1175,
+      "promo": 2
+    }
+  },
+  "laal-singh-chaddha": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1670,
+    "issues": {
+      "total": 1671
+    }
+  },
+  "last-night-in-soho": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 290,
+    "issues": {
+      "total": 586,
+      "promo": 2,
+      "duplicates": 8
+    }
+  },
+  "leave-the-world-behind": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 574,
+    "issues": {
+      "total": 1491,
+      "promo": 2
+    }
+  },
+  "lee-cronin-s-the-mummy": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 430,
+    "issues": {
+      "total": 826,
+      "promo": 2
+    }
+  },
+  "leon-the-professional": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1029,
+    "issues": {
+      "total": 1030,
+      "tooLong": 3
+    }
+  },
+  "lesbian-space-princess": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 717,
+    "issues": {
+      "total": 726,
+      "promo": 2,
+      "duplicates": 2
+    }
+  },
+  "leviticus": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 98%)",
+    "coverage": "partial",
+    "cues": 1125,
+    "issues": {
+      "total": 1161
+    }
+  },
+  "life-is-beautiful": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 318,
+    "issues": {
+      "total": 782,
+      "promo": 2
+    }
+  },
+  "lilo-and-stitch": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1671,
+    "issues": {
+      "total": 1685,
+      "duplicates": 9
+    }
+  },
+  "logan": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 90%)",
+    "coverage": "partial",
+    "cues": 680,
+    "issues": {
+      "total": 1425,
+      "promo": 2
+    }
+  },
+  "lola-s-secret": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 277,
+    "issues": {
+      "total": 1004,
+      "promo": 2,
+      "duplicates": 4
+    }
+  },
+  "longlegs": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 332,
+    "issues": {
+      "total": 918,
+      "promo": 2
+    }
+  },
+  "luca": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1900,
+    "issues": {
+      "total": 1989,
+      "promo": 1,
+      "tooLong": 1
+    }
+  },
+  "lucky-strike": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1377,
+    "issues": {
+      "total": 1403
+    }
+  },
+  "m3gan": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 480,
+    "issues": {
+      "total": 1234,
+      "promo": 2
+    }
+  },
+  "mad-max-fury-road": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 503,
+    "issues": {
+      "total": 872,
+      "promo": 3
+    }
+  },
+  "madagascar": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 91%)",
+    "coverage": "partial",
+    "cues": 1029,
+    "issues": {
+      "total": 1187,
+      "duplicates": 2,
+      "tooLong": 10
+    }
+  },
+  "maleficent-mistress-of-evil": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 71%)",
+    "coverage": "partial",
+    "cues": 490,
+    "issues": {
+      "total": 1014,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "malena": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 668,
+    "issues": {
+      "total": 669,
+      "tooLong": 3
+    }
+  },
+  "man-of-steel": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 534,
+    "issues": {
+      "total": 1350,
+      "promo": 2
+    }
+  },
+  "marty-supreme": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2776,
+    "issues": {
+      "total": 2790,
+      "duplicates": 2,
+      "tooLong": 31
+    }
+  },
+  "master-of-the-universe": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1104,
+    "issues": {
+      "total": 1107
+    }
+  },
+  "masters-of-the-universe": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1489,
+    "issues": {
+      "total": 1489
+    }
+  },
+  "mayday": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1301,
+    "issues": {
+      "total": 1307,
+      "duplicates": 1,
+      "tooLong": 13
+    }
+  },
+  "mean-girls": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 621,
+    "issues": {
+      "total": 2053,
+      "promo": 2
+    }
+  },
+  "meg-2-the-trench": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 659,
+    "issues": {
+      "total": 1538,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "memento": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 459,
+    "issues": {
+      "total": 1284,
+      "promo": 2
+    }
+  },
+  "michael": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 73%)",
+    "coverage": "partial",
+    "cues": 681,
+    "issues": {
+      "total": 2087,
+      "promo": 2,
+      "tooLong": 2
+    }
+  },
+  "mickey-17": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 869,
+    "issues": {
+      "total": 1904,
+      "promo": 2
+    }
+  },
+  "midsommar": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1360,
+    "issues": {
+      "total": 1364,
+      "duplicates": 1,
+      "tooLong": 1
+    }
+  },
+  "migration": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 679,
+    "issues": {
+      "total": 1158,
+      "promo": 2,
+      "overlaps": 1
+    }
+  },
+  "minions-and-monsters": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1254,
+    "issues": {
+      "total": 1283,
+      "empty": 2
+    }
+  },
+  "mission-impossible": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 415,
+    "issues": {
+      "total": 936,
+      "promo": 2
+    }
+  },
+  "mission-impossible-dead-reckoning-part-one": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 759,
+    "issues": {
+      "total": 1857,
+      "promo": 2
+    }
+  },
+  "mission-impossible-fallout": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 601,
+    "issues": {
+      "total": 1366,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "mission-impossible-the-final-reckoning": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 648,
+    "issues": {
+      "total": 1679,
+      "promo": 2
+    }
+  },
+  "moana": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1379,
+    "issues": {
+      "total": 1422
+    }
+  },
+  "moana-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 70%)",
+    "coverage": "partial",
+    "cues": 597,
+    "issues": {
+      "total": 1311,
+      "promo": 2
+    }
+  },
+  "monsters-inc": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 92%)",
+    "coverage": "partial",
+    "cues": 448,
+    "issues": {
+      "total": 994,
+      "promo": 2
+    }
+  },
+  "mortal-kombat": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 489,
+    "issues": {
+      "total": 1065,
+      "promo": 2
+    }
+  },
+  "mortal-kombat-ii": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 974,
+    "issues": {
+      "total": 990
+    }
+  },
+  "motor-city": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 415,
+    "issues": {
+      "total": 417,
+      "tooLong": 1
+    }
+  },
+  "mutiny": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1405,
+    "issues": {
+      "total": 1409
+    }
+  },
+  "my-fault": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 782,
+    "issues": {
+      "total": 1409,
+      "promo": 2
+    }
+  },
+  "my-neighbor-totoro": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 516,
+    "issues": {
+      "total": 1687,
+      "promo": 2
+    }
+  },
+  "napoleon": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 625,
+    "issues": {
+      "total": 1280,
+      "promo": 2,
+      "overlaps": 1
+    }
+  },
+  "nausicaa-of-the-valley-of-the-wind": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1149,
+    "issues": {
+      "total": 1154
+    }
+  },
+  "ne-zha-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2331,
+    "issues": {
+      "total": 2342,
+      "overlaps": 2,
+      "tooLong": 4
+    }
+  },
+  "nightborn": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 248,
+    "issues": {
+      "total": 248
+    }
+  },
+  "nightcrawler": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 530,
+    "issues": {
+      "total": 1583,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "nightmare-alley": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 806,
+    "issues": {
+      "total": 1910,
+      "promo": 2
+    }
+  },
+  "no-hard-feelings": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 955,
+    "issues": {
+      "total": 1691,
+      "promo": 2
+    }
+  },
+  "no-time-to-die": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 791,
+    "issues": {
+      "total": 1694,
+      "promo": 2
+    }
+  },
+  "nobody": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 345,
+    "issues": {
+      "total": 801,
+      "promo": 2
+    }
+  },
+  "nobody-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 345,
+    "issues": {
+      "total": 801,
+      "promo": 2
+    }
+  },
+  "nomadland": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 500,
+    "issues": {
+      "total": 1344,
+      "promo": 3,
+      "duplicates": 1
+    }
+  },
+  "nope": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1506,
+    "issues": {
+      "total": 1525,
+      "duplicates": 3,
+      "tooLong": 4
+    }
+  },
+  "normal": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 479,
+    "issues": {
+      "total": 1378,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "nosferatu": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 570,
+    "issues": {
+      "total": 1416,
+      "promo": 2
+    }
+  },
+  "now-you-see-me": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 668,
+    "issues": {
+      "total": 2017,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "now-you-see-me-now-you-don-t": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 668,
+    "issues": {
+      "total": 2017,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "obsession": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1900,
+    "issues": {
+      "total": 1907,
+      "duplicates": 2,
+      "tooLong": 1
+    }
+  },
+  "ocean-s-eleven": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1128,
+    "issues": {
+      "total": 1132,
+      "tooLong": 14
+    }
+  },
+  "old": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 797,
+    "issues": {
+      "total": 1670,
+      "promo": 2
+    }
+  },
+  "oldboy": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 919,
+    "issues": {
+      "total": 922,
+      "tooLong": 2
+    }
+  },
+  "once-upon-a-time-in-america": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 295,
+    "issues": {
+      "total": 751,
+      "promo": 2,
+      "overlaps": 3
+    }
+  },
+  "once-upon-a-time-in-hollywood": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 805,
+    "issues": {
+      "total": 1732,
+      "promo": 2
+    }
+  },
+  "once-upon-a-time-in-the-middle-east": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 645,
+    "issues": {
+      "total": 2247,
+      "promo": 2
+    }
+  },
+  "one-battle-after-another": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 907,
+    "issues": {
+      "total": 1962,
+      "promo": 2
+    }
+  },
+  "one-flew-over-the-cuckoo-s-nest": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 122,
+    "issues": {
+      "total": 657,
+      "promo": 2
+    }
+  },
+  "one-night-only": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 445,
+    "issues": {
+      "total": 1263,
+      "promo": 2
+    }
+  },
+  "onslaught": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 814,
+    "issues": {
+      "total": 818
+    }
+  },
+  "onward": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 635,
+    "issues": {
+      "total": 1389,
+      "promo": 2
+    }
+  },
+  "oppenheimer": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 3702,
+    "issues": {
+      "total": 3718,
+      "tooLong": 4
+    }
+  },
+  "our-fault": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 738,
+    "issues": {
+      "total": 1436,
+      "promo": 2,
+      "duplicates": 15
+    }
+  },
+  "over-the-hedge": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 364,
+    "issues": {
+      "total": 678,
+      "promo": 2
+    }
+  },
+  "palm-springs": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 753,
+    "issues": {
+      "total": 1490,
+      "promo": 2
+    }
+  },
+  "parasite": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 746,
+    "issues": {
+      "total": 1666,
+      "promo": 2
+    }
+  },
+  "parasite-burning": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1035,
+    "issues": {
+      "total": 1038,
+      "duplicates": 1,
+      "tooLong": 3
+    }
+  },
+  "passenger": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 426,
+    "issues": {
+      "total": 863,
+      "promo": 2
+    }
+  },
+  "paw-patrol-the-dino-movie": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 381,
+    "issues": {
+      "total": 849,
+      "promo": 2
+    }
+  },
+  "pinocchio-unstrung": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1460,
+    "issues": {
+      "total": 1461,
+      "duplicates": 1
+    }
+  },
+  "pirates-of-the-caribbean-at-world-s-end": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1501,
+    "issues": {
+      "total": 1508,
+      "promo": 1,
+      "tooLong": 15
+    }
+  },
+  "pirates-of-the-caribbean-dead-man-s-chest": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1344,
+    "issues": {
+      "total": 1352,
+      "tooLong": 34
+    }
+  },
+  "pirates-of-the-caribbean-on-stranger-tides": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1241,
+    "issues": {
+      "total": 1244,
+      "tooLong": 6
+    }
+  },
+  "pirates-of-the-caribbean-the-curse-of-the-black-pearl": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1650,
+    "issues": {
+      "total": 1671,
+      "promo": 3,
+      "duplicates": 1,
+      "tooLong": 12
+    }
+  },
+  "poor-things": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 794,
+    "issues": {
+      "total": 1638,
+      "promo": 2
+    }
+  },
+  "poppea-s-hot-nights": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 459,
+    "issues": {
+      "total": 460,
+      "duplicates": 1,
+      "tooLong": 19
+    }
+  },
+  "practical-magic": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1276,
+    "issues": {
+      "total": 1276,
+      "tooLong": 3
+    }
+  },
+  "predator": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 216,
+    "issues": {
+      "total": 422,
+      "promo": 2
+    }
+  },
+  "predator-badlands": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 216,
+    "issues": {
+      "total": 422,
+      "promo": 2
+    }
+  },
+  "pressure": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 562,
+    "issues": {
+      "total": 1227,
+      "promo": 2
+    }
+  },
+  "prey": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 171,
+    "issues": {
+      "total": 374,
+      "promo": 2
+    }
+  },
+  "pride-and-prejudice": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 589,
+    "issues": {
+      "total": 1264,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "primate": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 448,
+    "issues": {
+      "total": 725,
+      "promo": 2
+    }
+  },
+  "princess-mononoke": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 355,
+    "issues": {
+      "total": 1210,
+      "promo": 2
+    }
+  },
+  "prison-on-fire": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1495,
+    "issues": {
+      "total": 1498
+    }
+  },
+  "project-hail-mary": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1765,
+    "issues": {
+      "total": 1768,
+      "duplicates": 1
+    }
+  },
+  "promising-young-woman": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 92%)",
+    "coverage": "partial",
+    "cues": 832,
+    "issues": {
+      "total": 1813,
+      "promo": 2
+    }
+  },
+  "protector": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 383,
+    "issues": {
+      "total": 1040,
+      "promo": 2
+    }
+  },
+  "psycho": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 313,
+    "issues": {
+      "total": 1054,
+      "promo": 2
+    }
+  },
+  "pulp-fiction": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 701,
+    "issues": {
+      "total": 1864,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "puss-in-boots-the-last-wish": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 708,
+    "issues": {
+      "total": 1515,
+      "promo": 2
+    }
+  },
+  "pyaar-prema-kalyanam": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2076,
+    "issues": {
+      "total": 2090,
+      "tooLong": 6
+    }
+  },
+  "queen-of-spades-the-dark-rite": {
+    "status": "NEEDS_REVIEW",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 322,
+    "issues": {
+      "total": 1246,
+      "promo": 2,
+      "encoding": 4
+    }
+  },
+  "radhe": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1547,
+    "issues": {
+      "total": 1555,
+      "tooLong": 3
+    }
+  },
+  "rage-of-stars": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1036,
+    "issues": {
+      "total": 1040,
+      "duplicates": 1,
+      "overlaps": 1,
+      "tooLong": 14
+    }
+  },
+  "ratatouille": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 90%)",
+    "coverage": "partial",
+    "cues": 538,
+    "issues": {
+      "total": 1376,
+      "promo": 2,
+      "duplicates": 1
+    }
+  },
+  "raya-and-the-last-dragon": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 524,
+    "issues": {
+      "total": 1099,
+      "promo": 2
+    }
+  },
+  "ready-or-not-2-here-i-come": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 550,
+    "issues": {
+      "total": 1289,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "ready-player-one": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 550,
+    "issues": {
+      "total": 1289,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "real-steel": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 495,
+    "issues": {
+      "total": 1415,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "red-notice": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 923,
+    "issues": {
+      "total": 2326,
+      "promo": 2
+    }
+  },
+  "red-one": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 776,
+    "issues": {
+      "total": 1593,
+      "promo": 2
+    }
+  },
+  "return-to-silent-hill": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 405,
+    "issues": {
+      "total": 830,
+      "promo": 2
+    }
+  },
+  "revenge": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 70%)",
+    "coverage": "partial",
+    "cues": 498,
+    "issues": {
+      "total": 1181,
+      "promo": 2
+    }
+  },
+  "rise-of-the-planet-of-the-apes": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 446,
+    "issues": {
+      "total": 964,
+      "promo": 2
+    }
+  },
+  "rita": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 358,
+    "issues": {
+      "total": 879,
+      "promo": 2
+    }
+  },
+  "road-house": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 789,
+    "issues": {
+      "total": 1465,
+      "promo": 2
+    }
+  },
+  "rocky": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1318,
+    "issues": {
+      "total": 1322,
+      "tooLong": 55
+    }
+  },
+  "rosebush-pruning": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1050,
+    "issues": {
+      "total": 1066,
+      "tooLong": 4
+    }
+  },
+  "roujin-z": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1003,
+    "issues": {
+      "total": 1006,
+      "duplicates": 1,
+      "overlaps": 2
+    }
+  },
+  "rrr-rise-roar-revolt": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1426,
+    "issues": {
+      "total": 1429,
+      "tooLong": 12
+    }
+  },
+  "salitan": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 687,
+    "issues": {
+      "total": 689,
+      "duplicates": 1,
+      "tooLong": 11
+    }
+  },
+  "saltburn": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 752,
+    "issues": {
+      "total": 1527,
+      "promo": 2
+    }
+  },
+  "saving-private-ryan": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 640,
+    "issues": {
+      "total": 1451,
+      "promo": 2
+    }
+  },
+  "saw": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 536,
+    "issues": {
+      "total": 1099,
+      "promo": 2
+    }
+  },
+  "scarface": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2264,
+    "issues": {
+      "total": 2268,
+      "tooLong": 1
+    }
+  },
+  "scary-movie": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2125,
+    "issues": {
+      "total": 2142,
+      "duplicates": 1,
+      "tooLong": 6
+    }
+  },
+  "schindler-s-list": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "partial",
+    "cues": 1137,
+    "issues": {
+      "total": 1211,
+      "overlaps": 1,
+      "tooLong": 7
+    }
+  },
+  "school-on-fire": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 415,
+    "issues": {
+      "total": 1671,
+      "promo": 2
+    }
+  },
+  "scream": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 649,
+    "issues": {
+      "total": 1549,
+      "promo": 2
+    }
+  },
+  "scream-7": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 775,
+    "issues": {
+      "total": 1580,
+      "promo": 2
+    }
+  },
+  "scream-vi": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 777,
+    "issues": {
+      "total": 1635,
+      "promo": 2
+    }
+  },
+  "send-help": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 626,
+    "issues": {
+      "total": 1249,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "seven": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 259,
+    "issues": {
+      "total": 601,
+      "promo": 2
+    }
+  },
+  "seven-snipers": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 259,
+    "issues": {
+      "total": 601,
+      "promo": 2
+    }
+  },
+  "shake-rattle-and-roll-evil-origins": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1110,
+    "issues": {
+      "total": 1116
+    }
+  },
+  "shang-chi-and-the-legend-of-the-ten-rings": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 188,
+    "issues": {
+      "total": 188
+    }
+  },
+  "shawshank-redemption": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1681,
+    "issues": {
+      "total": 1686,
+      "tooLong": 18
+    }
+  },
+  "shelter": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 775,
+    "issues": {
+      "total": 777
+    }
+  },
+  "shrek": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 910,
+    "issues": {
+      "total": 913,
+      "tooLong": 46
+    }
+  },
+  "shrek-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1355,
+    "issues": {
+      "total": 1384,
+      "promo": 2,
+      "duplicates": 6,
+      "tooLong": 14
+    }
+  },
+  "shrek-the-third": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1086,
+    "issues": {
+      "total": 1091,
+      "duplicates": 1,
+      "tooLong": 14
+    }
+  },
+  "shutter-island": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1508,
+    "issues": {
+      "total": 1510,
+      "tooLong": 25
+    }
+  },
+  "sing-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 864,
+    "issues": {
+      "total": 1946,
+      "promo": 2
+    }
+  },
+  "sinners": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 880,
+    "issues": {
+      "total": 1856,
+      "promo": 2
+    }
+  },
+  "smile": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 564,
+    "issues": {
+      "total": 1337,
+      "promo": 2
+    }
+  },
+  "smile-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 564,
+    "issues": {
+      "total": 1337,
+      "promo": 2
+    }
+  },
+  "snatch": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 497,
+    "issues": {
+      "total": 1079,
+      "promo": 2
+    }
+  },
+  "snow-white": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 66%)",
+    "coverage": "partial",
+    "cues": 526,
+    "issues": {
+      "total": 1294,
+      "promo": 2
+    }
+  },
+  "snow-white-and-the-seven-dwarfs": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 66%)",
+    "coverage": "partial",
+    "cues": 526,
+    "issues": {
+      "total": 1294,
+      "promo": 2
+    }
+  },
+  "sonic-the-hedgehog": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 594,
+    "issues": {
+      "total": 1304,
+      "promo": 2
+    }
+  },
+  "sonic-the-hedgehog-3": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 590,
+    "issues": {
+      "total": 1411,
+      "promo": 2
+    }
+  },
+  "sopranos-family-dinner": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 944,
+    "issues": {
+      "total": 1888,
+      "promo": 2
+    }
+  },
+  "soul": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 467,
+    "issues": {
+      "total": 1285,
+      "promo": 2
+    }
+  },
+  "soulm8te": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1444,
+    "issues": {
+      "total": 1454,
+      "duplicates": 3
+    }
+  },
+  "source-code": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1157,
+    "issues": {
+      "total": 1164,
+      "tooLong": 11
+    }
+  },
+  "spider-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1654,
+    "issues": {
+      "total": 1656,
+      "tooLong": 41
+    }
+  },
+  "spider-man-3": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2028,
+    "issues": {
+      "total": 2029,
+      "tooLong": 103
+    }
+  },
+  "spider-man-across-the-spider-verse": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2953,
+    "issues": {
+      "total": 2980,
+      "duplicates": 12,
+      "tooLong": 62
+    }
+  },
+  "spider-man-brand-new-day": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1749,
+    "issues": {
+      "total": 1753,
+      "tooLong": 2
+    }
+  },
+  "spider-man-far-from-home": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 508,
+    "issues": {
+      "total": 1191,
+      "promo": 3
+    }
+  },
+  "spider-man-homecoming": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 2032,
+    "issues": {
+      "total": 2040,
+      "tooLong": 30
+    }
+  },
+  "spider-man-into-the-spider-verse": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "partial",
+    "cues": 1744,
+    "issues": {
+      "total": 1811,
+      "duplicates": 1,
+      "tooLong": 28
+    }
+  },
+  "spider-man-no-way-home": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 2177,
+    "issues": {
+      "total": 2188,
+      "tooLong": 8
+    }
+  },
+  "spiderman-across-the-spiderverse": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 960,
+    "issues": {
+      "total": 2108,
+      "promo": 2
+    }
+  },
+  "spirited-away": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1118,
+    "issues": {
+      "total": 1118,
+      "tooLong": 1
+    }
+  },
+  "star-wars-episode-iv-a-new-hope": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 463,
+    "issues": {
+      "total": 1322,
+      "promo": 2,
+      "duplicates": 3
+    }
+  },
+  "star-wars-episode-viii-the-last-jedi": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 736,
+    "issues": {
+      "total": 1620,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "star-wars-the-mandalorian-and-grogu": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 767,
+    "issues": {
+      "total": 770,
+      "tooLong": 8
+    }
+  },
+  "stepdaddy": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 530,
+    "issues": {
+      "total": 531,
+      "duplicates": 1
+    }
+  },
+  "stranger": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "unknown",
+    "coverage": "full",
+    "cues": 867,
+    "issues": {
+      "total": 876
+    }
+  },
+  "superbad": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1811,
+    "issues": {
+      "total": 1940,
+      "tooLong": 14
+    }
+  },
+  "supergirl": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1487,
+    "issues": {
+      "total": 1491
+    }
+  },
+  "superman": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 692,
+    "issues": {
+      "total": 1562,
+      "promo": 2
+    }
+  },
+  "svodish-s-uma": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1078,
+    "issues": {
+      "total": 1080,
+      "tooLong": 19
+    }
+  },
+  "swapped": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1159,
+    "issues": {
+      "total": 1166,
+      "tooLong": 6
+    }
+  },
+  "taken": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 617,
+    "issues": {
+      "total": 1261,
+      "promo": 3,
+      "tooLong": 1
+    }
+  },
+  "talk-to-me": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 649,
+    "issues": {
+      "total": 1095,
+      "promo": 2
+    }
+  },
+  "tangled": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1040,
+    "issues": {
+      "total": 1054,
+      "overlaps": 1,
+      "tooLong": 9
+    }
+  },
+  "taxi-driver": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 419,
+    "issues": {
+      "total": 1186,
+      "promo": 2,
+      "duplicates": 2
+    }
+  },
+  "taxi-driver-1976": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 419,
+    "issues": {
+      "total": 1186,
+      "promo": 2,
+      "duplicates": 2
+    }
+  },
+  "ted-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 233,
+    "issues": {
+      "total": 484,
+      "promo": 2
+    }
+  },
+  "tell-me-softly": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 657,
+    "issues": {
+      "total": 2142,
+      "promo": 2
+    }
+  },
+  "tenet": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1770,
+    "issues": {
+      "total": 1842,
+      "promo": 2,
+      "tooLong": 6
+    }
+  },
+  "terminator-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 225,
+    "issues": {
+      "total": 561,
+      "promo": 2
+    }
+  },
+  "terminator-2-judgment-day": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 225,
+    "issues": {
+      "total": 561,
+      "promo": 2
+    }
+  },
+  "terminator-genisys": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 225,
+    "issues": {
+      "total": 561,
+      "promo": 2
+    }
+  },
+  "terrified": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 958,
+    "issues": {
+      "total": 972
+    }
+  },
+  "the-accountant2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1919,
+    "issues": {
+      "total": 1946,
+      "duplicates": 5,
+      "tooLong": 7
+    }
+  },
+  "the-adam-project": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 69%)",
+    "coverage": "partial",
+    "cues": 542,
+    "issues": {
+      "total": 1363,
+      "promo": 2
+    }
+  },
+  "the-adolescent": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 659,
+    "issues": {
+      "total": 660,
+      "duplicates": 1
+    }
+  },
+  "the-amazing-spider-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1606,
+    "issues": {
+      "total": 1610,
+      "tooLong": 6
+    }
+  },
+  "the-amazing-spider-man-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 786,
+    "issues": {
+      "total": 1507,
+      "promo": 3
+    }
+  },
+  "the-avengers": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1819,
+    "issues": {
+      "total": 1823,
+      "tooLong": 10
+    }
+  },
+  "the-bad-guys": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 779,
+    "issues": {
+      "total": 1639,
+      "promo": 2
+    }
+  },
+  "the-banshees-of-inisherin": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1192,
+    "issues": {
+      "total": 1194,
+      "tooLong": 12
+    }
+  },
+  "the-batman": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1872,
+    "issues": {
+      "total": 1878
+    }
+  },
+  "the-bay": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 521,
+    "issues": {
+      "total": 940,
+      "promo": 2
+    }
+  },
+  "the-beekeeper": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 565,
+    "issues": {
+      "total": 1514,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-black-phone": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 544,
+    "issues": {
+      "total": 1143,
+      "promo": 2
+    }
+  },
+  "the-blind-side": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 392,
+    "issues": {
+      "total": 908,
+      "promo": 2,
+      "overlaps": 1,
+      "tooLong": 1
+    }
+  },
+  "the-brutalist": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 1004,
+    "issues": {
+      "total": 2400,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-cat-in-the-hat": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 967,
+    "issues": {
+      "total": 1761,
+      "promo": 2
+    }
+  },
+  "the-chronicles-of-narnia-the-lion-the-witch-and-the-wardrobe": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 599,
+    "issues": {
+      "total": 1201,
+      "promo": 2
+    }
+  },
+  "the-conjuring": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 90%)",
+    "coverage": "partial",
+    "cues": 548,
+    "issues": {
+      "total": 1106,
+      "promo": 3
+    }
+  },
+  "the-conjuring-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 750,
+    "issues": {
+      "total": 1404,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-conjuring-last-rites": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 899,
+    "issues": {
+      "total": 1540,
+      "promo": 2
+    }
+  },
+  "the-conjuring-the-devil-made-me-do-it": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 559,
+    "issues": {
+      "total": 1226,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-covenant": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 757,
+    "issues": {
+      "total": 1347,
+      "promo": 2
+    }
+  },
+  "the-creator": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 753,
+    "issues": {
+      "total": 1418,
+      "promo": 2
+    }
+  },
+  "the-croods": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1019,
+    "issues": {
+      "total": 1021,
+      "tooLong": 1
+    }
+  },
+  "the-dark-knight": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1973,
+    "issues": {
+      "total": 1973,
+      "tooLong": 46
+    }
+  },
+  "the-dark-knight-rises": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 752,
+    "issues": {
+      "total": 1821,
+      "promo": 2
+    }
+  },
+  "the-death-of-robin-hood": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1001,
+    "issues": {
+      "total": 1007
+    }
+  },
+  "the-debt-collector": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1261,
+    "issues": {
+      "total": 1266,
+      "tooLong": 3
+    }
+  },
+  "the-departed": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 818,
+    "issues": {
+      "total": 1968,
+      "promo": 2
+    }
+  },
+  "the-devil-s-mouth": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 572,
+    "issues": {
+      "total": 1116,
+      "promo": 2
+    }
+  },
+  "the-devil-wears-prada": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 817,
+    "issues": {
+      "total": 1861,
+      "promo": 2
+    }
+  },
+  "the-devil-wears-prada-2": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 2527,
+    "issues": {
+      "total": 2561,
+      "tooLong": 5
+    }
+  },
+  "the-dog-stars": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 977,
+    "issues": {
+      "total": 988,
+      "duplicates": 1,
+      "tooLong": 5
+    }
+  },
+  "the-drama": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 833,
+    "issues": {
+      "total": 1788,
+      "promo": 2
+    }
+  },
+  "the-eagle": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 706,
+    "issues": {
+      "total": 711,
+      "duplicates": 3
+    }
+  },
+  "the-east-palace": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "unknown",
+    "coverage": "full",
+    "cues": 339,
+    "issues": {
+      "total": 339
+    }
+  },
+  "the-end-of-oak-street": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "partial",
+    "cues": 1168,
+    "issues": {
+      "total": 1533,
+      "duplicates": 169,
+      "tooLong": 20
+    }
+  },
+  "the-equalizer": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 385,
+    "issues": {
+      "total": 919,
+      "promo": 2
+    }
+  },
+  "the-fall-guy": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 848,
+    "issues": {
+      "total": 2106,
+      "promo": 2
+    }
+  },
+  "the-family-plan-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 720,
+    "issues": {
+      "total": 1621,
+      "promo": 2
+    }
+  },
+  "the-fantastic-four-first-steps": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1315,
+    "issues": {
+      "total": 1328,
+      "promo": 1,
+      "tooLong": 11
+    }
+  },
+  "the-father": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 508,
+    "issues": {
+      "total": 1235,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-flash": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 972,
+    "issues": {
+      "total": 1929,
+      "promo": 2
+    }
+  },
+  "the-furious": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 539,
+    "issues": {
+      "total": 539
+    }
+  },
+  "the-gentlemen": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 672,
+    "issues": {
+      "total": 1756,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-godfather": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1469,
+    "issues": {
+      "total": 1483,
+      "tooLong": 36
+    }
+  },
+  "the-godfather-part-ii": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 562,
+    "issues": {
+      "total": 1506,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-good-dinosaur": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 463,
+    "issues": {
+      "total": 1123,
+      "promo": 2
+    }
+  },
+  "the-good-the-bad-and-the-ugly": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 499,
+    "issues": {
+      "total": 1075,
+      "promo": 2
+    }
+  },
+  "the-gorge": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 74%)",
+    "coverage": "partial",
+    "cues": 316,
+    "issues": {
+      "total": 763,
+      "promo": 2
+    }
+  },
+  "the-grand-budapest-hotel": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 452,
+    "issues": {
+      "total": 1221,
+      "promo": 3,
+      "tooLong": 2
+    }
+  },
+  "the-gray-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 78%)",
+    "coverage": "partial",
+    "cues": 400,
+    "issues": {
+      "total": 915,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-green-mile": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 716,
+    "issues": {
+      "total": 1501,
+      "promo": 2,
+      "tooLong": 3
+    }
+  },
+  "the-handmaiden": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 454,
+    "issues": {
+      "total": 1269,
+      "promo": 3
+    }
+  },
+  "the-handmaiden-2016": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 454,
+    "issues": {
+      "total": 1269,
+      "promo": 3
+    }
+  },
+  "the-hanged-woman": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1075,
+    "issues": {
+      "total": 1076,
+      "tooLong": 4
+    }
+  },
+  "the-hangover": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1444,
+    "issues": {
+      "total": 1445,
+      "tooLong": 25
+    }
+  },
+  "the-harder-they-fall": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1157,
+    "issues": {
+      "total": 1159,
+      "tooLong": 11
+    }
+  },
+  "the-hateful-eight": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 875,
+    "issues": {
+      "total": 2231,
+      "promo": 3
+    }
+  },
+  "the-hateful-eight-2015": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 875,
+    "issues": {
+      "total": 2231,
+      "promo": 3
+    }
+  },
+  "the-hobbit-an-unexpected-journey": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 784,
+    "issues": {
+      "total": 1731,
+      "promo": 4,
+      "duplicates": 6
+    }
+  },
+  "the-hobbit-the-battle-of-the-five-armies": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 726,
+    "issues": {
+      "total": 1365,
+      "promo": 3
+    }
+  },
+  "the-holdovers": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 670,
+    "issues": {
+      "total": 1664,
+      "promo": 2
+    }
+  },
+  "the-housemaid": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 800,
+    "issues": {
+      "total": 1751,
+      "promo": 2
+    }
+  },
+  "the-hunger-games-catching-fire": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 841,
+    "issues": {
+      "total": 2272,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-hunger-games-mockingjay-part-1": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 841,
+    "issues": {
+      "total": 2272,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-hunger-games-the-ballad-of-songbirds-and-snakes": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 844,
+    "issues": {
+      "total": 2272,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-imitation-game": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1480,
+    "issues": {
+      "total": 1494,
+      "tooLong": 10
+    }
+  },
+  "the-incredible-hulk": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 717,
+    "issues": {
+      "total": 717,
+      "tooLong": 10,
+      "encoding": 1
+    }
+  },
+  "the-incredibles": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1314,
+    "issues": {
+      "total": 1334,
+      "tooLong": 19
+    }
+  },
+  "the-intouchables": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1498,
+    "issues": {
+      "total": 1503,
+      "promo": 2,
+      "tooLong": 15
+    }
+  },
+  "the-invisible-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 443,
+    "issues": {
+      "total": 892,
+      "promo": 2
+    }
+  },
+  "the-invite": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2315,
+    "issues": {
+      "total": 2332,
+      "duplicates": 1,
+      "tooLong": 4
+    }
+  },
+  "the-isolate-thief": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 343,
+    "issues": {
+      "total": 980,
+      "promo": 2
+    }
+  },
+  "the-kashmir-files": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2258,
+    "issues": {
+      "total": 2277,
+      "duplicates": 13,
+      "tooLong": 28
+    }
+  },
+  "the-killer": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 73%)",
+    "coverage": "partial",
+    "cues": 317,
+    "issues": {
+      "total": 835,
+      "promo": 2
+    }
+  },
+  "the-king-s-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 553,
+    "issues": {
+      "total": 1325,
+      "promo": 2
+    }
+  },
+  "the-last-duel": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 290,
+    "issues": {
+      "total": 586,
+      "promo": 2,
+      "duplicates": 8
+    }
+  },
+  "the-last-house": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1522,
+    "issues": {
+      "total": 1522
+    }
+  },
+  "the-last-sunrise": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 93%)",
+    "coverage": "partial",
+    "cues": 248,
+    "issues": {
+      "total": 558,
+      "promo": 2
+    }
+  },
+  "the-legacy": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 357,
+    "issues": {
+      "total": 1276,
+      "promo": 2
+    }
+  },
+  "the-lion-king": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 1651,
+    "issues": {
+      "total": 1706,
+      "duplicates": 17
+    }
+  },
+  "the-little-mermaid": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 71%)",
+    "coverage": "partial",
+    "cues": 867,
+    "issues": {
+      "total": 1851,
+      "promo": 2
+    }
+  },
+  "the-lord-of-the-rings-the-fellowship-of-the-ring": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 712,
+    "issues": {
+      "total": 1737,
+      "promo": 3
+    }
+  },
+  "the-lord-of-the-rings-the-return-of-the-king": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1858,
+    "issues": {
+      "total": 1859,
+      "promo": 1
+    }
+  },
+  "the-lord-of-the-rings-the-two-towers": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 922,
+    "issues": {
+      "total": 2031,
+      "promo": 2,
+      "overlaps": 2
+    }
+  },
+  "the-martian": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1410,
+    "issues": {
+      "total": 1431,
+      "tooLong": 38
+    }
+  },
+  "the-matrix": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "partial",
+    "cues": 1251,
+    "issues": {
+      "total": 1372
+    }
+  },
+  "the-matrix-resurrections": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 673,
+    "issues": {
+      "total": 1579,
+      "promo": 2,
+      "duplicates": 1,
+      "overlaps": 1
+    }
+  },
+  "the-maze-runner": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 405,
+    "issues": {
+      "total": 915,
+      "promo": 2
+    }
+  },
+  "the-menu": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 97%)",
+    "coverage": "partial",
+    "cues": 1667,
+    "issues": {
+      "total": 1733,
+      "tooLong": 8
+    }
+  },
+  "the-mortuary-assistant": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 321,
+    "issues": {
+      "total": 695,
+      "promo": 2
+    }
+  },
+  "the-mummy": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 429,
+    "issues": {
+      "total": 929,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-nightmare-before-christmas": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 803,
+    "issues": {
+      "total": 1910,
+      "promo": 2
+    }
+  },
+  "the-northman": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 374,
+    "issues": {
+      "total": 861,
+      "promo": 2
+    }
+  },
+  "the-notebook": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1482,
+    "issues": {
+      "total": 1484,
+      "tooLong": 9
+    }
+  },
+  "the-novices": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 839,
+    "issues": {
+      "total": 840,
+      "tooLong": 1
+    }
+  },
+  "the-odyssey": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1760,
+    "issues": {
+      "total": 1762,
+      "duplicates": 1,
+      "tooLong": 18
+    }
+  },
+  "the-old-guard": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 73%)",
+    "coverage": "partial",
+    "cues": 374,
+    "issues": {
+      "total": 812,
+      "promo": 2
+    }
+  },
+  "the-passenger": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 576,
+    "issues": {
+      "total": 1218,
+      "promo": 2
+    }
+  },
+  "the-passion-of-the-christ": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 75,
+    "issues": {
+      "total": 209,
+      "promo": 2
+    }
+  },
+  "the-pianist": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 500,
+    "issues": {
+      "total": 1041,
+      "promo": 3,
+      "overlaps": 1
+    }
+  },
+  "the-power-of-the-dog": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 348,
+    "issues": {
+      "total": 1308,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-prestige": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1556,
+    "issues": {
+      "total": 1573,
+      "tooLong": 17
+    }
+  },
+  "the-priest-thanksgiving-massacre": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1109,
+    "issues": {
+      "total": 1110,
+      "tooLong": 1
+    }
+  },
+  "the-proposal": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1834,
+    "issues": {
+      "total": 1848,
+      "duplicates": 2,
+      "tooLong": 3
+    }
+  },
+  "the-punisher-one-last-kill": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 435,
+    "issues": {
+      "total": 440,
+      "tooLong": 2
+    }
+  },
+  "the-pursuit-of-happyness": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 362,
+    "issues": {
+      "total": 363,
+      "duplicates": 1,
+      "tooLong": 4
+    }
+  },
+  "the-revenant": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 377,
+    "issues": {
+      "total": 844,
+      "promo": 2
+    }
+  },
+  "the-rip": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 543,
+    "issues": {
+      "total": 1468,
+      "promo": 2
+    }
+  },
+  "the-runner": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1350,
+    "issues": {
+      "total": 1358,
+      "tooLong": 1
+    }
+  },
+  "the-running-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 1068,
+    "issues": {
+      "total": 2697,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "the-secret-woman": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1187,
+    "issues": {
+      "total": 1192,
+      "tooLong": 8
+    }
+  },
+  "the-shadow-s-edge": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1935,
+    "issues": {
+      "total": 1963,
+      "tooLong": 1
+    }
+  },
+  "the-shawshank-redemption": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1793,
+    "issues": {
+      "total": 1801,
+      "tooLong": 28
+    }
+  },
+  "the-sheep-detectives": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 97%)",
+    "coverage": "partial",
+    "cues": 2234,
+    "issues": {
+      "total": 2302
+    }
+  },
+  "the-shining": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1417,
+    "issues": {
+      "total": 1464,
+      "duplicates": 41,
+      "tooLong": 1
+    }
+  },
+  "the-sixth-sense": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 837,
+    "issues": {
+      "total": 838,
+      "tooLong": 8
+    }
+  },
+  "the-soldier-with-great-maneuvers": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1060,
+    "issues": {
+      "total": 1061,
+      "tooLong": 24
+    }
+  },
+  "the-sparrow-s-fluttering": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 821,
+    "issues": {
+      "total": 826,
+      "promo": 2,
+      "duplicates": 1,
+      "tooLong": 6
+    }
+  },
+  "the-spongebob-movie-search-for-squarepants": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 534,
+    "issues": {
+      "total": 1211,
+      "promo": 2,
+      "tooLong": 2
+    }
+  },
+  "the-substance": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 452,
+    "issues": {
+      "total": 859,
+      "promo": 2
+    }
+  },
+  "the-suicide-squad": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1326,
+    "issues": {
+      "total": 1341,
+      "promo": 2,
+      "tooLong": 2
+    }
+  },
+  "the-super-mario-bros-movie": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 408,
+    "issues": {
+      "total": 834,
+      "promo": 3,
+      "tooLong": 1
+    }
+  },
+  "the-super-mario-galaxy-movie": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 645,
+    "issues": {
+      "total": 652,
+      "overlaps": 647
+    }
+  },
+  "the-terminator": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 225,
+    "issues": {
+      "total": 561,
+      "promo": 2
+    }
+  },
+  "the-tomorrow-war": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1825,
+    "issues": {
+      "total": 1840,
+      "tooLong": 1
+    }
+  },
+  "the-trial-of-the-chicago-7": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 201,
+    "issues": {
+      "total": 680,
+      "promo": 2
+    }
+  },
+  "the-truman-show": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 696,
+    "issues": {
+      "total": 696,
+      "tooLong": 8
+    }
+  },
+  "the-unbearable-weight-of-massive-talent": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 88%)",
+    "coverage": "partial",
+    "cues": 648,
+    "issues": {
+      "total": 1541,
+      "promo": 2
+    }
+  },
+  "the-whale": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 499,
+    "issues": {
+      "total": 1324,
+      "promo": 2
+    }
+  },
+  "the-whisper-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1131,
+    "issues": {
+      "total": 1133,
+      "tooLong": 10
+    }
+  },
+  "the-wild-robot": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1278,
+    "issues": {
+      "total": 1296,
+      "duplicates": 1,
+      "tooLong": 1
+    }
+  },
+  "the-wolf-of-wall-street": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 1429,
+    "issues": {
+      "total": 3205,
+      "promo": 3
+    }
+  },
+  "the-wrecking-crew": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 755,
+    "issues": {
+      "total": 1576,
+      "promo": 2
+    }
+  },
+  "the-wrong-girls": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 768,
+    "issues": {
+      "total": 1623,
+      "promo": 2
+    }
+  },
+  "the-zone-of-interest": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 75%)",
+    "coverage": "partial",
+    "cues": 300,
+    "issues": {
+      "total": 754,
+      "promo": 2
+    }
+  },
+  "thor": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 686,
+    "issues": {
+      "total": 1560,
+      "promo": 2
+    }
+  },
+  "thor-love-and-thunder": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 730,
+    "issues": {
+      "total": 1615,
+      "promo": 2
+    }
+  },
+  "thor-ragnarok": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 686,
+    "issues": {
+      "total": 1560,
+      "promo": 2
+    }
+  },
+  "thor-the-dark-world": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 686,
+    "issues": {
+      "total": 1560,
+      "promo": 2
+    }
+  },
+  "thunderbolts": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 787,
+    "issues": {
+      "total": 1634,
+      "promo": 2
+    }
+  },
+  "titanic": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1948,
+    "issues": {
+      "total": 1966,
+      "tooLong": 8
+    }
+  },
+  "tom-clancy-s-jack-ryan-ghost-war": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 77%)",
+    "coverage": "partial",
+    "cues": 345,
+    "issues": {
+      "total": 1235,
+      "promo": 2
+    }
+  },
+  "top-gun": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 781,
+    "issues": {
+      "total": 1435,
+      "promo": 2
+    }
+  },
+  "top-gun-maverick": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1439,
+    "issues": {
+      "total": 1453,
+      "tooLong": 7
+    }
+  },
+  "total-recall": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 582,
+    "issues": {
+      "total": 1359,
+      "promo": 2
+    }
+  },
+  "toxic": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 749,
+    "issues": {
+      "total": 1348,
+      "promo": 2
+    }
+  },
+  "toy-story": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1124,
+    "issues": {
+      "total": 1144,
+      "tooLong": 5
+    }
+  },
+  "toy-story-2": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 89%)",
+    "coverage": "partial",
+    "cues": 442,
+    "issues": {
+      "total": 1080,
+      "promo": 4,
+      "duplicates": 1,
+      "tooLong": 1
+    }
+  },
+  "toy-story-3": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 90%)",
+    "coverage": "partial",
+    "cues": 529,
+    "issues": {
+      "total": 1270,
+      "promo": 3,
+      "tooLong": 1
+    }
+  },
+  "toy-story-4": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 837,
+    "issues": {
+      "total": 1725,
+      "promo": 2
+    }
+  },
+  "toy-story-5": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 748,
+    "issues": {
+      "total": 1627,
+      "promo": 2
+    }
+  },
+  "train-to-busan": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 389,
+    "issues": {
+      "total": 932,
+      "promo": 2
+    }
+  },
+  "transformers-one": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 88%)",
+    "coverage": "partial",
+    "cues": 686,
+    "issues": {
+      "total": 1559,
+      "promo": 2
+    }
+  },
+  "transformers-rise-of-the-beasts": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 84%)",
+    "coverage": "partial",
+    "cues": 717,
+    "issues": {
+      "total": 1510,
+      "promo": 2
+    }
+  },
+  "triangle-of-sadness": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1614,
+    "issues": {
+      "total": 1618,
+      "duplicates": 2,
+      "tooLong": 12
+    }
+  },
+  "troy": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 528,
+    "issues": {
+      "total": 1372,
+      "promo": 2
+    }
+  },
+  "tuner": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 581,
+    "issues": {
+      "total": 1354,
+      "promo": 2
+    }
+  },
+  "turning-red": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 71%)",
+    "coverage": "partial",
+    "cues": 205,
+    "issues": {
+      "total": 856,
+      "promo": 2
+    }
+  },
+  "twilight": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1560,
+    "issues": {
+      "total": 1561,
+      "tooLong": 5
+    }
+  },
+  "twisters": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 975,
+    "issues": {
+      "total": 1749,
+      "promo": 2
+    }
+  },
+  "uncharted": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1620,
+    "issues": {
+      "total": 1629,
+      "promo": 1,
+      "tooLong": 1
+    }
+  },
+  "under-your-feet": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 786,
+    "issues": {
+      "total": 1634,
+      "promo": 2
+    }
+  },
+  "unfaithful": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "full",
+    "cues": 1155,
+    "issues": {
+      "total": 1174,
+      "duplicates": 4
+    }
+  },
+  "up": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 910,
+    "issues": {
+      "total": 912,
+      "tooLong": 3
+    }
+  },
+  "v-for-vendetta": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 478,
+    "issues": {
+      "total": 1217,
+      "promo": 2
+    }
+  },
+  "venom": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 605,
+    "issues": {
+      "total": 1127,
+      "promo": 2
+    }
+  },
+  "venom-let-there-be-carnage": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 605,
+    "issues": {
+      "total": 1127,
+      "promo": 2
+    }
+  },
+  "venom-the-last-dance": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 605,
+    "issues": {
+      "total": 1127,
+      "promo": 2
+    }
+  },
+  "vishwanath-and-sons": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2693,
+    "issues": {
+      "total": 2697,
+      "tooLong": 5
+    }
+  },
+  "vixen": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1009,
+    "issues": {
+      "total": 1015
+    }
+  },
+  "voicemails-for-isabelle": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 2016,
+    "issues": {
+      "total": 2046,
+      "tooLong": 17
+    }
+  },
+  "wake-up-dead-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 79%)",
+    "coverage": "partial",
+    "cues": 630,
+    "issues": {
+      "total": 1326,
+      "promo": 2
+    }
+  },
+  "wall-e": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 98%)",
+    "coverage": "partial",
+    "cues": 717,
+    "issues": {
+      "total": 794,
+      "tooLong": 5
+    }
+  },
+  "war-machine": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 447,
+    "issues": {
+      "total": 938,
+      "promo": 2
+    }
+  },
+  "war-of-the-worlds": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1351,
+    "issues": {
+      "total": 1365,
+      "duplicates": 6,
+      "overlaps": 1,
+      "tooLong": 1
+    }
+  },
+  "weapons": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 590,
+    "issues": {
+      "total": 1211,
+      "promo": 2
+    }
+  },
+  "whiplash": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 483,
+    "issues": {
+      "total": 997,
+      "promo": 3
+    }
+  },
+  "white-chicks": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 66%)",
+    "coverage": "partial",
+    "cues": 526,
+    "issues": {
+      "total": 1294,
+      "promo": 2
+    }
+  },
+  "who-s-that-girl": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1173,
+    "issues": {
+      "total": 1180,
+      "tooLong": 2
+    }
+  },
+  "wicked": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 69%)",
+    "coverage": "partial",
+    "cues": 881,
+    "issues": {
+      "total": 2020,
+      "promo": 2
+    }
+  },
+  "wicked-for-good": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 76%)",
+    "coverage": "partial",
+    "cues": 650,
+    "issues": {
+      "total": 1487,
+      "promo": 2
+    }
+  },
+  "woman-in-the-moon": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 819,
+    "issues": {
+      "total": 1729,
+      "promo": 2
+    }
+  },
+  "women-hell-song-shakuhachi-benten": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 644,
+    "issues": {
+      "total": 652,
+      "tooLong": 1
+    }
+  },
+  "wonder-woman": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 827,
+    "issues": {
+      "total": 1729,
+      "promo": 2
+    }
+  },
+  "wonder-woman-1984": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 818,
+    "issues": {
+      "total": 1729,
+      "promo": 2
+    }
+  },
+  "wonka": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 72%)",
+    "coverage": "partial",
+    "cues": 1016,
+    "issues": {
+      "total": 2107,
+      "promo": 2
+    }
+  },
+  "world-war-z": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 87%)",
+    "coverage": "partial",
+    "cues": 327,
+    "issues": {
+      "total": 1369,
+      "promo": 2,
+      "overlaps": 6
+    }
+  },
+  "wrath-of-man": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 403,
+    "issues": {
+      "total": 1099,
+      "promo": 2
+    }
+  },
+  "wuthering-heights": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1811,
+    "issues": {
+      "total": 1812,
+      "tooLong": 3
+    }
+  },
+  "x": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 926,
+    "issues": {
+      "total": 937,
+      "promo": 2,
+      "duplicates": 2
+    }
+  },
+  "x-men-apocalypse": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 1446,
+    "issues": {
+      "total": 1451,
+      "tooLong": 4
+    }
+  },
+  "x-men-dark-phoenix": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "partial",
+    "cues": 1365,
+    "issues": {
+      "total": 1415,
+      "tooLong": 3
+    }
+  },
+  "x-men-days-of-future-past": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1398,
+    "issues": {
+      "total": 1399
+    }
+  },
+  "xxx-return-of-xander-cage": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 441,
+    "issues": {
+      "total": 992,
+      "promo": 2
+    }
+  },
+  "yellow-eyes": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 101,
+    "issues": {
+      "total": 324,
+      "promo": 2
+    }
+  },
+  "yellow-mirror": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 82%)",
+    "coverage": "partial",
+    "cues": 101,
+    "issues": {
+      "total": 324,
+      "promo": 2
+    }
+  },
+  "your-fault": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 83%)",
+    "coverage": "partial",
+    "cues": 555,
+    "issues": {
+      "total": 1214,
+      "promo": 2
+    }
+  },
+  "your-heart-will-be-broken": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 80%)",
+    "coverage": "partial",
+    "cues": 728,
+    "issues": {
+      "total": 1436,
+      "promo": 2,
+      "duplicates": 15
+    }
+  },
+  "your-name": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 85%)",
+    "coverage": "partial",
+    "cues": 531,
+    "issues": {
+      "total": 1025,
+      "promo": 2
+    }
+  },
+  "zack-snyder-s-justice-league": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 100%)",
+    "coverage": "full",
+    "cues": 2000,
+    "issues": {
+      "total": 2008,
+      "promo": 2,
+      "tooLong": 1
+    }
+  },
+  "zero-woman": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 81%)",
+    "coverage": "partial",
+    "cues": 348,
+    "issues": {
+      "total": 794,
+      "promo": 2
+    }
+  },
+  "zodiac": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "Subt.is EN → MN (google, 86%)",
+    "coverage": "partial",
+    "cues": 417,
+    "issues": {
+      "total": 942,
+      "promo": 2
+    }
+  },
+  "zootopia": {
+    "status": "DRAFT_TRANSLATION",
+    "origin": "machine",
+    "source": "OpenSubtitles EN → MN (google, 99%)",
+    "coverage": "partial",
+    "cues": 2222,
+    "issues": {
+      "total": 2285
+    }
+  },
+  "zootopia-2": {
+    "status": "NEEDS_REVIEW",
+    "origin": "human",
+    "source": "OpenSubtitles (native Mongolian)",
+    "coverage": "full",
+    "cues": 1455,
+    "issues": {
+      "total": 1458,
+      "tooLong": 49
+    }
+  }
+}

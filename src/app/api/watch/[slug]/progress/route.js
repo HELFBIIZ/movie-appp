@@ -1,12 +1,21 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
 import { getMovieBySlug } from '../../../../../lib/movies';
 import {
   requireUser,
   rateLimit,
   upsertWatchRecord,
+  saveWatchPosition,
   getActiveSubscription,
   canWatch,
 } from '../../../../../db/index.mjs';
+
+const episodeNumber = z.number().int().min(1).max(9999).optional();
+const progressSchema = z.object({
+  watchedSeconds: z.number().positive().max(86400),
+  season: episodeNumber,
+  episode: episodeNumber,
+});
 
 function runtimeSeconds(value) {
   const text = String(value || '');
@@ -42,13 +51,15 @@ export async function POST(request, { params }) {
   } catch {
     return NextResponse.json({ error: { code: 'INVALID_BODY' } }, { status: 400 });
   }
-  const watched = Number(payload.watchedSeconds);
-  if (!Number.isFinite(watched) || watched <= 0 || watched > 86400) {
+  const parsed = progressSchema.safeParse(payload);
+  if (!parsed.success) {
     return NextResponse.json({ error: { code: 'INVALID_PROGRESS' } }, { status: 400 });
   }
+  const { watchedSeconds: watched, season = null, episode = null } = parsed.data;
 
   const progress = Math.min(1, watched / runtimeSeconds(movie.runtime));
   const completed = progress >= 0.9;
   await upsertWatchRecord({ userId: user.id, slug, progress, completed });
+  await saveWatchPosition({ userId: user.id, slug, seconds: watched, season, episode });
   return NextResponse.json({ ok: true, progress, completed, verified: progress >= 0.3 });
 }

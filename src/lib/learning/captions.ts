@@ -1,5 +1,6 @@
 import { parseExistingVtt } from './movie.ts';
 import { hasMongolianMeaning } from './sentence-text.ts';
+import { cleanCues } from '../subtitles/audit.ts';
 
 export type CaptionCandidate = {
   fileId?: number;
@@ -40,7 +41,8 @@ function timestamp(seconds: number): string {
 // relabel its English lines as MN or move later translations into earlier gaps.
 export function mongolianTrack(text: string) {
   try {
-    const cues = parseExistingVtt(text);
+    // Ads, empty lines, repeats and impossible timings never reach the player.
+    const cues = cleanCues(parseExistingVtt(text));
     const translated = cues.filter((cue) => hasMongolianMeaning(cue.text));
     if (!translated.length) return null;
     const blocks = translated.map((cue) => {

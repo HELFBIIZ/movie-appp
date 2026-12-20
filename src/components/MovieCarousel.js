@@ -95,7 +95,7 @@ export default function MovieCarousel({ title, movies, categoryTag, seeAllHref }
                   <Card className="group/movie overflow-hidden rounded-xl !border-[#263247] !bg-[#141a23] !text-white shadow-md shadow-black/25 transition duration-300 hover:-translate-y-1 hover:!border-[#c9a227]/50 hover:shadow-[0_18px_42px_-18px_rgba(0,0,0,0.9),0_0_24px_-12px_rgba(214,180,86,0.35)]">
                     <CardContent className="p-2">
                       <div className="image-zoom relative aspect-[2/3] overflow-hidden rounded-lg bg-[#0b111a]">
-                        <SubtitleBadge slug={movie.slug} />
+                        <SubtitleBadge status={movie.subtitles} />
                         <PosterImage
                           src={movie.poster}
                           alt={`${movie.title} постер`}

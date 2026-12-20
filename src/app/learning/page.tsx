@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import VocabularyPanel from '@/components/learning/VocabularyPanel';
+import SavedSentencesPanel from '@/components/learning/SavedSentencesPanel';
 import RecallPractice from '@/components/learning/RecallPractice';
 import GuestProgressImport from '@/components/learning/GuestProgressImport';
 import LearningDetails from '@/components/learning/LearningDetails';
@@ -33,6 +34,15 @@ export default function LearningDashboard() {
   }, [account.snapshot, now]);
   const goal = profile ? placementBands[profile.band].words : 3;
   const words = account.snapshot.progress.items.filter((item) => item.kind === 'word');
+  const sentences = account.snapshot.progress.items.filter((item) => item.kind === 'sentence');
+  const removeItem = (id: string) =>
+    account.update((snapshot) => ({
+      ...snapshot,
+      progress: {
+        ...snapshot.progress,
+        items: snapshot.progress.items.filter((item) => item.id !== id),
+      },
+    }));
   function review(id: string, correct: boolean) {
     const item = account.snapshot.progress.items.find((entry) => entry.id === id);
     if (!item) return false;
@@ -148,19 +158,15 @@ export default function LearningDashboard() {
         <LearningMoviePicker />
         <section className="mt-6 overflow-hidden rounded-2xl border border-white/10">
           <h2 className="px-5 pt-5 font-semibold">Миний үгс</h2>
-          <VocabularyPanel
-            items={words}
+          <VocabularyPanel items={words} now={now ?? 0} onReview={review} onRemove={removeItem} />
+        </section>
+        <section className="mt-6 overflow-hidden rounded-2xl border border-white/10">
+          <h2 className="px-5 pt-5 font-semibold">Миний өгүүлбэрүүд</h2>
+          <SavedSentencesPanel
+            items={sentences}
             now={now ?? 0}
             onReview={review}
-            onRemove={(id) =>
-              account.update((snapshot) => ({
-                ...snapshot,
-                progress: {
-                  ...snapshot.progress,
-                  items: snapshot.progress.items.filter((item) => item.id !== id),
-                },
-              }))
-            }
+            onRemove={removeItem}
           />
         </section>
         <LearningDetails stats={stats} history={history} />
