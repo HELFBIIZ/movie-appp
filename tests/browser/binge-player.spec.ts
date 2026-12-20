@@ -67,11 +67,11 @@ test('documented Binge protocol follows real events, waits for seek ACK and clea
   await frame.locator('#next').click();
   await expect(page.getByText('Киноны хугацаа: 00:20', { exact: true })).toBeVisible();
   await page
-    .getByRole('group', { name: 'Watch mode' })
+    .getByRole('group', { name: 'Үзэх горим' })
     .getByRole('button', { name: 'Кино үзэх', exact: true })
     .click();
   await page
-    .getByRole('group', { name: 'Watch mode' })
+    .getByRole('group', { name: 'Үзэх горим' })
     .getByRole('button', { name: 'Үг сурах', exact: true })
     .click();
   await expect(providers).toHaveValue('vidsrc');

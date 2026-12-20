@@ -13,7 +13,15 @@ export async function generateMetadata({ searchParams }) {
     params.get('language') && languageLabel(params.get('language')),
     params.get('year') && `${params.get('year')} оны`,
   ].filter(Boolean);
-  const title = parts.length ? `${parts.join(' · ')} кинонууд` : 'Бүх кино';
+  const kind = params.get('kind');
+  const noun = kind === 'series' ? 'цувралууд' : 'кинонууд';
+  const title = parts.length
+    ? `${parts.join(' · ')} ${noun}`
+    : kind === 'series'
+      ? 'Бүх цуврал'
+      : kind === 'movie'
+        ? 'Бүх кино (цувралгүй)'
+        : 'Бүх кино';
   return {
     title: `${title} | Vxnta`,
     description: `${title} — Vxnta каталог. Монгол хадмалтай кинонуудыг шүүж үзээрэй.`,

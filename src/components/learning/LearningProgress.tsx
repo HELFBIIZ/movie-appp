@@ -7,7 +7,7 @@ export default function LearningProgress({ controller }: { controller: LearningC
     <div className="mt-4 border-t border-white/10 pt-4 text-sm">
       <div
         className="flex flex-wrap items-center gap-x-5 gap-y-2 text-slate-400"
-        aria-label="Learning progress"
+        aria-label="Сургалтын ахиц"
       >
         <span>
           Хадгалсан: <strong className="text-slate-200">{items.length}</strong>

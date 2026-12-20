@@ -30,7 +30,7 @@ export default function WatchAccessGate({ showMoviePlayer, gate, returnTo = '/le
     <>
       {showMoviePlayer && gate.status === 'loading' && (
         <div className="flex aspect-video w-full items-center justify-center rounded-2xl border border-slate-800 bg-slate-900 animate-scale-in">
-          <p className="animate-pulse text-slate-400">Checking your access…</p>
+          <p className="animate-pulse text-slate-400">Эрхийг шалгаж байна…</p>
         </div>
       )}
       {showMoviePlayer && gate.status === 'blocked' && (
@@ -43,8 +43,8 @@ export default function WatchAccessGate({ showMoviePlayer, gate, returnTo = '/le
           </h2>
           <p className="mt-2 max-w-md text-sm text-slate-400">
             {gate.statusCode === 401
-              ? 'Sign in to your account to continue.'
-              : 'You need an active subscription to watch this title.'}
+              ? 'Үргэлжлүүлэхийн тулд бүртгэлдээ нэвтэрнэ үү.'
+              : 'Энэ киног үзэхийн тулд идэвхтэй VIP эрх хэрэгтэй.'}
           </p>
           <div className="mt-5 flex gap-3">
             {gate.statusCode === 401 ? (
