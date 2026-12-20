@@ -30,8 +30,8 @@ test('selected Mongolian caption and on/off control update the normal embed inst
   const source = '/api/subtitles/source/12345678-1234-1234-1234-123456789abc';
   await page.route('**/api/subtitles', (route) => route.fulfill({ json: { link: source } }));
   await page.goto('/watch/inception', { waitUntil: 'domcontentloaded' });
-  await page.getByText('Subtitles', { exact: true }).click();
-  await page.getByRole('button', { name: 'Find Mongolian Subtitles', exact: true }).click();
+  await page.getByText('Хадмал', { exact: true }).click();
+  await page.getByRole('button', { name: 'Монгол хадмал хайх', exact: true }).click();
   await page.getByText('matching-mn-fixture.vtt', { exact: true }).click();
   const frame = page.getByTitle('Inception player');
   await expect(frame).toHaveAttribute('src', new RegExp(encodeURIComponent(source)));
@@ -65,10 +65,10 @@ test('instant subtitles use their source URL on an explicit click and automatic 
   const expected = encodeURIComponent('/api/subtitles/mongolian/inception');
   await expect(frame).toHaveAttribute('src', new RegExp(expected));
   expect(awards).toBe(0);
-  await page.getByText('Subtitles', { exact: true }).click();
-  await page.getByRole('button', { name: '🇲🇳 Mongolian', exact: true }).click();
+  await page.getByText('Хадмал', { exact: true }).click();
+  await page.getByRole('button', { name: '🇲🇳 Монгол', exact: true }).click();
   await expect(frame).not.toHaveAttribute('src', /sub_url/);
-  await page.getByRole('button', { name: 'Load Mongolian Subtitles 🇲🇳', exact: true }).click();
+  await page.getByRole('button', { name: 'Монгол хадмал ачаалах 🇲🇳', exact: true }).click();
   await expect(frame).toHaveAttribute('src', new RegExp(expected));
   await expect(frame).not.toHaveAttribute('src', /object%20Object|object Object/);
   await expect.poll(() => awards).toBe(1);

@@ -75,9 +75,9 @@ export default function ProfilePage() {
     <main className="min-h-screen bg-slate-950 text-white page-enter">
       <Header />
       <div className="mx-auto max-w-2xl px-4 py-10">
-        <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Account</p>
-        <h1 className="mt-1 text-3xl font-bold md:text-4xl gradient-text">Profile</h1>
-        <p className="mt-2 text-sm text-slate-400">Manage your public display name and bio.</p>
+        <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Бүртгэл</p>
+        <h1 className="mt-1 text-3xl font-bold md:text-4xl gradient-text">Профайл</h1>
+        <p className="mt-2 text-sm text-slate-400">Бусдад харагдах нэр болон танилцуулгаа засна.</p>
 
         {error && (
           <div className="mt-4 rounded-xl border border-red-700 bg-red-950/40 p-3 text-sm text-red-300">
@@ -86,23 +86,23 @@ export default function ProfilePage() {
         )}
         {success && (
           <div className="mt-4 rounded-xl border border-emerald-700 bg-emerald-950/40 p-3 text-sm text-emerald-300">
-            Profile saved!
+            Профайл хадгалагдлаа!
           </div>
         )}
 
         <form onSubmit={handleSave} className="mt-8 space-y-6">
           <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 space-y-5">
             <div>
-              <label className="block text-sm text-slate-400 mb-1">Username</label>
+              <label className="block text-sm text-slate-400 mb-1">Хэрэглэгчийн нэр</label>
               <input
                 value={user?.username || ''}
                 disabled
                 className="w-full rounded-xl border border-slate-700 bg-slate-800 px-4 py-3 text-sm text-slate-500 cursor-not-allowed"
               />
-              <p className="mt-1 text-xs text-slate-600">Username cannot be changed.</p>
+              <p className="mt-1 text-xs text-slate-600">Хэрэглэгчийн нэрийг өөрчлөх боломжгүй.</p>
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-1">Email</label>
+              <label className="block text-sm text-slate-400 mb-1">Имэйл</label>
               <input
                 value={user?.email || ''}
                 disabled
@@ -110,29 +110,29 @@ export default function ProfilePage() {
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-1">Display Name</label>
+              <label className="block text-sm text-slate-400 mb-1">Харагдах нэр</label>
               <input
                 value={displayName}
                 onChange={(e) => setDisplayName(e.target.value)}
                 maxLength={40}
                 className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-[#d6b456]"
-                placeholder="How others see you"
+                placeholder="Бусдад ингэж харагдана"
               />
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-1">Bio</label>
+              <label className="block text-sm text-slate-400 mb-1">Танилцуулга</label>
               <textarea
                 value={bio}
                 onChange={(e) => setBio(e.target.value)}
                 maxLength={280}
                 rows={3}
                 className="w-full rounded-xl border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white outline-none focus:border-[#d6b456] resize-none"
-                placeholder="Tell us about yourself (optional)"
+                placeholder="Өөрийнхөө тухай (заавал биш)"
               />
               <p className="mt-1 text-xs text-slate-600">{bio.length}/280</p>
             </div>
             <div>
-              <label className="block text-sm text-slate-400 mb-1">Avatar URL</label>
+              <label className="block text-sm text-slate-400 mb-1">Зургийн холбоос (URL)</label>
               <input
                 value={avatarUrl}
                 onChange={(e) => setAvatarUrl(e.target.value)}
@@ -148,7 +148,7 @@ export default function ProfilePage() {
               {/* eslint-disable-next-line @next/next/no-img-element -- Preserve existing external/receipt image sizing and loading behavior. */}
               <img
                 src={avatarUrl}
-                alt="Avatar preview"
+                alt="Зургийн урьдчилсан харагдац"
                 className="h-16 w-16 rounded-full border border-slate-700 object-cover"
                 onError={(e) => {
                   e.target.style.display = 'none';
@@ -166,23 +166,23 @@ export default function ProfilePage() {
               disabled={saving}
               className="rounded-xl bg-gradient-to-r from-[#c9a227] via-[#e7c779] to-[#c9a227] px-6 py-3 text-sm font-bold text-[#1a150b] shadow-[0_10px_28px_-10px_rgba(214,180,86,0.5)] transition-all hover:brightness-110 disabled:opacity-50"
             >
-              {saving ? 'Saving…' : 'Save profile'}
+              {saving ? 'Хадгалж байна…' : 'Хадгалах'}
             </button>
             <button
               type="button"
               onClick={() => router.back()}
               className="rounded-xl border border-slate-700 px-6 py-3 text-sm font-medium text-slate-300 hover:bg-slate-800 transition-colors"
             >
-              Cancel
+              Болих
             </button>
           </div>
         </form>
 
         <div className="mt-10 rounded-2xl border border-slate-800 bg-slate-900 p-6">
-          <h2 className="text-lg font-semibold">Account Info</h2>
+          <h2 className="text-lg font-semibold">Бүртгэлийн мэдээлэл</h2>
           <div className="mt-3 space-y-2 text-sm text-slate-400">
             <p>
-              Role: <span className="text-white font-medium">{user?.roleCode}</span>
+              Эрх: <span className="text-white font-medium">{user?.roleCode}</span>
             </p>
           </div>
         </div>

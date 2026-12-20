@@ -10,6 +10,7 @@ import {
   snapshotSchema,
   type LearningSnapshot,
 } from '@/lib/learning/snapshot';
+import { fetchSession } from '@/lib/session-client';
 
 type Account = {
   loaded: boolean;
@@ -46,9 +47,9 @@ export function LearningAccount({ children }: { children: ReactNode }) {
       const sequence = ++generation;
       let scope = 'guest';
       try {
-        const response = await fetch('/api/auth/me', { cache: 'no-store' });
+        const response = await fetchSession();
         if (response.ok)
-          scope = z.object({ me: z.object({ id: z.string() }) }).parse(await response.json()).me.id;
+          scope = z.object({ me: z.object({ id: z.string() }) }).parse(response.data).me.id;
         else if (response.status !== 401) throw new Error();
       } catch {
         if (!stopped && sequence === generation)

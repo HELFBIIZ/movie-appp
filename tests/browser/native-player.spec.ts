@@ -106,7 +106,8 @@ test('native captions stay in the video in fullscreen and learning follows its r
   mkdirSync('.refactor-evidence/preview', { recursive: true });
   await page.screenshot({ path: '.refactor-evidence/preview/native-caption-fullscreen.png' });
   await page.evaluate(() => document.exitFullscreen());
-  await expect(page.locator('#watch-subtitle-timing')).toHaveCount(0);
+  // Viewer controls are available; no stale delay is applied without them.
+  await expect(page.locator('#watch-subtitle-timing')).toHaveCount(1);
   await expect
     .poll(() =>
       video.evaluate((video: HTMLVideoElement) => video.textTracks[0]?.cues?.[0]?.startTime),
@@ -135,7 +136,7 @@ test('native captions stay in the video in fullscreen and learning follows its r
     path: '.refactor-evidence/preview/caption-timing-shared.png',
     fullPage: true,
   });
-  await page.getByText('Subtitles', { exact: true }).click();
+  await page.getByText('Хадмал', { exact: true }).click();
   await page.getByRole('button', { name: 'Хадмал унтраах', exact: true }).click();
   await expect(video.locator('track')).toHaveCount(0);
   expect(loads).toBe(1);

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
+import { fetchSession } from '@/lib/session-client';
 
 const WATCHLIST_KEY = 'moviez-watchlist';
 
@@ -10,8 +11,8 @@ export default function WatchlistButton({ movie }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
-    fetch('/api/auth/me')
-      .then((r) => r.json())
+    fetchSession()
+      .then((session) => session.data || {})
       .then((d) => {
         if (d.me) {
           setIsLoggedIn(true);
@@ -78,7 +79,7 @@ export default function WatchlistButton({ movie }) {
         >
           {isSaved ? '★' : '+'}
         </span>
-        {isSaved ? 'In watchlist' : 'Add to watchlist'}
+        {isSaved ? 'Жагсаалтад байгаа' : 'Жагсаалтад нэмэх'}
       </span>
     </button>
   );

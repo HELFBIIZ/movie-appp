@@ -5351,8 +5351,8 @@
     "plot": "Two families from different social classes are bound by fate and relationships.",
     "trailerYouTubeId": "",
     "category": "kdrama",
-    "poster": "https://images.metahub.space/poster/small/tt38598502/img",
-    "banner": "https://images.metahub.space/background/medium/tt38598502/img"
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg"
   },
   {
     "slug": "ojakgyo-brothers",
@@ -7167,8 +7167,8 @@
     "plot": "A woman in her 30s navigates romance with a younger man.",
     "trailerYouTubeId": "ZhWv3Aw3xWM",
     "category": "kdrama",
-    "poster": "https://images.metahub.space/poster/small/tt9060294/img",
-    "banner": "https://images.metahub.space/background/medium/tt9060294/img"
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg"
   },
   {
     "slug": "the-greatest-love",
@@ -8876,7 +8876,7 @@
     "trailerYouTubeId": "dQRVyRYd8E4",
     "category": "kdrama",
     "poster": "https://images.metahub.space/poster/small/tt0183068/img",
-    "banner": "https://images.metahub.space/background/medium/tt0183068/img"
+    "banner": "https://images.metahub.space/poster/small/tt0183068/img"
   },
   {
     "slug": "resident-playbook",

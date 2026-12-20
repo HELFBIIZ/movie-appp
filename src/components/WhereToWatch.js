@@ -61,7 +61,7 @@ export default function WhereToWatch({ tmdbId }) {
 
   return (
     <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
-      <h3 className="mb-4 text-xl font-bold">Where to watch</h3>
+      <h3 className="mb-4 text-xl font-bold">Хаана үзэх вэ</h3>
 
       {state.loading && (
         <div className="space-y-3">
@@ -76,11 +76,11 @@ export default function WhereToWatch({ tmdbId }) {
       )}
 
       {!state.loading && state.sources.length === 0 && !error && (
-        <p className="text-sm text-slate-500">No streaming options found yet.</p>
+        <p className="text-sm text-slate-500">Үзэх боломжтой үйлчилгээ олдсонгүй.</p>
       )}
 
       {!state.loading && error && (
-        <p className="text-sm text-slate-500">Unable to load streaming options.</p>
+        <p className="text-sm text-slate-500">Мэдээллийг ачаалж чадсангүй.</p>
       )}
 
       {!state.loading && state.sources.length > 0 && (

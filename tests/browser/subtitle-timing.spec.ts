@@ -51,7 +51,7 @@ test('real VTT delay changes timestamps, retains text and CORS, and rejects inva
     expect((await request.get(`/api/subtitles/${source}.vtt?offset=NaN`)).status()).toBe(400);
 });
 
-test('movie captions use server timing without exposing controls or restoring old browser delays', async ({
+test('viewer timing controls shift site captions per player and ignore pre-correction delays', async ({
   page,
 }) => {
   await dismissPlacement(page);
@@ -72,19 +72,26 @@ test('movie captions use server timing without exposing controls or restoring ol
   await page.goto('/watch/inception');
   const player = page.getByRole('combobox', { name: 'Тоглуулагч', exact: true });
   const frame = page.getByTitle('Inception player');
-  await expect(page.locator('#watch-subtitle-timing')).toHaveCount(0);
+  const controls = page.locator('#watch-subtitle-timing');
+  await expect(controls).toHaveCount(1);
+  // A v1 delay from before server corrections is not restored.
   await expect(frame).not.toHaveAttribute('src', /offset/);
   await expect(frame).toHaveAttribute('src', /inception\.vtt/);
+  await controls.locator('summary').click();
+  await controls.getByRole('button', { name: 'Хадмал эрт гарч байна' }).click();
+  await controls.getByRole('button', { name: 'Хадмал эрт гарч байна' }).click();
+  await controls.getByRole('button', { name: 'Хэрэглэх' }).click();
+  await expect(frame).toHaveAttribute('src', /inception\.vtt%3Foffset%3D1(?![\d.])/);
+  // Each player keeps its own delay; internal-CC players receive no caption.
   await player.selectOption('embedmaster');
-  await expect(frame).toHaveAttribute('src', /inception\.vtt/);
+  await expect(frame).not.toHaveAttribute('src', /offset/);
   for (const provider of ['cine', 'superembed', 'embedapi']) {
     await player.selectOption(provider);
     await expect(frame).not.toHaveAttribute('src', /offset|sub_url/);
   }
+  await player.selectOption('vidsrc');
   await page.reload();
-  await expect(page.locator('#watch-subtitle-timing')).toHaveCount(0);
-  await expect(frame).not.toHaveAttribute('src', /offset/);
-  await expect(frame).toHaveAttribute('src', /inception\.vtt/);
+  await expect(frame).toHaveAttribute('src', /inception\.vtt%3Foffset%3D1(?![\d.])/);
 });
 
 test('health check does not treat an ephemeral local seeded database as production persistence or leak connection data', async ({

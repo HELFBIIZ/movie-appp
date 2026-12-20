@@ -67,8 +67,8 @@ export default function StreamingPage() {
       <div className="px-4 py-12">
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 animate-fade-in-down">
-            <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Streaming guide</p>
-            <h1 className="text-4xl font-black">Where to watch legally</h1>
+            <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Үзэх газрын заавар</p>
+            <h1 className="text-4xl font-black">Хууль ёсоор хаана үзэх вэ</h1>
             <p className="mt-2 max-w-2xl text-sm text-slate-500 dark:text-slate-400">
               Browse the catalog by streaming platform. VXNTA never hosts or streams content itself
               — every title links to its official, licensed provider.
@@ -84,7 +84,7 @@ export default function StreamingPage() {
                   : 'border border-slate-300 text-slate-600 hover:bg-slate-100 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800'
               }`}
             >
-              All platforms
+              Бүх платформ
             </button>
             {allServices.map((s) => (
               <button

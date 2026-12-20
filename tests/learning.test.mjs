@@ -63,6 +63,18 @@ test('VTT accepts BOM, CRLF, cue identifiers, settings and both timestamp forms'
     ],
   );
 });
+test('VTT keeps cues written with SRT commas or single-digit hours', () => {
+  const cues = parseVtt(
+    'WEBVTT\n\n1\n01:14:38,891 --> 01:14:39,892\nСайн уу\n\n2\n1:14:40.000 --> 1:14:41.500\nБаяртай\n',
+  );
+  assert.deepEqual(
+    cues.map((c) => [c.start, c.end, c.text]),
+    [
+      [4478.891, 4479.892, 'Сайн уу'],
+      [4480, 4481.5, 'Баяртай'],
+    ],
+  );
+});
 test('VTT ignores NOTE/STYLE/REGION and rejects malformed times and reversed intervals', () => {
   assert.equal(
     parseVtt(

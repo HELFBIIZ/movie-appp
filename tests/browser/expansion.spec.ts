@@ -104,7 +104,7 @@ for (const title of [
     expect(saved.tmdbId).toBe(title.tmdbId);
     if (title.slug === 'yellowstone') {
       expect(saved.mediaId).toMatch(/^tv:73586:1:1:/);
-      await page.getByLabel('Episode', { exact: true }).selectOption('2');
+      await page.getByLabel('Анги', { exact: true }).selectOption('2');
       await expect(page.getByRole('region', { name: 'Өгүүлбэрээр үг сурах' })).toContainText(
         'Train fixture episode 2.',
       );

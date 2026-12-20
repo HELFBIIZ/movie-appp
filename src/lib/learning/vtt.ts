@@ -4,7 +4,8 @@ import { hasMongolianMeaning } from './sentence-text.ts';
 export const MAX_VTT_BYTES = 1_000_000;
 
 export function parseTimestamp(value: string): number | null {
-  const match = /^(?:(\d{2,}):)?(\d{2}):(\d{2})\.(\d{3})$/.exec(value);
+  // SRT-style commas and single-digit hours appear in imported caption files.
+  const match = /^(?:(\d+):)?(\d{2}):(\d{2})[.,](\d{3})$/.exec(value);
   if (!match) return null;
   const [, hours = '0', minutes, seconds, millis] = match;
   if (+minutes > 59 || +seconds > 59) return null;

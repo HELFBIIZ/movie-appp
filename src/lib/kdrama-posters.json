@@ -1004,7 +1004,7 @@
   },
   "three-brothers": {
     "poster": "https://m.media-amazon.com/images/M/MV5BOWMyNDM1OTItODZhNS00OGUxLTgwMzItMDdkY2MyYzJhZDcxXkEyXkFqcGc@._V1_500.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt41512562/img",
+    "banner": "https://m.media-amazon.com/images/M/MV5BOWMyNDM1OTItODZhNS00OGUxLTgwMzItMDdkY2MyYzJhZDcxXkEyXkFqcGc@._V1_500.jpg",
     "tmdbId": null
   },
   "brain": {
@@ -1113,8 +1113,8 @@
     "tmdbId": "18376"
   },
   "glory-of-the-family": {
-    "poster": "https://images.metahub.space/poster/small/tt38598502/img",
-    "banner": "https://images.metahub.space/background/medium/tt38598502/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "tmdbId": null
   },
   "ojakgyo-brothers": {
@@ -1496,8 +1496,8 @@
     "tmdbId": "64548"
   },
   "i-need-romance-3": {
-    "poster": "https://images.metahub.space/poster/small/tt9060294/img",
-    "banner": "https://images.metahub.space/background/medium/tt9060294/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "tmdbId": null
   },
   "the-greatest-love": {
@@ -1846,7 +1846,7 @@
   "my-neighbour-is-a-gangster": null,
   "family-affairs": {
     "poster": "https://images.metahub.space/poster/small/tt0183068/img",
-    "banner": "https://images.metahub.space/background/medium/tt0183068/img",
+    "banner": "https://images.metahub.space/poster/small/tt0183068/img",
     "tmdbId": null
   },
   "resident-playbook": {
@@ -3188,7 +3188,7 @@
   },
   "goong": {
     "poster": "https://m.media-amazon.com/images/M/MV5BODQ3ZTBhMDctNzhmNS00MzEzLTk4MGEtNGMxNzI0MjE4NzAxXkEyXkFqcGc@._V1_500.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt24853188/img",
+    "banner": "https://m.media-amazon.com/images/M/MV5BODQ3ZTBhMDctNzhmNS00MzEzLTk4MGEtNGMxNzI0MjE4NzAxXkEyXkFqcGc@._V1_500.jpg",
     "tmdbId": null
   }
 }

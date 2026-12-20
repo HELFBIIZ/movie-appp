@@ -101,6 +101,20 @@ const nextConfig = {
         protocol: 'https',
         hostname: 'image.tmdb.org',
       },
+      {
+        protocol: 'https',
+        hostname: 'live.metahub.space',
+      },
+      // Catalog artwork also comes from these hosts (src/lib/*.json); an
+      // unlisted host makes next/image throw and blanks the page.
+      {
+        protocol: 'https',
+        hostname: 'images.metahub.space',
+      },
+      {
+        protocol: 'https',
+        hostname: 'static.tvmaze.com',
+      },
     ],
   },
   // Runtime fs reads that Next's tracer can't see statically must ship to Vercel.

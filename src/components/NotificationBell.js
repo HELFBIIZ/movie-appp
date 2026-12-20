@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Bell, BellRing, CheckCheck } from 'lucide-react';
+import { isGuest } from '@/lib/session-client';
 
 const POLL_MS = 20000;
 
@@ -24,6 +25,13 @@ export default function NotificationBell() {
 
   const load = useCallback(async () => {
     try {
+      // Signed-out visitors have no notifications: stop polling instead of
+      // sending a request that can only answer 401.
+      if (await isGuest()) {
+        setAuthed(false);
+        clearInterval(timer.current);
+        return;
+      }
       const res = await fetch('/api/notifications', { cache: 'no-store' });
       if (res.status === 401) {
         setAuthed(false);

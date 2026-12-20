@@ -28,7 +28,7 @@ export default async function GenrePage({ params }) {
         <div className="mx-auto max-w-6xl">
           <div className="mb-8 flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Browse</p>
+              <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Ангилал</p>
               <h1 className="text-4xl font-black capitalize">{slug.replace(/-/g, ' ')}</h1>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 {matchingMovies.length} movies
@@ -38,7 +38,7 @@ export default async function GenrePage({ params }) {
               href="/"
               className="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-800"
             >
-              Back to home
+              Нүүр хуудас
             </Link>
           </div>
 
