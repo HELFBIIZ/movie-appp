@@ -549,3 +549,90 @@ html {
 .dark ::selection {
   background-color: rgba(214, 180, 86, 0.3);
 }
+
+/* "Entering the site" overlay shown during the first load (see EntrySplash). */
+.vx-entry {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  background: radial-gradient(circle at 50% 40%, #1d1810 0%, #0b0a08 70%);
+  color: #e9e2d3;
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+  /* Fallback if hydration never happens. */
+  animation: vx-entry-timeout 0.5s ease 10s forwards;
+}
+@keyframes vx-entry-timeout {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.vx-entry-out {
+  opacity: 0;
+  visibility: hidden;
+}
+.vx-entry-logo {
+  font-size: clamp(2.25rem, 7vw, 4rem);
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: #c9a227;
+  animation: vx-entry-pulse 1.6s ease-in-out infinite;
+}
+.vx-entry-bar {
+  width: min(16rem, 60vw);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(201, 162, 39, 0.18);
+}
+.vx-entry-bar span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: #c9a227;
+  animation: vx-entry-slide 1.2s ease-in-out infinite;
+}
+.vx-entry-text {
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+@keyframes vx-entry-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+@keyframes vx-entry-slide {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vx-entry-logo,
+  .vx-entry-bar span {
+    animation: none;
+  }
+}
+
+/* Native player captions: larger Cyrillic-friendly text on a soft backing so
+   Mongolian lines stay readable over bright scenes and on small screens. */
+video::cue {
+  font-family: Arial, 'Noto Sans', 'Segoe UI', sans-serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.6rem);
+  line-height: 1.35;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.62);
+  text-shadow:
+    0 0 2px #000,
+    0 1px 3px #000;
+}

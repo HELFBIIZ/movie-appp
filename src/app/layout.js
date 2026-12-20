@@ -6,6 +6,8 @@ import { ClerkProvider } from '@clerk/nextjs';
 import { LearningAccount } from '@/components/learning/LearningAccount';
 import LevelCheck from '@/components/learning/LevelCheck';
 import { ClerkAvailabilityProvider } from '@/components/ClerkAvailability';
+import EntrySplash from '@/components/EntrySplash';
+import MobileTabBar from '@/components/MobileTabBar';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -25,19 +27,20 @@ const clerkEnabled = Boolean(
 );
 
 export const metadata = {
-  title: 'Vxnta — Discover Movies & Trailers',
+  title: 'Vxnta — Кино, цуврал, трейлер',
   description:
-    'Vxnta is the ultimate movie discovery platform: browse thousands of films, watch official trailers, rate movies, build your watchlist, and find your next favorite film.',
+    'Vxnta: олон мянган кино, цувралын мэдээлэл, албан ёсны трейлер, үнэлгээ, өөрийн жагсаалт болон кино үзэж англи хэл сурах SceneChain.',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html
-      lang="en"
+      lang="mn"
       suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#faf7f1] dark:bg-transparent text-stone-900 dark:text-[#e9e2d3]">
+      <body className="min-h-full flex flex-col pb-16 md:pb-0 bg-[#faf7f1] dark:bg-transparent text-stone-900 dark:text-[#e9e2d3]">
+        <EntrySplash />
         <div aria-hidden="true" className="aurora" />
         <ThemeProvider>
           <LearningAccount>
@@ -48,6 +51,7 @@ export default function RootLayout({ children }) {
           </LearningAccount>
         </ThemeProvider>
         <HelpButton />
+        <MobileTabBar />
       </body>
     </html>
   );

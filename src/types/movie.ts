@@ -4,6 +4,8 @@ export interface Movie {
   slug: string;
   title: string;
   year: number;
+  releaseDate?: string;
+  releaseCountry?: string;
   rating: number | null;
   genres: string[];
   runtime: string;

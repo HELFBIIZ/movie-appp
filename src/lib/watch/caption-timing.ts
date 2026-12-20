@@ -63,6 +63,8 @@ export function timedCaptionUrl(input: string, offset: number, origin: string): 
   }
 }
 
+// v2: delays saved before server-side release corrections existed are not
+// restored, so they cannot stack on top of those corrections.
 export function captionTimingKey(subtitleKey: string, provider: string, variant = 0) {
-  return `vxnta.caption-timing.v1:${subtitleKey}:${provider}:${variant}`;
+  return `vxnta.caption-timing.v2:${subtitleKey}:${provider}:${variant}`;
 }

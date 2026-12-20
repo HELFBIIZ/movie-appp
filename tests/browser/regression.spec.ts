@@ -88,10 +88,10 @@ async function appearance(page: Page, name: string) {
     await page.clock.runFor(1000);
     frozenPages.add(page);
   }
-  const hero = page.getByRole('region', { name: /^Featured movie:/ });
+  const hero = page.getByRole('region', { name: /^Онцлох кино:/ });
   if (await hero.count())
     await hero
-      .getByRole('button', { name: /^Go to / })
+      .getByRole('button', { name: / руу шилжих$/ })
       .first()
       .click();
   // Focus/scroll anchoring can move the viewport during carousel selection.
@@ -157,13 +157,13 @@ for (const [name, route] of [
 
 test('search and mobile navigation preserve their existing results and URLs', async ({ page }) => {
   await page.goto('/');
-  await page.getByLabel('Search movies', { exact: true }).fill('Inception');
+  await page.getByLabel('Кино хайх', { exact: true }).fill('Inception');
   const result = page.locator('a[href="/movie/inception"]').last();
   await result.scrollIntoViewIfNeeded();
   await expect(result).toBeVisible();
   await expect(result).toContainText('Inception');
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Toggle menu', exact: true }).click();
+  await page.getByRole('button', { name: 'Цэс нээх', exact: true }).click();
   await appearance(page, 'mobile-navigation.png');
   await page
     .getByRole('navigation', { name: 'Утасны цэс' })
@@ -184,13 +184,13 @@ test('homepage sections stay ordered and usable at desktop and mobile widths', a
     text.trim(),
   );
   const sectionOrder = [
-    'Trending Movies',
-    'Your watchlist, ready when you are',
-    'Pick up your SceneChain progress',
-    'New TV Series',
+    'Эрэлттэй кинонууд',
+    'Хадгалсан кинонууд тань бэлэн',
+    'SceneChain ахицаа үргэлжлүүлээрэй',
+    'Шинэ цувралууд',
     'Western Spotlight · Series',
     'K-Drama Spotlight · 2026',
-    'Learn English through the stories you love.',
+    'Дуртай кинонуудаараа англи хэл сур.',
     'Popular Classics',
   ];
   const positions = sectionOrder.map((heading) => headings.indexOf(heading));
@@ -199,7 +199,7 @@ test('homepage sections stay ordered and usable at desktop and mobile widths', a
 
   const firstTrendingCard = page
     .locator('section')
-    .filter({ has: page.getByRole('heading', { name: 'Trending Movies', exact: true }) })
+    .filter({ has: page.getByRole('heading', { name: 'Эрэлттэй кинонууд', exact: true }) })
     .locator('a[href^="/movie/"]')
     .first();
   await expect(firstTrendingCard).toBeVisible();
@@ -211,7 +211,7 @@ test('homepage sections stay ordered and usable at desktop and mobile widths', a
   ).toBe('rgb(20, 26, 35)');
 
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.getByRole('button', { name: /^Next / }).first()).toBeVisible();
+  await expect(page.getByRole('button', { name: / — дараах$/ }).first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,
   );
@@ -264,12 +264,12 @@ test('password login handles failure and success with mocked sessions', async ({
 test('theme colors and mobile menu remain the same in dark mode', async ({ page }) => {
   await page.goto('/');
   await ready(page);
-  await page.getByRole('button', { name: 'Toggle theme', exact: true }).click();
+  await page.getByRole('button', { name: 'Өнгөний горим солих', exact: true }).click();
   await expect(page.locator('html')).toHaveClass(/dark/);
   await appearance(page, 'home-dark-desktop.png');
   await page.setViewportSize({ width: 390, height: 844 });
   await appearance(page, 'home-dark-mobile.png');
-  await page.getByRole('button', { name: 'Toggle menu', exact: true }).click();
+  await page.getByRole('button', { name: 'Цэс нээх', exact: true }).click();
   await appearance(page, 'mobile-navigation-dark.png');
 });
 

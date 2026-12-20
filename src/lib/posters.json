@@ -4,6 +4,11 @@
     "banner": "https://image.tmdb.org/t/p/w1280/qeQJx07rK2xm8SD2sJxFKhE7gs0.jpg",
     "tmdbId": "969681"
   },
+  "avengers-doomsday": {
+    "poster": "https://image.tmdb.org/t/p/w500/jzPwsojjFStf5lR5Nm07w2hH56G.jpg",
+    "banner": "https://image.tmdb.org/t/p/w1280/4NxnrRmI7goXMsRASwSegf50MC8.jpg",
+    "tmdbId": "1003596"
+  },
   "dear-santa": {
     "poster": "https://image.tmdb.org/t/p/w500/fRbDHbGBXg6kwQYr3CRYeKPJW5q.jpg",
     "banner": "https://image.tmdb.org/t/p/w1280/yYQDu8yX2zZaCa1hUWD24jq3JRu.jpg",

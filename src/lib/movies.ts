@@ -8,15 +8,25 @@ import type { Movie, MovieArtwork } from '../types/movie';
 import { popularFallbackMovies } from './catalog/curated';
 import { makePosterUrl, makeBannerUrl } from './catalog/art';
 import { assignCatalogSlugs } from './catalog/identity';
+import {
+  DEFAULT_RECENT_RELEASE_DAYS,
+  getReleaseStatus,
+  type ReleaseStatus,
+} from './catalog/release-status';
+import { releaseMetadata } from './catalog/release-metadata';
 
 const tmdbArt: Record<string, MovieArtwork | null> = tmdbArtData;
 const kdramaArt: Record<string, MovieArtwork | null> = kdramaArtData;
 
 const curatedSlugs = new Set(popularFallbackMovies.map((movie) => movie.slug));
+const withReleaseMetadata = <T extends { slug: string }>(movie: T) => ({
+  ...movie,
+  ...releaseMetadata[movie.slug],
+});
 const generatedMovies = (fetchedCatalog.movies || [])
   .filter((movie) => movie?.slug && !curatedSlugs.has(movie.slug))
   .map((movie) => ({
-    ...movie,
+    ...withReleaseMetadata(movie),
     poster: movie.poster || makePosterUrl(movie.title),
     banner: movie.banner || makeBannerUrl(movie.title),
   }));
@@ -42,7 +52,7 @@ export const movies: Movie[] = assignCatalogSlugs([
   ...popularFallbackMovies.map((movie) => {
     const art = tmdbArt[movie.slug];
     return {
-      ...movie,
+      ...withReleaseMetadata(movie),
       poster: art?.poster || makePosterUrl(movie.title),
       banner: art?.banner || makeBannerUrl(movie.title),
       tmdbId: art?.tmdbId || null,
@@ -55,7 +65,15 @@ export const movies: Movie[] = assignCatalogSlugs([
 
 export const fallbackMovies = movies;
 export const featuredMovie = movies[0];
-export const upcomingMovies = movies.filter((movie) => movie.category === 'upcoming');
+export function getMoviesByReleaseStatus(
+  status: Exclude<ReleaseStatus, 'unknown'>,
+  now = new Date(),
+  recentDays = DEFAULT_RECENT_RELEASE_DAYS,
+) {
+  return movies.filter((movie) => getReleaseStatus(movie.releaseDate, now, recentDays) === status);
+}
+
+export const upcomingMovies = getMoviesByReleaseStatus('upcoming');
 export const topRatedMovies = movies.filter((movie) => movie.category === 'top-rated');
 export const kdramaMovies = movies.filter((movie) => movie.category === 'kdrama');
 export const popularMovies = movies.filter((movie) => movie.category === 'popular');

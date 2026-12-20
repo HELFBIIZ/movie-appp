@@ -78,7 +78,7 @@ export default function WatchlistButton({ movie }) {
         >
           {isSaved ? '★' : '+'}
         </span>
-        {isSaved ? 'In watchlist' : 'Add to watchlist'}
+        {isSaved ? 'Жагсаалтад байгаа' : 'Жагсаалтад нэмэх'}
       </span>
     </button>
   );

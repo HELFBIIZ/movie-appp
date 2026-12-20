@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { notFound, useParams } from 'next/navigation';
+import { notFound, useParams, permanentRedirect } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { getMovieBySlug } from '@/lib/movies';
@@ -13,6 +13,10 @@ import WatchAccessGate from '@/components/watch/WatchAccessGate';
 import MoviePlayer from '@/components/watch/MoviePlayer';
 import MovieComments from '@/components/MovieComments';
 import EpisodeSelector from '@/components/watch/EpisodeSelector';
+import SubtitleTimingControls from '@/components/watch/SubtitleTimingControls';
+import { useSubtitleTiming } from '@/components/watch/useSubtitleTiming';
+import { rememberWatch } from '@/lib/watch/recent';
+import { canonicalSlug } from '@/lib/catalog/identity';
 import { useWatchAccess } from '@/components/watch/useWatchAccess';
 import { getPlayerTabs } from '@/lib/watch/providers';
 import type { LearningSource } from '@/components/learning/useLearningController';
@@ -30,6 +34,7 @@ const SERIES_CATEGORIES = new Set(['kdrama', 'western', 'tv', 'series']);
 
 export default function WatchPage() {
   const { slug } = useParams<{ slug: string }>();
+  if (canonicalSlug(slug) !== slug) permanentRedirect(`/watch/${canonicalSlug(slug)}`);
   return <WatchMovie key={slug} slug={slug} />;
 }
 
@@ -42,6 +47,22 @@ function WatchMovie({ slug }: { slug: string }) {
   const [season, setSeason] = useState(1);
   const [episode, setEpisode] = useState(1);
   const gate = useWatchAccess(slug);
+  // Continue-watching links carry ?s=&e=; restore them within this title's range.
+  useEffect(() => {
+    if (!isTV) return;
+    const query = new URLSearchParams(window.location.search);
+    const s = Number(query.get('s'));
+    const e = Number(query.get('e'));
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Restore the episode named in the URL after hydration.
+    if (Number.isInteger(s) && s >= 1 && s <= totalSeasons) setSeason(s);
+    if (Number.isInteger(e) && e >= 1 && e <= Math.max(totalEpisodes, 1)) setEpisode(e);
+  }, [slug, isTV, totalSeasons, totalEpisodes]);
+  const episodeRef = useRef<{ season?: number; episode?: number }>({});
+  useEffect(() => {
+    episodeRef.current = isTV ? { season, episode } : {};
+    if (!movie || gate.status !== 'allowed') return;
+    rememberWatch({ slug, ...episodeRef.current });
+  }, [movie, gate.status, slug, isTV, season, episode]);
   const lastProgressRef = useRef(0);
 
   const [subtitleUrl, setSubtitleUrl] = useState<string | null>(null);
@@ -77,6 +98,7 @@ function WatchMovie({ slug }: { slug: string }) {
       const now = Date.now();
       if (now - lastProgressRef.current < 30_000) return;
       lastProgressRef.current = now;
+      rememberWatch({ slug, ...episodeRef.current, seconds: Math.floor(seconds) });
       void fetch(`/api/watch/${encodeURIComponent(slug)}/progress`, {
         method: 'POST',
         credentials: 'include',
@@ -87,6 +109,7 @@ function WatchMovie({ slug }: { slug: string }) {
     [slug],
   );
   const [source, setSource] = useState('vidsrc');
+  const [streamVariant, setStreamVariant] = useState(0);
   const [learning, setLearning] = useState(false);
   useEffect(() => {
     const start = () => {
@@ -122,7 +145,10 @@ function WatchMovie({ slug }: { slug: string }) {
   const subSlug = isTV
     ? `${slug}-S${String(season).padStart(2, '0')}E${String(episode).padStart(2, '0')}`
     : slug;
-  const playerSubtitleOffset = 0;
+  // The viewer's own correction (per title, episode and player) is added on top
+  // of any server-side release correction already baked into the VTT.
+  const timing = useSubtitleTiming(subSlug, source, source === 'hls' ? streamVariant : 0);
+  const playerSubtitleOffset = timing.delay;
   // Binge (1, MN track), CineSrc (2), SuperEmbed (3), EmbedMaster (4, MN
   // track), Embed API Stream (5) and a first-party HLS resolver (6).
   const visibleTabs = getPlayerTabs(movie, isTV, season, episode, subSlug, {
@@ -222,7 +248,18 @@ function WatchMovie({ slug }: { slug: string }) {
                   nativeVideoRef={handleNativeVideo}
                   onPlayerFailure={handlePlayerFailure}
                   onProgress={handleProgress}
+                  onVariantChange={setStreamVariant}
                 />
+
+                {showMoviePlayer && (
+                  <SubtitleTimingControls
+                    key={`${subSlug}:${source}:${source === 'hls' ? streamVariant : 0}`}
+                    provider={source}
+                    delay={timing.delay}
+                    onChange={timing.setDelay}
+                    error={timing.error}
+                  />
+                )}
 
                 {showMoviePlayer && (
                   <div id="watch-subtitle-panel" className="mt-4">
@@ -275,7 +312,7 @@ function WatchMovie({ slug }: { slug: string }) {
                   season,
                   episode,
                   subtitleKey: subSlug,
-                  subtitleDelay: 0,
+                  subtitleDelay: timing.delay,
                 }}
               />
             </aside>

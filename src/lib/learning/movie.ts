@@ -14,8 +14,10 @@ export const SPIDER_MAN = {
 export function parseExistingVtt(text: string): Cue[] {
   const normalized = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
   if (/^(NOTE|STYLE|REGION)(?:\s|$)/m.test(normalized)) return parseVtt(normalized);
+  // Some legacy files omit blank lines between cues; a numeric id (sometimes
+  // indented) followed by a timing line still starts a new cue.
   const separated = normalized.replace(
-    /\n(\d+)\n(?=\d{2,}:\d{2}:\d{2}\.\d{3}\s+-->\s+\d{2,}:\d{2}:\d{2}\.\d{3})/g,
+    /\n[\t ]*(\d+)[\t ]*\n(?=(?:\d+:)?\d{2}:\d{2}[.,]\d{3}\s+-->\s+(?:\d+:)?\d{2}:\d{2}[.,]\d{3})/g,
     '\n\n$1\n',
   );
   return parseVtt(separated);

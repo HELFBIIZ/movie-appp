@@ -6,6 +6,42 @@ test.beforeEach(async ({ page }) => {
   await dismissPlacement(page);
 });
 
+test('VIP shortcut beside notifications opens pricing', async ({ page }) => {
+  await page.goto('/movies');
+  const vipLink = page.locator('header').getByRole('link', { name: 'VIP эрх' });
+
+  await expect(vipLink).toHaveAttribute('href', '/pricing');
+  await vipLink.click();
+
+  await expect(page).toHaveURL(/\/pricing$/);
+});
+
+test('homepage hero shows ten titles, supports manual navigation and rotates automatically', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const hero = page.getByRole('region', { name: /^Онцлох кино:/ });
+  const title = hero.locator('h1');
+
+  await expect(hero.getByRole('button', { name: / руу шилжих$/ })).toHaveCount(10);
+  const firstTitle = await title.innerText();
+  await hero.getByRole('button', { name: 'Дараагийн онцлох кино' }).click();
+  await expect(title).not.toHaveText(firstTitle);
+
+  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.mouse.move(0, 0);
+  const manuallySelectedTitle = await title.innerText();
+  await expect(title).not.toHaveText(manuallySelectedTitle, { timeout: 8000 });
+});
+
+test('movie poster cards replace a failed poster with the VXNTA fallback', async ({ page }) => {
+  await page.goto('/movies');
+  const poster = page.locator('img[alt$=" постер"]').first();
+  await expect(poster).toBeVisible();
+  await poster.evaluate((image) => image.dispatchEvent(new Event('error')));
+  await expect(poster).toHaveAttribute('src', /vxnta-fallback\.svg/);
+});
+
 test('desktop navigation is compact; category links close on selection, outside click and Escape', async ({
   page,
 }) => {
@@ -45,7 +81,7 @@ test('mobile menu keeps categories collapsed, reaches every collection and fits 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/movies');
-  const toggle = page.getByRole('button', { name: 'Toggle menu', exact: true });
+  const toggle = page.getByRole('button', { name: 'Цэс нээх', exact: true });
   await toggle.click();
   const nav = page.getByRole('navigation', { name: 'Утасны цэс' });
   await expect(nav.getByRole('link', { name: 'Кино', exact: true })).toBeFocused();

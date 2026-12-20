@@ -37,3 +37,17 @@ test('the reported Brand New Day Mongolian edition is delayed exactly 62 seconds
     0,
   );
 });
+
+test('legacy files without blank lines keep indented or SRT-timed cues separate', () => {
+  const cues = parseExistingVtt(
+    'WEBVTT\n\n78\n00:09:05.978 --> 00:09:07.531\nЭнэ бол Дюпон\n 79\n00:09:07,733 --> 00:09:10,724\nҮнэхээр хөгшин эмэгтэй\n80\n00:09:11.538 --> 00:09:12.468\nТийм ээ\n',
+  );
+  assert.deepEqual(
+    cues.map(({ start, text }) => [start, text]),
+    [
+      [545.978, 'Энэ бол Дюпон'],
+      [547.733, 'Үнэхээр хөгшин эмэгтэй'],
+      [551.538, 'Тийм ээ'],
+    ],
+  );
+});

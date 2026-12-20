@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { useParams, notFound } from 'next/navigation';
+import { useParams, notFound, permanentRedirect } from 'next/navigation';
+import { canonicalSlug, uniqueFilms } from '@/lib/catalog/identity';
+import { genreLabel } from '@/lib/i18n/mn';
 import { getMovieBySlug, movies } from '@/lib/movies';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -13,6 +15,7 @@ import { BookOpen } from 'lucide-react';
 
 export default function MoviePage() {
   const { slug } = useParams();
+  if (canonicalSlug(slug) !== slug) permanentRedirect(`/movie/${canonicalSlug(slug)}`);
   const movie = getMovieBySlug(slug);
 
   if (!movie) {
@@ -46,7 +49,9 @@ export default function MoviePage() {
               />
             </div>
             <div className="max-w-3xl space-y-4 animate-fade-in-right">
-              <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Now Streaming</p>
+              <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">
+                {movie.mediaType === 'tv' || (movie.episodes ?? 0) > 1 ? 'Цуврал' : 'Кино'}
+              </p>
               <h1 className="text-4xl font-black md:text-6xl gradient-text">{movie.title}</h1>
               <div className="flex flex-wrap items-center gap-3 text-sm text-slate-200">
                 <span>{movie.year}</span>
@@ -65,11 +70,11 @@ export default function MoviePage() {
                     href={`/watch/${movie.slug}`}
                     className="relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-r from-[#c9a227] via-[#e7c779] to-[#c9a227] px-5 py-3 font-bold text-[#1a150b] transition-all duration-300 hover:brightness-110 hover:shadow-[0_10px_32px_-8px_rgba(214,180,86,0.5)]"
                   >
-                    ▶ Watch now
+                    ▶ Одоо үзэх
                   </Link>
                 ) : (
                   <span className="rounded-lg bg-slate-800 px-5 py-3 font-semibold text-slate-400">
-                    Streaming unavailable
+                    Үзэх боломжгүй
                   </span>
                 )}
                 <WatchlistButton movie={movie} />
@@ -86,7 +91,7 @@ export default function MoviePage() {
                   href="/"
                   className="rounded-lg border border-white/30 px-5 py-3 font-semibold text-white transition-all duration-300 hover:bg-white/10"
                 >
-                  Back to home
+                  Нүүр хуудас
                 </Link>
               </div>
             </div>
@@ -98,14 +103,14 @@ export default function MoviePage() {
         <div className="grid gap-10 md:grid-cols-[1.4fr_0.6fr]">
           <div className="space-y-6 animate-fade-in-up">
             <div>
-              <h2 className="mb-3 text-2xl font-bold">Trailer</h2>
+              <h2 className="mb-3 text-2xl font-bold">Трейлер</h2>
               {movie.trailerYouTubeId ? (
                 <div className="overflow-hidden rounded-2xl border border-slate-200 bg-black shadow-lg transition-all hover:shadow-xl dark:border-slate-800">
                   <div className="aspect-video w-full">
                     <iframe
                       className="h-full w-full"
                       src={`https://www.youtube.com/embed/${movie.trailerYouTubeId}?rel=0`}
-                      title={`${movie.title} trailer`}
+                      title={`${movie.title} трейлер`}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       referrerPolicy="strict-origin-when-cross-origin"
                       allowFullScreen
@@ -114,18 +119,18 @@ export default function MoviePage() {
                 </div>
               ) : (
                 <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
-                  Trailer coming soon
+                  Трейлер удахгүй нэмэгдэнэ
                 </div>
               )}
             </div>
 
             <div className="animate-fade-in-up delay-100">
-              <h2 className="mb-3 text-2xl font-bold">Overview</h2>
+              <h2 className="mb-3 text-2xl font-bold">Агуулга</h2>
               <p className="text-slate-600 dark:text-slate-300">{movie.plot}</p>
             </div>
 
             <div className="animate-fade-in-up delay-200">
-              <h3 className="mb-3 text-xl font-semibold">Genres</h3>
+              <h3 className="mb-3 text-xl font-semibold">Төрөл</h3>
               <div className="flex flex-wrap gap-2">
                 {movie.genres.map((genre) => (
                   <Link
@@ -133,7 +138,7 @@ export default function MoviePage() {
                     href={`/genre/${genre.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`}
                     className="rounded-full bg-[#e7dcb8] px-3 py-1 text-sm font-medium text-[#7a6118] transition-all hover:bg-[#dfd19e] hover:shadow-[0_4px_14px_-4px_rgba(214,180,86,0.5)] dark:bg-[#c9a227]/15 dark:text-[#eeddae] dark:hover:bg-[#c9a227]/25"
                   >
-                    {genre}
+                    {genreLabel(genre)}
                   </Link>
                 ))}
               </div>
@@ -141,10 +146,10 @@ export default function MoviePage() {
 
             {/* Recommendations */}
             <div className="animate-fade-in-up delay-300">
-              <h2 className="mb-4 text-2xl font-bold">You Might Also Like</h2>
+              <h2 className="mb-4 text-2xl font-bold">Танд таалагдаж магадгүй</h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
                 {(() => {
-                  const recommended = movies
+                  const recommended = uniqueFilms(movies)
                     .filter(
                       (m) =>
                         m.slug !== movie.slug && m.genres.some((g) => movie.genres.includes(g)),
@@ -175,39 +180,43 @@ export default function MoviePage() {
 
           <aside className="animate-fade-in-right delay-300">
             <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-all hover:shadow-lg dark:border-slate-800 dark:bg-slate-900">
-              <h3 className="mb-4 text-xl font-bold">Movie info</h3>
+              <h3 className="mb-4 text-xl font-bold">Мэдээлэл</h3>
               <ul className="space-y-3 text-sm text-slate-600 dark:text-slate-300">
                 {movie.director && (
                   <li className="flex justify-between">
-                    <span className="font-semibold text-slate-900 dark:text-white">Director:</span>
+                    <span className="font-semibold text-slate-900 dark:text-white">
+                      Найруулагч:
+                    </span>
                     <span className="text-right">{movie.director}</span>
                   </li>
                 )}
                 {movie.cast?.length > 0 && (
                   <li className="flex justify-between">
-                    <span className="font-semibold text-slate-900 dark:text-white">Cast:</span>
+                    <span className="font-semibold text-slate-900 dark:text-white">Жүжигчид:</span>
                     <span className="text-right max-w-[180px]">{movie.cast.join(', ')}</span>
                   </li>
                 )}
                 {typeof movie.episodes === 'number' && (
                   <li className="flex justify-between">
-                    <span className="font-semibold text-slate-900 dark:text-white">Episodes:</span>
+                    <span className="font-semibold text-slate-900 dark:text-white">Анги:</span>
                     <span>{movie.episodes}</span>
                   </li>
                 )}
                 <li className="flex justify-between">
-                  <span className="font-semibold text-slate-900 dark:text-white">Rating:</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">Үнэлгээ:</span>
                   <span className="text-yellow-400">
                     ★ {movie.rating ?? '—'}
                     {movie.rating ? '/10' : ''}
                   </span>
                 </li>
                 <li className="flex justify-between">
-                  <span className="font-semibold text-slate-900 dark:text-white">Runtime:</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">
+                    Үргэлжлэх хугацаа:
+                  </span>
                   <span>{movie.runtime}</span>
                 </li>
                 <li className="flex justify-between">
-                  <span className="font-semibold text-slate-900 dark:text-white">Language:</span>
+                  <span className="font-semibold text-slate-900 dark:text-white">Хэл:</span>
                   <span>{movie.language}</span>
                 </li>
               </ul>
