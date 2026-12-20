@@ -50,7 +50,7 @@ export default function LearningDock({
             Хадмал, видео
           </summary>
           <p className="mt-3 text-xs text-slate-500">{movieTitle}</p>
-          <div role="group" aria-label="Learning media source" className="mt-3 flex gap-2">
+          <div role="group" aria-label="Сургалтын бичлэгийн эх сурвалж" className="mt-3 flex gap-2">
             {(
               [
                 { value: 'movie', label: 'Кино' },

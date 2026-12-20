@@ -14,7 +14,7 @@ export default function LearningModeToggle({
       <div
         className="inline-flex rounded-xl border border-white/10 bg-slate-900 p-1"
         role="group"
-        aria-label="Watch mode"
+        aria-label="Үзэх горим"
       >
         {[
           { value: false, label: 'Кино үзэх', Icon: Film },

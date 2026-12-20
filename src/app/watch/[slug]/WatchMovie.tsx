@@ -182,7 +182,7 @@ export default function WatchMovie({ slug, movie }: { slug: string; movie: Movie
           href={`/movie/${movie.slug}`}
           className="mb-6 inline-block text-sm text-[#c9a227] transition-all hover:text-amber-300 hover:-translate-x-1"
         >
-          ← Back to movie details
+          ← Киноны мэдээлэл рүү буцах
         </Link>
 
         <div className="mb-6 flex items-center justify-between gap-4 animate-fade-in-down">
