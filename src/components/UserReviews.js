@@ -18,14 +18,14 @@ function saveReviews(reviews) {
 
 function StarInput({ rating, onChange }) {
   return (
-    <div className="flex gap-1" role="radiogroup" aria-label="Your rating">
+    <div className="flex gap-1" role="radiogroup" aria-label="Таны үнэлгээ">
       {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((star) => (
         <button
           key={star}
           type="button"
           role="radio"
           aria-checked={star <= rating}
-          aria-label={`${star} stars`}
+          aria-label={`${star} од`}
           onClick={() => onChange(star)}
           className={`text-lg transition-transform hover:scale-125 ${
             star <= rating ? 'text-yellow-400' : 'text-slate-300 dark:text-slate-600'
@@ -145,20 +145,20 @@ export default function UserReviews({ movieSlug }) {
 
   return (
     <div className="animate-fade-in-up delay-300">
-      <h2 className="mb-4 text-2xl font-bold">User Reviews & Ratings</h2>
+      <h2 className="mb-4 text-2xl font-bold">Үзэгчдийн сэтгэгдэл, үнэлгээ</h2>
 
       {/* Current user's rating interaction */}
       <div className="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
-        <h3 className="mb-2 text-lg font-semibold">Rate this movie</h3>
+        <h3 className="mb-2 text-lg font-semibold">Энэ киног үнэлэх</h3>
         <StarInput rating={userRating} onChange={handleRate} />
         <p className="mt-2 text-sm text-slate-500">
-          {userRating > 0 ? `You rated ${userRating}/10` : 'Tap stars to rate'}
+          {userRating > 0 ? `Таны үнэлгээ: ${userRating}/10` : 'Од дээр дарж үнэлнэ үү'}
         </p>
 
         <textarea
           value={reviewText}
           onChange={(e) => setReviewText(e.target.value)}
-          placeholder="Write a review (optional)..."
+          placeholder="Сэтгэгдэл бичих (заавал биш)…"
           className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#d6b456] dark:border-slate-700 dark:bg-slate-950 dark:text-white"
           rows={3}
         />
@@ -167,7 +167,7 @@ export default function UserReviews({ movieSlug }) {
           disabled={!reviewText.trim() && userRating === 0}
           className="mt-3 rounded-lg bg-gradient-to-r from-[#c9a227] to-[#e7c779] px-5 py-2.5 text-sm font-bold text-[#1a150b] transition-all hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {submitted ? '✓ Submitted!' : 'Submit Review'}
+          {submitted ? '✓ Илгээгдлээ!' : 'Илгээх'}
         </button>
         {xpNote && <span className="ml-3 text-sm font-semibold text-amber-600">{xpNote}</span>}
       </div>
@@ -177,12 +177,10 @@ export default function UserReviews({ movieSlug }) {
         <div className="mb-6 flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="text-center">
             <div className="text-4xl font-black text-yellow-400">{avgRating}</div>
-            <div className="text-sm text-slate-500">out of 10</div>
+            <div className="text-sm text-slate-500">10-аас</div>
           </div>
           <div className="flex-1">
-            <p className="text-sm font-medium">
-              {ratedReviews.length} rating{ratedReviews.length !== 1 ? 's' : ''}
-            </p>
+            <p className="text-sm font-medium">{ratedReviews.length} үнэлгээ</p>
             <div className="mt-2 space-y-1">
               {ratingDistribution
                 .filter((r) => r.count > 0)
@@ -199,7 +197,9 @@ export default function UserReviews({ movieSlug }) {
       <div className="space-y-4">
         {reviews.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center dark:border-slate-700 dark:bg-slate-900">
-            <p className="text-slate-500">No reviews yet. Be the first to share your thoughts!</p>
+            <p className="text-slate-500">
+              Одоогоор сэтгэгдэл алга. Анхны сэтгэгдлийг та үлдээгээрэй!
+            </p>
           </div>
         ) : (
           reviews.map((rev, i) => (
@@ -213,7 +213,7 @@ export default function UserReviews({ movieSlug }) {
                   <div className="flex h-8 w-8 items-center justify-center rounded-full bg-amber-100 text-sm font-bold text-amber-700 dark:bg-[#c9a227]/20 dark:text-amber-200">
                     ★
                   </div>
-                  <span className="font-medium">Guest Reviewer</span>
+                  <span className="font-medium">Зочин үзэгч</span>
                 </div>
                 <div className="flex items-center gap-2">
                   {rev.rating > 0 && (

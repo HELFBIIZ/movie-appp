@@ -185,13 +185,15 @@ test('homepage sections stay ordered and usable at desktop and mobile widths', a
   );
   const sectionOrder = [
     'Эрэлттэй кинонууд',
+    'Шинээр гарсан',
+    'Алдартай цувралууд',
+    'Шинэ цувралууд',
+    'Солонгос драм',
+    'Барууны цувралууд',
+    'Өндөр үнэлгээтэй кинонууд',
+    'Дуртай кинонуудаараа англи хэл сур.',
     'Хадгалсан кинонууд тань бэлэн',
     'SceneChain ахицаа үргэлжлүүлээрэй',
-    'Шинэ цувралууд',
-    'Western Spotlight · Series',
-    'K-Drama Spotlight · 2026',
-    'Дуртай кинонуудаараа англи хэл сур.',
-    'Popular Classics',
   ];
   const positions = sectionOrder.map((heading) => headings.indexOf(heading));
   expect(positions.every((position) => position >= 0)).toBe(true);

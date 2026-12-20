@@ -8,6 +8,7 @@ import LevelCheck from '@/components/learning/LevelCheck';
 import { ClerkAvailabilityProvider } from '@/components/ClerkAvailability';
 import EntrySplash from '@/components/EntrySplash';
 import MobileTabBar from '@/components/MobileTabBar';
+import { SITE_URL } from '@/lib/site';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -27,9 +28,11 @@ const clerkEnabled = Boolean(
 );
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: 'Vxnta — Кино, цуврал, трейлер',
   description:
     'Vxnta: олон мянган кино, цувралын мэдээлэл, албан ёсны трейлер, үнэлгээ, өөрийн жагсаалт болон кино үзэж англи хэл сурах SceneChain.',
+  openGraph: { type: 'website', locale: 'mn_MN', siteName: 'Vxnta' },
 };
 
 export default function RootLayout({ children }) {

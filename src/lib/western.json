@@ -1051,7 +1051,7 @@
     "category": "western",
     "tmdbId": 14763,
     "poster": "https://image.tmdb.org/t/p/w500/48nIzRhf9vkGKgE96ekLZU8pwke.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0051320/img",
+    "banner": "https://image.tmdb.org/t/p/w500/48nIzRhf9vkGKgE96ekLZU8pwke.jpg",
     "episodes": 78
   },
   {
@@ -1195,7 +1195,7 @@
     "category": "western",
     "tmdbId": 2705,
     "poster": "https://image.tmdb.org/t/p/w500/xZuYSz1yJNPIYCw0FdsQdkUojVj.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0056791/img",
+    "banner": "https://image.tmdb.org/t/p/w500/xZuYSz1yJNPIYCw0FdsQdkUojVj.jpg",
     "episodes": 26
   },
   {
@@ -1406,7 +1406,7 @@
     "category": "western",
     "tmdbId": 10515,
     "poster": "https://image.tmdb.org/t/p/w500/PySJZ1Vng1lyEb6n97ZuFALzjh.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0062569/img",
+    "banner": "https://image.tmdb.org/t/p/w500/PySJZ1Vng1lyEb6n97ZuFALzjh.jpg",
     "episodes": 52
   },
   {
@@ -1490,8 +1490,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 282472,
-    "poster": "https://live.metahub.space/poster/small/tt0209658/img",
-    "banner": "https://live.metahub.space/background/medium/tt0209658/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 305
   },
   {
@@ -1599,7 +1599,7 @@
     "category": "western",
     "tmdbId": 22168,
     "poster": "https://image.tmdb.org/t/p/w500/uGGX95USTjyGjamzxOyPazWzSTj.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0041030/img",
+    "banner": "https://image.tmdb.org/t/p/w500/uGGX95USTjyGjamzxOyPazWzSTj.jpg",
     "episodes": 40
   },
   {
@@ -1724,7 +1724,7 @@
     "category": "western",
     "tmdbId": 64713,
     "poster": "https://image.tmdb.org/t/p/w500/8KVxzm2uVQ1thZheSnpBcGYcUSl.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt1698445/img",
+    "banner": "https://image.tmdb.org/t/p/w500/8KVxzm2uVQ1thZheSnpBcGYcUSl.jpg",
     "episodes": 42
   },
   {
@@ -1808,7 +1808,7 @@
     "category": "western",
     "tmdbId": 6770,
     "poster": "https://image.tmdb.org/t/p/w500/78M7Ncon2KfHht1zEkJTCIxpP4A.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0053544/img",
+    "banner": "https://image.tmdb.org/t/p/w500/78M7Ncon2KfHht1zEkJTCIxpP4A.jpg",
     "episodes": 75
   },
   {
@@ -2001,7 +2001,7 @@
     "category": "western",
     "tmdbId": 14261,
     "poster": "https://image.tmdb.org/t/p/w500/b4klBoeTqETYpYfTw0CEf5jNF3l.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0053537/img",
+    "banner": "https://image.tmdb.org/t/p/w500/b4klBoeTqETYpYfTw0CEf5jNF3l.jpg",
     "episodes": 38
   },
   {
@@ -2149,7 +2149,7 @@
     "category": "western",
     "tmdbId": 14105,
     "poster": "https://image.tmdb.org/t/p/w500/zVFyQcQWGtRfsbv2mQQaW9pjitA.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0052506/img",
+    "banner": "https://image.tmdb.org/t/p/w500/zVFyQcQWGtRfsbv2mQQaW9pjitA.jpg",
     "episodes": 44
   },
   {
@@ -2299,7 +2299,7 @@
     "category": "western",
     "tmdbId": 14579,
     "poster": "https://image.tmdb.org/t/p/w500/hW2ao6QN6Yns7dCaIWpdW8UbmGy.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0052478/img",
+    "banner": "https://image.tmdb.org/t/p/w500/hW2ao6QN6Yns7dCaIWpdW8UbmGy.jpg",
     "episodes": 38
   },
   {
@@ -2464,7 +2464,7 @@
     "category": "western",
     "tmdbId": 282638,
     "poster": "https://image.tmdb.org/t/p/w500/8zPUEKHGx8UvqdyPAMOpaxlQuB7.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0209653/img",
+    "banner": "https://image.tmdb.org/t/p/w500/8zPUEKHGx8UvqdyPAMOpaxlQuB7.jpg",
     "episodes": 185
   },
   {
@@ -2550,7 +2550,7 @@
     "category": "western",
     "tmdbId": 13537,
     "poster": "https://image.tmdb.org/t/p/w500/r9Kk7XVHhhjVfif4i6YYNFkvegM.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0050055/img",
+    "banner": "https://image.tmdb.org/t/p/w500/r9Kk7XVHhhjVfif4i6YYNFkvegM.jpg",
     "episodes": 76
   },
   {
@@ -2660,7 +2660,7 @@
     "category": "western",
     "tmdbId": 321622,
     "poster": "https://image.tmdb.org/t/p/w500/81E8aonCJpzXjt4wKV6VMxCureA.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0326675/img",
+    "banner": "https://image.tmdb.org/t/p/w500/81E8aonCJpzXjt4wKV6VMxCureA.jpg",
     "episodes": 200
   },
   {
@@ -2724,7 +2724,7 @@
     "category": "western",
     "tmdbId": 16246,
     "poster": "https://image.tmdb.org/t/p/w500/sKqRybsSf6v4tme5SKAFws3pZty.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0058820/img",
+    "banner": "https://image.tmdb.org/t/p/w500/sKqRybsSf6v4tme5SKAFws3pZty.jpg",
     "episodes": 34
   },
   {
@@ -3000,7 +3000,7 @@
     "category": "western",
     "tmdbId": 4808,
     "poster": "https://image.tmdb.org/t/p/w500/jKhpdyrWJr1kYZGNIKgKJkm8gTT.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0081861/img",
+    "banner": "https://image.tmdb.org/t/p/w500/jKhpdyrWJr1kYZGNIKgKJkm8gTT.jpg",
     "episodes": 35
   },
   {
@@ -3043,8 +3043,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 281950,
-    "poster": "https://live.metahub.space/poster/small/tt0209803/img",
-    "banner": "https://live.metahub.space/background/medium/tt0209803/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 119
   },
   {
@@ -3170,7 +3170,7 @@
     "category": "western",
     "tmdbId": 13223,
     "poster": "https://image.tmdb.org/t/p/w500/aX2w2Pz9hGCI9ISgbnruWP7agw6.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0179590/img",
+    "banner": "https://image.tmdb.org/t/p/w500/aX2w2Pz9hGCI9ISgbnruWP7agw6.jpg",
     "episodes": 33
   },
   {
@@ -3252,8 +3252,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 6999,
-    "poster": "https://live.metahub.space/poster/small/tt0277459/img",
-    "banner": "https://live.metahub.space/background/medium/tt0277459/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 76
   },
   {
@@ -3293,7 +3293,7 @@
     "category": "western",
     "tmdbId": 913,
     "poster": "https://image.tmdb.org/t/p/w500/bERKH0OFOeqvRgAM1T40jq5wr9o.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0056788/img",
+    "banner": "https://image.tmdb.org/t/p/w500/bERKH0OFOeqvRgAM1T40jq5wr9o.jpg",
     "episodes": 26
   },
   {
@@ -3440,7 +3440,7 @@
     "category": "western",
     "tmdbId": 70276,
     "poster": "https://image.tmdb.org/t/p/w500/tyNT15ihIvEgcvMWvzKUMRCDUnd.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt4089276/img",
+    "banner": "https://image.tmdb.org/t/p/w500/tyNT15ihIvEgcvMWvzKUMRCDUnd.jpg",
     "episodes": 22
   },
   {
@@ -3460,7 +3460,7 @@
     "category": "western",
     "tmdbId": 13904,
     "poster": "https://image.tmdb.org/t/p/w500/zIg7NP5oUBPoDo1AA6OzPlx5r7i.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0072470/img",
+    "banner": "https://image.tmdb.org/t/p/w500/zIg7NP5oUBPoDo1AA6OzPlx5r7i.jpg",
     "episodes": 13
   },
   {
@@ -3629,7 +3629,7 @@
     "category": "western",
     "tmdbId": 14291,
     "poster": "https://image.tmdb.org/t/p/w500/aCPTsRcAxR5rwnzQgWCumPKATZP.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0132652/img",
+    "banner": "https://image.tmdb.org/t/p/w500/aCPTsRcAxR5rwnzQgWCumPKATZP.jpg",
     "episodes": 42
   },
   {
@@ -3670,7 +3670,7 @@
     "category": "western",
     "tmdbId": 17442,
     "poster": "https://image.tmdb.org/t/p/w500/AaiIOdMfxo8iNJcMlwo3CXTwxYG.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0053528/img",
+    "banner": "https://image.tmdb.org/t/p/w500/AaiIOdMfxo8iNJcMlwo3CXTwxYG.jpg",
     "episodes": 17
   },
   {
@@ -3731,7 +3731,7 @@
     "category": "western",
     "tmdbId": 8550,
     "poster": "https://image.tmdb.org/t/p/w500/s7v6LftN0XvZdF8LMHz1w0PD2Ep.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0044254/img",
+    "banner": "https://image.tmdb.org/t/p/w500/s7v6LftN0XvZdF8LMHz1w0PD2Ep.jpg",
     "episodes": 39
   },
   {
@@ -3771,8 +3771,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 14497,
-    "poster": "https://live.metahub.space/poster/small/tt0052474/img",
-    "banner": "https://live.metahub.space/background/medium/tt0052474/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 31
   },
   {
@@ -3896,7 +3896,7 @@
     "category": "western",
     "tmdbId": 17534,
     "poster": "https://image.tmdb.org/t/p/w500/eRwWIQGKPLfzNnsprZJIDpVGwZn.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0047733/img",
+    "banner": "https://image.tmdb.org/t/p/w500/eRwWIQGKPLfzNnsprZJIDpVGwZn.jpg",
     "episodes": 30
   },
   {
@@ -3958,7 +3958,7 @@
     "category": "western",
     "tmdbId": 14443,
     "poster": "https://image.tmdb.org/t/p/w500/ik9wP78otgahl9pMni8t9AogZ4f.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0054543/img",
+    "banner": "https://image.tmdb.org/t/p/w500/ik9wP78otgahl9pMni8t9AogZ4f.jpg",
     "episodes": 12
   },
   {
@@ -3999,7 +3999,7 @@
     "category": "western",
     "tmdbId": 9231,
     "poster": "https://image.tmdb.org/t/p/w500/be8c495WiNYBRLdNiJRzCl37Fe2.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0043223/img",
+    "banner": "https://image.tmdb.org/t/p/w500/be8c495WiNYBRLdNiJRzCl37Fe2.jpg",
     "episodes": 77
   },
   {
@@ -4311,7 +4311,7 @@
     "category": "western",
     "tmdbId": 74796,
     "poster": "https://image.tmdb.org/t/p/w500/m9uFeRjZKqHMXMoxqw9tupHWR3W.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt16378988/img",
+    "banner": "https://image.tmdb.org/t/p/w500/m9uFeRjZKqHMXMoxqw9tupHWR3W.jpg",
     "episodes": 10
   },
   {
@@ -4395,7 +4395,7 @@
     "category": "western",
     "tmdbId": 6502,
     "poster": "https://image.tmdb.org/t/p/w500/bNawJ0SzkYrsXjHmdpcZzOGEmYy.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt1429752/img",
+    "banner": "https://image.tmdb.org/t/p/w500/bNawJ0SzkYrsXjHmdpcZzOGEmYy.jpg",
     "episodes": 78
   },
   {
@@ -4417,7 +4417,7 @@
     "category": "western",
     "tmdbId": 92786,
     "poster": "https://image.tmdb.org/t/p/w500/lOetknRPYyk4FLWD2zgI5TaE8gg.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt3314240/img",
+    "banner": "https://image.tmdb.org/t/p/w500/lOetknRPYyk4FLWD2zgI5TaE8gg.jpg",
     "episodes": 8
   },
   {
@@ -4436,8 +4436,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 17618,
-    "poster": "https://live.metahub.space/poster/small/tt0159903/img",
-    "banner": "https://live.metahub.space/background/medium/tt0159903/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 34
   },
   {
@@ -4692,7 +4692,7 @@
     "category": "western",
     "tmdbId": 24215,
     "poster": "https://image.tmdb.org/t/p/w500/ditdyYm8lzIoDcRmHRAYYrPxAm0.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0088642/img",
+    "banner": "https://image.tmdb.org/t/p/w500/ditdyYm8lzIoDcRmHRAYYrPxAm0.jpg",
     "episodes": 6
   },
   {
@@ -4820,7 +4820,7 @@
     "category": "western",
     "tmdbId": 14034,
     "poster": "https://image.tmdb.org/t/p/w500/fcjSgqQnZgHtluOOq81KyxuT4O0.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0051273/img",
+    "banner": "https://image.tmdb.org/t/p/w500/fcjSgqQnZgHtluOOq81KyxuT4O0.jpg",
     "episodes": 28
   },
   {
@@ -4904,7 +4904,7 @@
     "category": "western",
     "tmdbId": 14725,
     "poster": "https://image.tmdb.org/t/p/w500/fEzh8tWzK0M9Yeh1dqjfzpl8iQW.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0061249/img",
+    "banner": "https://image.tmdb.org/t/p/w500/fEzh8tWzK0M9Yeh1dqjfzpl8iQW.jpg",
     "episodes": 13
   },
   {
@@ -5072,7 +5072,7 @@
     "category": "western",
     "tmdbId": 8009,
     "poster": "https://image.tmdb.org/t/p/w500/1g5I1UgArPEBvEucXo7ugCDHzCu.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0056782/img",
+    "banner": "https://image.tmdb.org/t/p/w500/1g5I1UgArPEBvEucXo7ugCDHzCu.jpg",
     "episodes": 15
   },
   {
@@ -5112,8 +5112,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 14151,
-    "poster": "https://live.metahub.space/poster/small/tt0051262/img",
-    "banner": "https://live.metahub.space/background/medium/tt0051262/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 34
   },
   {
@@ -5194,7 +5194,7 @@
     "category": "western",
     "tmdbId": 12182,
     "poster": "https://image.tmdb.org/t/p/w500/7B57WFKemsJvYwLACZiSZMUZcKM.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0054577/img",
+    "banner": "https://image.tmdb.org/t/p/w500/7B57WFKemsJvYwLACZiSZMUZcKM.jpg",
     "episodes": 34
   },
   {
@@ -5214,7 +5214,7 @@
     "category": "western",
     "tmdbId": 6841,
     "poster": "https://image.tmdb.org/t/p/w500/9r9TTkxKrtHGndieweDOAbl60kr.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0051325/img",
+    "banner": "https://image.tmdb.org/t/p/w500/9r9TTkxKrtHGndieweDOAbl60kr.jpg",
     "episodes": 32
   },
   {
@@ -5234,7 +5234,7 @@
     "category": "western",
     "tmdbId": 17626,
     "poster": "https://image.tmdb.org/t/p/w500/toM6j9P3ghxzndaCSxnZXdPk4PG.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0075552/img",
+    "banner": "https://image.tmdb.org/t/p/w500/toM6j9P3ghxzndaCSxnZXdPk4PG.jpg",
     "episodes": 13
   },
   {
@@ -5274,7 +5274,7 @@
     "category": "western",
     "tmdbId": 13649,
     "poster": "https://image.tmdb.org/t/p/w500/5EUMVTJ9MjnXATYXIyojuw8VNtt.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0051309/img",
+    "banner": "https://image.tmdb.org/t/p/w500/5EUMVTJ9MjnXATYXIyojuw8VNtt.jpg",
     "episodes": 39
   },
   {
@@ -5489,7 +5489,7 @@
     "category": "western",
     "tmdbId": 30527,
     "poster": "https://image.tmdb.org/t/p/w500/mOAsLjfda7yuouFUWf2j46KTaec.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0085025/img",
+    "banner": "https://image.tmdb.org/t/p/w500/mOAsLjfda7yuouFUWf2j46KTaec.jpg",
     "episodes": 6
   },
   {
@@ -5532,7 +5532,7 @@
     "category": "western",
     "tmdbId": 14707,
     "poster": "https://image.tmdb.org/t/p/w500/9tDIAr5pNeF6YZLkHPwlYfQd89b.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0054540/img",
+    "banner": "https://image.tmdb.org/t/p/w500/9tDIAr5pNeF6YZLkHPwlYfQd89b.jpg",
     "episodes": 26
   },
   {
@@ -5553,7 +5553,7 @@
     "category": "western",
     "tmdbId": 17449,
     "poster": "https://image.tmdb.org/t/p/w500/eCCLvnMuDbXCaDkLkGGx9H5SZcA.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0060021/img",
+    "banner": "https://image.tmdb.org/t/p/w500/eCCLvnMuDbXCaDkLkGGx9H5SZcA.jpg",
     "episodes": 18
   },
   {
@@ -5616,7 +5616,7 @@
     "category": "western",
     "tmdbId": 17645,
     "poster": "https://image.tmdb.org/t/p/w500/kyv6FXHU9jxKn6zns114sW23ciZ.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0048879/img",
+    "banner": "https://image.tmdb.org/t/p/w500/kyv6FXHU9jxKn6zns114sW23ciZ.jpg",
     "episodes": 39
   },
   {
@@ -5806,8 +5806,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 26643,
-    "poster": "https://live.metahub.space/poster/small/tt0078684/img",
-    "banner": "https://live.metahub.space/background/medium/tt0078684/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 12
   },
   {
@@ -5910,7 +5910,7 @@
     "category": "western",
     "tmdbId": 26743,
     "poster": "https://image.tmdb.org/t/p/w500/scNEVRo0HlmSwIwwwE7WOvwU65u.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0074051/img",
+    "banner": "https://image.tmdb.org/t/p/w500/scNEVRo0HlmSwIwwwE7WOvwU65u.jpg",
     "episodes": 12
   },
   {
@@ -6041,7 +6041,7 @@
     "category": "western",
     "tmdbId": 137537,
     "poster": "https://image.tmdb.org/t/p/w500/t9X8q6FZpU9iDRQ4JVKpnBTawb.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt16986194/img",
+    "banner": "https://image.tmdb.org/t/p/w500/t9X8q6FZpU9iDRQ4JVKpnBTawb.jpg",
     "episodes": 7
   },
   {
@@ -6084,7 +6084,7 @@
     "category": "western",
     "tmdbId": 40283,
     "poster": "https://image.tmdb.org/t/p/w500/vQ9EubsZzjfHp5qhXKG4fJzkFv4.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt1865572/img",
+    "banner": "https://image.tmdb.org/t/p/w500/vQ9EubsZzjfHp5qhXKG4fJzkFv4.jpg",
     "episodes": 13
   },
   {
@@ -6126,7 +6126,7 @@
     "category": "western",
     "tmdbId": 17484,
     "poster": "https://image.tmdb.org/t/p/w500/fmmCn6NeauU3Rr0ZKuHZju6HqNL.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0174438/img",
+    "banner": "https://image.tmdb.org/t/p/w500/fmmCn6NeauU3Rr0ZKuHZju6HqNL.jpg",
     "episodes": 38
   },
   {
@@ -6252,7 +6252,7 @@
     "category": "western",
     "tmdbId": 14284,
     "poster": "https://image.tmdb.org/t/p/w500/xv5Pityan87npih4ME9TNGYc6Yg.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0051292/img",
+    "banner": "https://image.tmdb.org/t/p/w500/xv5Pityan87npih4ME9TNGYc6Yg.jpg",
     "episodes": 39
   },
   {
@@ -6317,7 +6317,7 @@
     "category": "western",
     "tmdbId": 231806,
     "poster": "https://image.tmdb.org/t/p/w500/y6O4YomhdatJrdDlHCpK3rod0Tw.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0166796/img",
+    "banner": "https://image.tmdb.org/t/p/w500/y6O4YomhdatJrdDlHCpK3rod0Tw.jpg",
     "episodes": 2
   },
   {
@@ -6339,7 +6339,7 @@
     "category": "western",
     "tmdbId": 36200,
     "poster": "https://image.tmdb.org/t/p/w500/bku6meY27C59qmqgqC7scjOWHlV.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0106081/img",
+    "banner": "https://image.tmdb.org/t/p/w500/bku6meY27C59qmqgqC7scjOWHlV.jpg",
     "episodes": 4
   },
   {
@@ -6423,7 +6423,7 @@
     "category": "western",
     "tmdbId": 40922,
     "poster": "https://image.tmdb.org/t/p/w500/tkvd6W6UI453BD8IUXPXfXGBUNK.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0169512/img",
+    "banner": "https://image.tmdb.org/t/p/w500/tkvd6W6UI453BD8IUXPXfXGBUNK.jpg",
     "episodes": 14
   },
   {
@@ -6487,7 +6487,7 @@
     "category": "western",
     "tmdbId": 218020,
     "poster": "https://image.tmdb.org/t/p/w500/vCu7P9BcxoLDRK3Aknf7S0wqm46.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0327276/img",
+    "banner": "https://image.tmdb.org/t/p/w500/vCu7P9BcxoLDRK3Aknf7S0wqm46.jpg",
     "episodes": 17
   },
   {
@@ -6507,7 +6507,7 @@
     "category": "western",
     "tmdbId": 14079,
     "poster": "https://image.tmdb.org/t/p/w500/5l3gO7ly7KXzJbc1HIfe5oNdpou.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0057743/img",
+    "banner": "https://image.tmdb.org/t/p/w500/5l3gO7ly7KXzJbc1HIfe5oNdpou.jpg",
     "episodes": 13
   },
   {
@@ -6634,7 +6634,7 @@
     "category": "western",
     "tmdbId": 7801,
     "poster": "https://image.tmdb.org/t/p/w500/8HiWG45qtRbZK9Js3qkf12hIpVk.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0128014/img",
+    "banner": "https://image.tmdb.org/t/p/w500/8HiWG45qtRbZK9Js3qkf12hIpVk.jpg",
     "episodes": 3
   },
   {
@@ -6676,7 +6676,7 @@
     "category": "western",
     "tmdbId": 127855,
     "poster": "https://image.tmdb.org/t/p/w500/r4OaQqzGP9e0TvuGZeRGXq1yRxm.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt8064672/img",
+    "banner": "https://image.tmdb.org/t/p/w500/r4OaQqzGP9e0TvuGZeRGXq1yRxm.jpg",
     "episodes": 6
   },
   {
@@ -6718,7 +6718,7 @@
     "category": "western",
     "tmdbId": 43749,
     "poster": "https://image.tmdb.org/t/p/w500/hmpiO9ee7QZeC8MuVthPF59WW4d.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt28441077/img",
+    "banner": "https://image.tmdb.org/t/p/w500/hmpiO9ee7QZeC8MuVthPF59WW4d.jpg",
     "episodes": 5
   },
   {
@@ -6820,8 +6820,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 13232,
-    "poster": "https://live.metahub.space/poster/small/tt0047781/img",
-    "banner": "https://live.metahub.space/background/medium/tt0047781/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 0
   },
   {
@@ -6841,8 +6841,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 5980,
-    "poster": "https://live.metahub.space/poster/small/tt0055700/img",
-    "banner": "https://live.metahub.space/background/medium/tt0055700/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 12
   },
   {
@@ -6885,8 +6885,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 22943,
-    "poster": "https://live.metahub.space/poster/small/tt0103377/img",
-    "banner": "https://live.metahub.space/background/medium/tt0103377/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 1
   },
   {
@@ -6905,8 +6905,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 63636,
-    "poster": "https://live.metahub.space/poster/small/tt0068113/img",
-    "banner": "https://live.metahub.space/background/medium/tt0068113/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 13
   },
   {
@@ -6970,7 +6970,7 @@
     "category": "western",
     "tmdbId": 34220,
     "poster": "https://image.tmdb.org/t/p/w500/2gocl0xH6x3nv727gHKwyS23B7L.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0871134/img",
+    "banner": "https://image.tmdb.org/t/p/w500/2gocl0xH6x3nv727gHKwyS23B7L.jpg",
     "episodes": 2
   },
   {
@@ -7030,8 +7030,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 6851,
-    "poster": "https://live.metahub.space/poster/small/tt0146392/img",
-    "banner": "https://live.metahub.space/background/medium/tt0146392/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 6
   },
   {
@@ -7050,8 +7050,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 14628,
-    "poster": "https://live.metahub.space/poster/small/tt0051274/img",
-    "banner": "https://live.metahub.space/background/medium/tt0051274/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 32
   },
   {
@@ -7093,8 +7093,8 @@
     "category": "western",
     "tmdbId": 251869,
     "episodes": 1,
-    "poster": "https://live.metahub.space/poster/small/tt0083679/img",
-    "banner": "https://live.metahub.space/background/medium/tt0083679/img"
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg"
   },
   {
     "slug": "the-revenge",
@@ -7156,7 +7156,7 @@
     "category": "western",
     "tmdbId": 17620,
     "poster": "https://image.tmdb.org/t/p/w500/ky5LMCovweKC1icnbB9k9SHphaH.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0042108/img",
+    "banner": "https://image.tmdb.org/t/p/w500/ky5LMCovweKC1icnbB9k9SHphaH.jpg",
     "episodes": 2
   },
   {
@@ -7261,8 +7261,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 327207,
-    "poster": "https://images.metahub.space/poster/small/tt2080591/img",
-    "banner": "https://images.metahub.space/background/medium/tt2080591/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 1
   },
   {
@@ -7301,8 +7301,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 17571,
-    "poster": "https://live.metahub.space/poster/small/tt0042125/img",
-    "banner": "https://live.metahub.space/background/medium/tt0042125/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 1
   },
   {
@@ -7411,7 +7411,7 @@
     "category": "western",
     "tmdbId": 25957,
     "poster": "https://m.media-amazon.com/images/M/MV5BY2JjMmM4OGEtMmJhYi00OWJmLTgwNTMtMTQwNDdlMTY5NjhjXkEyXkFqcGc@._V1_500.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt10832154/img",
+    "banner": "https://m.media-amazon.com/images/M/MV5BY2JjMmM4OGEtMmJhYi00OWJmLTgwNTMtMTQwNDdlMTY5NjhjXkEyXkFqcGc@._V1_500.jpg",
     "episodes": 10
   },
   {
@@ -7432,7 +7432,7 @@
     "category": "western",
     "tmdbId": 128871,
     "poster": "https://image.tmdb.org/t/p/w500/4Irqi3r8emf2ECYKsCdwABtcuDw.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt15234498/img",
+    "banner": "https://image.tmdb.org/t/p/w500/4Irqi3r8emf2ECYKsCdwABtcuDw.jpg",
     "episodes": 14
   },
   {
@@ -7512,7 +7512,7 @@
     "category": "western",
     "tmdbId": 45024,
     "poster": "https://image.tmdb.org/t/p/w500/eTEgiDora4aKTqVjAhvqGw0lytI.jpg",
-    "banner": "https://live.metahub.space/background/medium/tt0045405/img",
+    "banner": "https://image.tmdb.org/t/p/w500/eTEgiDora4aKTqVjAhvqGw0lytI.jpg",
     "episodes": 1
   },
   {
@@ -7617,8 +7617,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 324904,
-    "poster": "https://images.metahub.space/poster/small/tt31843261/img",
-    "banner": "https://images.metahub.space/background/medium/tt31843261/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 6
   },
   {
@@ -7637,8 +7637,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 5323,
-    "poster": "https://live.metahub.space/poster/small/tt0040022/img",
-    "banner": "https://live.metahub.space/background/medium/tt0040022/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 0
   },
   {
@@ -7700,7 +7700,7 @@
     "category": "western",
     "tmdbId": 295518,
     "poster": "https://image.tmdb.org/t/p/w500/6Hhxc4nNbQsQwihpIkL425BhQUR.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt10937638/img",
+    "banner": "https://image.tmdb.org/t/p/w500/6Hhxc4nNbQsQwihpIkL425BhQUR.jpg",
     "episodes": 1
   },
   {
@@ -7719,8 +7719,8 @@
     "trailerYouTubeId": null,
     "category": "western",
     "tmdbId": 32823,
-    "poster": "https://images.metahub.space/poster/small/tt38634208/img",
-    "banner": "https://images.metahub.space/background/medium/tt38634208/img",
+    "poster": "/posters/vxnta-fallback.svg",
+    "banner": "/posters/vxnta-fallback.svg",
     "episodes": 0
   },
   {
@@ -7743,7 +7743,7 @@
     "category": "western",
     "tmdbId": 27125,
     "poster": "https://m.media-amazon.com/images/M/MV5BOTY2YzA2NDItNzI3ZS00MjdjLTg4YTEtZTk1MTJlMGY5MWMwXkEyXkFqcGc@._V1_500.jpg",
-    "banner": "https://images.metahub.space/background/medium/tt0101181/img",
+    "banner": "https://m.media-amazon.com/images/M/MV5BOTY2YzA2NDItNzI3ZS00MjdjLTg4YTEtZTk1MTJlMGY5MWMwXkEyXkFqcGc@._V1_500.jpg",
     "episodes": 0
   },
   {

@@ -6,6 +6,11 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import ts from 'typescript';
+import { CATALOG_ART_FILES, replaceDeadArt } from '../scripts/replace-broken-art.mjs';
+
+// Intentional fix: image URLs that now return 404 were replaced in the catalog
+// data. Apply the same replacement to production data before comparing.
+const deadArt = JSON.parse(fs.readFileSync('data/dead-catalog-art.json', 'utf8'));
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const production = 'c120658b904a2942134f31323a54f78d414659b5';
@@ -21,7 +26,12 @@ function loadModule(file, original = false, cache = new Map()) {
           maxBuffer: 5000000,
         })
       : fs.readFileSync(path.join(root, name), 'utf8');
-  if (file.endsWith('.json')) return JSON.parse(read(file));
+  if (file.endsWith('.json')) {
+    const data = JSON.parse(read(file));
+    const relative = path.relative(root, path.resolve(root, file)).replaceAll('\\', '/');
+    if (original && CATALOG_ART_FILES.includes(relative)) replaceDeadArt(data, deadArt);
+    return data;
+  }
   const exports = {};
   cache.set(file, exports);
   const source = ts.transpileModule(read(file), {

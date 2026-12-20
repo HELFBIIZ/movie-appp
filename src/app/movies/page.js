@@ -12,6 +12,8 @@ import MovieRequestPanel from '@/components/MovieRequestPanel';
 import { uniqueFilms } from '@/lib/catalog/identity';
 import { genreLabel, genreList } from '@/lib/i18n/mn';
 import { bestMatches, createTitleScorer } from '@/lib/search/fuzzy';
+import SubtitleBadge from '@/components/catalog/SubtitleBadge';
+import { mongolianSubtitleStatus } from '@/lib/catalog/subtitles';
 
 const PAGE_SIZE = 48;
 
@@ -29,6 +31,7 @@ function MoviesContent() {
   const [query, setQuery] = useState('');
   const [isLoaded, setIsLoaded] = useState(false);
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [mongolianOnly, setMongolianOnly] = useState(false);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- Preserve production mount/source-reset timing; covered by browser regression.
@@ -59,7 +62,9 @@ function MoviesContent() {
         movie.genres.map((g) => g.toLowerCase()).includes(normalized)
       );
     };
-    const catalog = uniqueFilms(movies);
+    const catalog = uniqueFilms(movies).filter(
+      (movie) => !mongolianOnly || mongolianSubtitleStatus(movie.slug) !== 'none',
+    );
     if (!term) return catalog.filter(inCategory);
     // Genre and exact-year hits count as exact; title hits keep their own strength.
     return bestMatches(catalog.filter(inCategory), (movie) =>
@@ -70,7 +75,7 @@ function MoviesContent() {
         ? 3
         : score(movie.title),
     );
-  }, [category, query]);
+  }, [category, query, mongolianOnly]);
 
   const heading = !category
     ? 'Бүх кино'
@@ -128,6 +133,18 @@ function MoviesContent() {
               placeholder="Кино, төрөл, он… (латин, кирилл аль алинаар)"
               className="min-w-0 flex-1 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 outline-none focus:border-[#c9a227] dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
+            <label className="flex shrink-0 cursor-pointer items-center gap-2 rounded-xl border border-slate-300 px-4 py-3 text-sm dark:border-slate-700">
+              <input
+                type="checkbox"
+                checked={mongolianOnly}
+                onChange={(event) => {
+                  setMongolianOnly(event.target.checked);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                className="h-4 w-4 accent-[#c9a227]"
+              />
+              Монгол хадмалтай
+            </label>
             {query && (
               <button
                 type="button"
@@ -159,6 +176,7 @@ function MoviesContent() {
                   }}
                 >
                   <div className="image-zoom relative aspect-[2/3] w-full">
+                    <SubtitleBadge slug={movie.slug} />
                     <PosterImage
                       src={movie.poster}
                       alt={`${movie.title} постер`}

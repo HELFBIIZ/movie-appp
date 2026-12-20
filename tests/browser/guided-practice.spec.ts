@@ -161,12 +161,12 @@ test('subtitle translation polls the existing job after navigation and applies i
     }),
   );
   await page.goto('/watch/inception', { waitUntil: 'domcontentloaded' });
-  await page.getByText('Subtitles', { exact: true }).click();
+  await page.getByText('Хадмал', { exact: true }).click();
   await page.getByRole('button', { name: 'Монгол хадмал авах 🇲🇳', exact: true }).click();
   await expect(page.getByText('Монгол хадмал бэлтгэж байна.', { exact: false })).toBeVisible();
   await page.reload({ waitUntil: 'domcontentloaded' });
   complete = true;
-  await page.getByText('Subtitles', { exact: true }).click();
+  await page.getByText('Хадмал', { exact: true }).click();
   await page.getByRole('button', { name: 'Монгол хадмал авах 🇲🇳', exact: true }).click();
   await expect(page.getByTitle('Inception player')).toHaveAttribute(
     'src',

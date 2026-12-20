@@ -1,6 +1,8 @@
 import { movies } from '@/lib/movies';
+import { uniqueFilms } from '@/lib/catalog/identity';
+import { SITE_URL } from '@/lib/site';
 
-const base = 'https://vxnta.app';
+const base = SITE_URL;
 
 const staticRoutes = [
   '',
@@ -18,11 +20,13 @@ const staticRoutes = [
 ];
 
 export default function sitemap() {
-  const movieRoutes = movies.slice(0, 2000).map((m) => ({
-    url: `${base}/movie/${m.slug}`,
-    lastModified: new Date(),
-    priority: 0.6,
-  }));
+  const movieRoutes = uniqueFilms(movies)
+    .slice(0, 2000)
+    .map((m) => ({
+      url: `${base}/movie/${m.slug}`,
+      lastModified: new Date(),
+      priority: 0.6,
+    }));
 
   return [
     ...staticRoutes.map((r) => ({

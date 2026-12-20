@@ -6,6 +6,7 @@ import { useEffect, useState, useCallback } from 'react';
 import { movies as fallbackMovies } from '@/lib/movies';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import { fetchSession } from '@/lib/session-client';
 
 const WATCHLIST_KEY = 'moviez-watchlist';
 
@@ -27,8 +28,8 @@ export default function WatchlistPage() {
   }, []);
 
   useEffect(() => {
-    fetch('/api/auth/me')
-      .then((r) => r.json())
+    fetchSession()
+      .then((session) => session.data || {})
       .then((d) => {
         if (d.me) {
           setIsLoggedIn(true);
@@ -104,15 +105,15 @@ export default function WatchlistPage() {
                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               />
             </svg>
-            <h1 className="mb-3 text-3xl font-bold">Your watchlist is empty</h1>
+            <h1 className="mb-3 text-3xl font-bold">Жагсаалт хоосон байна</h1>
             <p className="mb-6 text-slate-600 dark:text-slate-300">
-              Add a few movies to keep track of what you want to watch next.
+              Дараа үзэх кинонуудаа энд нэмж хадгалаарай.
             </p>
             <Link
               href="/"
               className="relative inline-flex items-center justify-center overflow-hidden rounded-lg bg-gradient-to-r from-[#c9a227] to-[#e7c779] px-6 py-3 font-bold text-[#1a150b] transition-all duration-300 hover:brightness-110 shadow-[0_10px_28px_-10px_rgba(214,180,86,0.5)]"
             >
-              Browse movies
+              Кино үзэх
             </Link>
           </div>
         </div>
@@ -130,8 +131,8 @@ export default function WatchlistPage() {
             className={`mb-8 flex items-center justify-between gap-4 transition-all duration-700 animate-fade-in-down`}
           >
             <div>
-              <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Saved</p>
-              <h1 className="text-4xl font-black">Watchlist</h1>
+              <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Хадгалсан</p>
+              <h1 className="text-4xl font-black">Миний жагсаалт</h1>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                 {watchlist.length} movies saved
               </p>
@@ -140,7 +141,7 @@ export default function WatchlistPage() {
               href="/"
               className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium transition-all hover:bg-slate-100 hover:shadow-md hover:-translate-y-0.5 dark:border-slate-700 dark:hover:bg-slate-800"
             >
-              Back to home
+              Нүүр хуудас
             </Link>
           </div>
 
@@ -181,7 +182,7 @@ export default function WatchlistPage() {
                 <button
                   onClick={() => removeFromWatchlist(movie.slug)}
                   className="absolute right-2 top-2 rounded-full bg-black/50 p-1.5 text-white opacity-0 backdrop-blur-sm transition-all duration-300 hover:bg-red-500 group-hover:opacity-100"
-                  aria-label={`Remove ${movie.title} from watchlist`}
+                  aria-label={`${movie.title} — жагсаалтаас хасах`}
                 >
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path

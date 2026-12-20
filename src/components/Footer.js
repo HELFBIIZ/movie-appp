@@ -9,7 +9,7 @@ export default function Footer() {
             VXNTA
           </h3>
           <p className="text-sm text-gray-600 dark:text-gray-400">
-            © 2025 VXNTA. All Rights Reserved.
+            © 2026 VXNTA. Бүх эрх хуулиар хамгаалагдсан.
           </p>
           <p className="mt-1 max-w-sm text-xs text-gray-500 dark:text-gray-500">
             VXNTA is a movie discovery and trailer platform. We do not host or stream any films —
@@ -18,8 +18,8 @@ export default function Footer() {
         </div>
 
         <div className="text-center text-sm md:text-left">
-          <p className="font-medium">Contact Information</p>
-          <p className="text-gray-600 dark:text-gray-400">Email: hello@vxnta.app</p>
+          <p className="font-medium">Холбоо барих</p>
+          <p className="text-gray-600 dark:text-gray-400">Имэйл: hello@vxnta.app</p>
           <p className="text-gray-600 dark:text-gray-400">
             Phone:{' '}
             <a href="tel:+97699606540" className="hover:text-[#c9a227] dark:hover:text-amber-200">
@@ -31,7 +31,7 @@ export default function Footer() {
             </a>
           </p>
           <p className="text-gray-600 dark:text-gray-400">
-            Watch movies legally: support your local cinema
+            Кино хууль ёсоор үзэж, кино театраа дэмжээрэй
           </p>
         </div>
 

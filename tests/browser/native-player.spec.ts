@@ -136,7 +136,7 @@ test('native captions stay in the video in fullscreen and learning follows its r
     path: '.refactor-evidence/preview/caption-timing-shared.png',
     fullPage: true,
   });
-  await page.getByText('Subtitles', { exact: true }).click();
+  await page.getByText('Хадмал', { exact: true }).click();
   await page.getByRole('button', { name: 'Хадмал унтраах', exact: true }).click();
   await expect(video.locator('track')).toHaveCount(0);
   expect(loads).toBe(1);

@@ -9,6 +9,7 @@ import { sessionIndicatorSchema } from '@/lib/contracts';
 import DesktopNavigation from './header/DesktopNavigation';
 import MobileNavigation from './header/MobileNavigation';
 import AccountControls from './header/AccountControls';
+import { fetchSession } from '@/lib/session-client';
 
 export default function Header() {
   const { isDark, toggleTheme } = useTheme();
@@ -19,8 +20,8 @@ export default function Header() {
   const closeMenu = useCallback(() => setMobileOpen(false), []);
 
   useEffect(() => {
-    fetch('/api/auth/me')
-      .then((r) => r.json())
+    fetchSession()
+      .then((session) => session.data)
       .then((value: unknown) => {
         const d = sessionIndicatorSchema.parse(value);
         if (d.me) {

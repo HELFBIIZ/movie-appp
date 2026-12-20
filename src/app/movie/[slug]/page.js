@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { useParams, notFound, permanentRedirect } from 'next/navigation';
 import { canonicalSlug, uniqueFilms } from '@/lib/catalog/identity';
 import { genreLabel } from '@/lib/i18n/mn';
+import { mongolianSubtitleStatus } from '@/lib/catalog/subtitles';
 import { getMovieBySlug, movies } from '@/lib/movies';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -59,6 +60,25 @@ export default function MoviePage() {
                 <span>{movie.runtime}</span>
                 <span>•</span>
                 <span>{movie.language}</span>
+                <span>•</span>
+                {(() => {
+                  const subtitles = mongolianSubtitleStatus(movie.slug);
+                  return (
+                    <span
+                      className={
+                        subtitles === 'none'
+                          ? 'text-slate-400'
+                          : 'rounded-md bg-[#c9a227]/20 px-2 py-0.5 font-semibold text-amber-200'
+                      }
+                    >
+                      {subtitles === 'full'
+                        ? 'Монгол хадмалтай'
+                        : subtitles === 'partial'
+                          ? 'Монгол хадмал (хэсэгчлэн)'
+                          : 'Монгол хадмал одоогоор алга'}
+                    </span>
+                  );
+                })()}
                 <span>•</span>
                 <span className="flex items-center gap-1 text-gold-soft">
                   <span>★</span> {movie.rating}/10

@@ -23,7 +23,7 @@ export default function EpisodeSelector({
       {isTV && totalEpisodes > 1 && (
         <div className="mt-6 flex flex-wrap items-center gap-3 animate-fade-in-up delay-100">
           <label htmlFor={`${id}-season`} className="text-sm text-slate-400">
-            Season
+            Улирал
           </label>
           <select
             id={`${id}-season`}
@@ -42,7 +42,7 @@ export default function EpisodeSelector({
           </select>
 
           <label htmlFor={`${id}-episode`} className="text-sm text-slate-400">
-            Episode
+            Анги
           </label>
           <select
             id={`${id}-episode`}

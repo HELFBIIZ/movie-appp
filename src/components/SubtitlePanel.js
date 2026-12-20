@@ -18,6 +18,23 @@ const LANGUAGES = [
   { code: 'tur', label: 'Turkish', flag: '🇹🇷' },
 ];
 
+// Display names only: LANGS labels feed the player's caption language.
+const MN_LANG_NAME = {
+  Mongolian: 'Монгол',
+  English: 'Англи',
+  Korean: 'Солонгос',
+  Japanese: 'Япон',
+  Chinese: 'Хятад',
+  Russian: 'Орос',
+  Spanish: 'Испани',
+  French: 'Франц',
+  German: 'Герман',
+  Arabic: 'Араб',
+  Hindi: 'Хинди',
+  Turkish: 'Турк',
+};
+const mnLangName = (label) => MN_LANG_NAME[label] ?? label;
+
 const OS_TO_LABEL = {
   mn: 'Mongolian',
   en: 'English',
@@ -391,20 +408,20 @@ export default function SubtitlePanel({
         className="flex w-full items-center gap-3 rounded-xl border border-slate-800 bg-slate-900 px-5 py-3 text-left transition-all hover:bg-slate-800/80"
       >
         <Subtitles className="h-5 w-5 text-[#c9a227]" />
-        <span className="font-semibold">Subtitles</span>
+        <span className="font-semibold">Хадмал</span>
         {hasSubtitles && (
           <span className="ml-2 flex items-center gap-1 text-xs text-green-400">
-            <Check className="h-3 w-3" /> {displayFlag} {displayLabel}
+            <Check className="h-3 w-3" /> {displayFlag} {mnLangName(displayLabel)}
           </span>
         )}
         <span className="ml-auto text-sm text-slate-400">
           {hasSubtitles && subtitlesEnabled
             ? translateWarning
               ? 'Дутуу'
-              : 'Active'
+              : 'Идэвхтэй'
             : hasSubtitles
-              ? 'Paused'
-              : 'No subtitles'}
+              ? 'Түр зогссон'
+              : 'Хадмалгүй'}
         </span>
         <svg
           className={`h-4 w-4 text-slate-400 transition-transform ${subtitleOpen ? 'rotate-180' : ''}`}
@@ -428,10 +445,10 @@ export default function SubtitlePanel({
                   className="flex items-center gap-2 rounded-lg bg-green-600 px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-green-500"
                 >
                   <Zap className="h-4 w-4" />
-                  Load Mongolian Subtitles 🇲🇳
+                  Монгол хадмал ачаалах 🇲🇳
                 </button>
                 <p className="max-w-[280px] text-xs text-slate-400">
-                  Mongolian subtitles are pre-loaded for this title — instant, no waiting.
+                  Энэ киноны монгол хадмал бэлэн байна — шууд ачаална.
                 </p>
               </div>
             </div>
@@ -439,7 +456,7 @@ export default function SubtitlePanel({
 
           {/* Language selector */}
           <div>
-            <p className="mb-2 text-sm font-medium text-slate-300">Select subtitle language</p>
+            <p className="mb-2 text-sm font-medium text-slate-300">Хадмалын хэл сонгох</p>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-6">
               {LANGUAGES.map((lang) => (
                 <button
@@ -452,7 +469,7 @@ export default function SubtitlePanel({
                   }`}
                 >
                   <span>{lang.flag}</span>
-                  <span className="truncate">{lang.label}</span>
+                  <span className="truncate">{mnLangName(lang.label)}</span>
                 </button>
               ))}
             </div>
@@ -470,7 +487,7 @@ export default function SubtitlePanel({
               ) : (
                 <Search className="h-4 w-4" />
               )}
-              {searching ? 'Searching...' : `Find ${activeLang?.label} Subtitles`}
+              {searching ? 'Хайж байна…' : `${mnLangName(activeLang?.label)} хадмал хайх`}
             </button>
             {hasSubtitles && (
               <button
@@ -478,7 +495,7 @@ export default function SubtitlePanel({
                 className="flex items-center gap-2 rounded-lg bg-slate-800 px-4 py-2.5 text-sm text-slate-300 transition-colors hover:bg-slate-700 hover:text-white"
               >
                 <X className="h-4 w-4" />
-                Clear
+                Цэвэрлэх
               </button>
             )}
           </div>
@@ -539,7 +556,8 @@ export default function SubtitlePanel({
                     subtitlesEnabled ? 'bg-green-400' : 'bg-yellow-400'
                   }`}
                 />
-                {displayFlag} {displayLabel} subtitles: {subtitlesEnabled ? 'Active' : 'Paused'}
+                {displayFlag} {mnLangName(displayLabel)} хадмал:{' '}
+                {subtitlesEnabled ? 'идэвхтэй' : 'түр зогссон'}
               </span>
 
               <button
@@ -583,7 +601,7 @@ export default function SubtitlePanel({
                         {sub.language} · ⭐ {sub.rating ?? '—'} · ⬇ {sub.downloadCount ?? 0}
                       </p>
                     </div>
-                    <span className="shrink-0 text-xs text-[#c9a227]">Load</span>
+                    <span className="shrink-0 text-xs text-[#c9a227]">Ачаалах</span>
                   </button>
                 ))}
               </div>

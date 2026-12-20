@@ -195,7 +195,7 @@ function WatchMovie({ slug }: { slug: string }) {
 
         <div className="mb-6 flex items-center justify-between gap-4 animate-fade-in-down">
           <div>
-            <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Now Watching</p>
+            <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Одоо үзэж байна</p>
             <h1 className="text-3xl font-bold md:text-4xl gradient-text">{movie.title}</h1>
           </div>
           <div className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-sm text-slate-200 animate-fade-in delay-100">
