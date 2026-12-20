@@ -8,8 +8,7 @@ import { genreList } from '@/lib/i18n/mn';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { fetchSession } from '@/lib/session-client';
-
-const WATCHLIST_KEY = 'moviez-watchlist';
+import { readLocalWatchlist, setAccountWatchlist, writeLocalWatchlist } from '@/lib/watchlist';
 
 export default function WatchlistPage() {
   const [watchlist, setWatchlist] = useState([]);
@@ -21,23 +20,23 @@ export default function WatchlistPage() {
     try {
       const res = await fetch('/api/favorites');
       const data = await res.json();
-      if (data.favorites?.length) {
-        const slugs = data.favorites.map((f) => f.movieId);
-        setWatchlist(await fetchCards(slugs));
-      }
+      const slugs = (data.favorites || []).map((f) => f.movieId);
+      setWatchlist(slugs.length ? await fetchCards(slugs) : []);
     } catch {}
   }, []);
 
   const loadLocal = useCallback(async () => {
     try {
-      const saved = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
-      setWatchlist(await fetchCards(Array.isArray(saved) ? saved : []));
+      setWatchlist(await fetchCards(readLocalWatchlist()));
     } catch {
       setWatchlist([]);
     }
   }, []);
 
   useEffect(() => {
+    // After sign-in the guest list moves into the account; reload it then.
+    const reload = () => void loadServerFavorites();
+    window.addEventListener('vxnta:watchlist-change', reload);
     fetchSession()
       .then((session) => session.data || {})
       .then((d) => {
@@ -50,19 +49,18 @@ export default function WatchlistPage() {
       })
       .then(() => setIsLoaded(true))
       .catch(() => loadLocal().finally(() => setIsLoaded(true)));
+    return () => window.removeEventListener('vxnta:watchlist-change', reload);
   }, [loadServerFavorites, loadLocal]);
 
   const removeFromWatchlist = async (slug) => {
     setRemovingSlug(slug);
     if (isLoggedIn) {
-      await fetch('/api/favorites', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ slug }),
-      });
+      if ((await setAccountWatchlist(slug, false)) === null) {
+        setRemovingSlug(null);
+        return;
+      }
     } else {
-      const saved = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
-      localStorage.setItem(WATCHLIST_KEY, JSON.stringify(saved.filter((s) => s !== slug)));
+      writeLocalWatchlist(readLocalWatchlist().filter((s) => s !== slug));
     }
     setWatchlist((prev) => prev.filter((m) => m.slug !== slug));
     setTimeout(() => setRemovingSlug(null), 300);
