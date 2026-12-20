@@ -44,6 +44,19 @@ export function addRecentWatch(list: RecentWatch[], entry: RecentWatch): RecentW
   return [entry, ...list.filter((item) => item.slug !== entry.slug)].slice(0, RECENT_WATCH_LIMIT);
 }
 
+/**
+ * Combine this device's list with the account's (another device): one entry
+ * per title, the most recently watched wins, newest first.
+ */
+export function mergeRecentWatches(local: RecentWatch[], remote: unknown[]): RecentWatch[] {
+  const bySlug = new Map<string, RecentWatch>();
+  for (const entry of [...local, ...remote.filter(validEntry)]) {
+    const known = bySlug.get(entry.slug);
+    if (!known || entry.at > known.at) bySlug.set(entry.slug, entry);
+  }
+  return [...bySlug.values()].sort((a, b) => b.at - a.at).slice(0, RECENT_WATCH_LIMIT);
+}
+
 export function readRecentWatches(): RecentWatch[] {
   try {
     return parseRecentWatches(localStorage.getItem(RECENT_WATCH_KEY));
@@ -79,6 +92,19 @@ export function forgetWatch(slug: string) {
   } catch {
     /* ignore */
   }
+  // Also forget it on the account (signed-out visitors are skipped), or the
+  // next sync would bring it back from another device's history.
+  void import('../session-client')
+    .then(({ fetchSession }) => fetchSession())
+    .then((session) => {
+      if (!session.ok) return;
+      return fetch('/api/watch/recent', {
+        method: 'DELETE',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ slug }),
+      });
+    })
+    .catch(() => {});
 }
 
 export function watchHref(entry: Pick<RecentWatch, 'slug' | 'season' | 'episode'>) {

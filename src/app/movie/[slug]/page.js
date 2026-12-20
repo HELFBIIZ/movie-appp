@@ -1,11 +1,11 @@
-'use client';
-
 import Link from 'next/link';
 import Image from 'next/image';
-import { useParams, notFound, permanentRedirect } from 'next/navigation';
-import { canonicalSlug, uniqueFilms } from '@/lib/catalog/identity';
-import { genreLabel } from '@/lib/i18n/mn';
-import { mongolianSubtitleStatus } from '@/lib/catalog/subtitles';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { canonicalSlug } from '@/lib/catalog/identity';
+import { isSeries, relatedTitles } from '@/lib/catalog/related';
+import { SUBTITLE_STATUS_TEXT, subtitleAudit, subtitleStatus } from '@/lib/catalog/subtitle-review';
+import { getSubtitleReview } from '@/db/index.mjs';
+import { genreLabel, languageLabel } from '@/lib/i18n/mn';
 import { getMovieBySlug, movies } from '@/lib/movies';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -14,14 +14,29 @@ import UserReviews from '@/components/UserReviews';
 import WhereToWatch from '@/components/WhereToWatch';
 import { BookOpen } from 'lucide-react';
 
-export default function MoviePage() {
-  const { slug } = useParams();
+export default async function MoviePage({ params }) {
+  const { slug } = await params;
   if (canonicalSlug(slug) !== slug) permanentRedirect(`/movie/${canonicalSlug(slug)}`);
   const movie = getMovieBySlug(slug);
 
   if (!movie) {
     notFound();
   }
+  // An admin decision (if any) overrides the audit status; the page still
+  // renders if the database is unreachable.
+  const review = await getSubtitleReview(movie.slug).catch(() => null);
+  const audit = subtitleAudit(movie.slug);
+  const status = subtitleStatus(movie.slug, review);
+  const statusText = SUBTITLE_STATUS_TEXT[status];
+  const series = isSeries(movie);
+  const released = movie.releaseDate
+    ? new Date(`${movie.releaseDate}T00:00:00Z`).toLocaleDateString('mn-MN', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+        timeZone: 'UTC',
+      })
+    : null;
 
   return (
     <main className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-white page-enter">
@@ -59,26 +74,18 @@ export default function MoviePage() {
                 <span>•</span>
                 <span>{movie.runtime}</span>
                 <span>•</span>
-                <span>{movie.language}</span>
+                <span>{languageLabel(movie.language)}</span>
                 <span>•</span>
-                {(() => {
-                  const subtitles = mongolianSubtitleStatus(movie.slug);
-                  return (
-                    <span
-                      className={
-                        subtitles === 'none'
-                          ? 'text-slate-400'
-                          : 'rounded-md bg-[#c9a227]/20 px-2 py-0.5 font-semibold text-amber-200'
-                      }
-                    >
-                      {subtitles === 'full'
-                        ? 'Монгол хадмалтай'
-                        : subtitles === 'partial'
-                          ? 'Монгол хадмал (хэсэгчлэн)'
-                          : 'Монгол хадмал одоогоор алга'}
-                    </span>
-                  );
-                })()}
+                <span
+                  title={statusText.detail}
+                  className={
+                    status === 'MISSING_MONGOLIAN'
+                      ? 'text-slate-400'
+                      : 'rounded-md bg-[#c9a227]/20 px-2 py-0.5 font-semibold text-amber-200'
+                  }
+                >
+                  {statusText.label}
+                </span>
                 <span>•</span>
                 <span className="flex items-center gap-1 text-gold-soft">
                   <span>★</span> {movie.rating}/10
@@ -166,16 +173,12 @@ export default function MoviePage() {
 
             {/* Recommendations */}
             <div className="animate-fade-in-up delay-300">
-              <h2 className="mb-4 text-2xl font-bold">Танд таалагдаж магадгүй</h2>
+              <h2 className="mb-4 text-2xl font-bold">
+                {series ? 'Төстэй цувралууд' : 'Төстэй кинонууд'}
+              </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-4">
                 {(() => {
-                  const recommended = uniqueFilms(movies)
-                    .filter(
-                      (m) =>
-                        m.slug !== movie.slug && m.genres.some((g) => movie.genres.includes(g)),
-                    )
-                    .sort((a, b) => b.rating - a.rating)
-                    .slice(0, 6);
+                  const recommended = relatedTitles(movie, movies, 6);
                   return recommended.map((m) => (
                     <Link key={m.slug} href={`/movie/${m.slug}`} className="group">
                       <div className="image-zoom relative aspect-[2/3] overflow-hidden rounded-xl">
@@ -213,7 +216,21 @@ export default function MoviePage() {
                 {movie.cast?.length > 0 && (
                   <li className="flex justify-between">
                     <span className="font-semibold text-slate-900 dark:text-white">Жүжигчид:</span>
-                    <span className="text-right max-w-[180px]">{movie.cast.join(', ')}</span>
+                    <span className="max-w-[200px] text-right">
+                      {movie.cast.slice(0, 8).join(', ')}
+                    </span>
+                  </li>
+                )}
+                {released && (
+                  <li className="flex justify-between gap-4">
+                    <span className="font-semibold text-slate-900 dark:text-white">Нээлт:</span>
+                    <span className="text-right">{released}</span>
+                  </li>
+                )}
+                {series && (movie.seasons ?? 0) > 0 && (
+                  <li className="flex justify-between">
+                    <span className="font-semibold text-slate-900 dark:text-white">Улирал:</span>
+                    <span>{movie.seasons}</span>
                   </li>
                 )}
                 {typeof movie.episodes === 'number' && (
@@ -237,9 +254,29 @@ export default function MoviePage() {
                 </li>
                 <li className="flex justify-between">
                   <span className="font-semibold text-slate-900 dark:text-white">Хэл:</span>
-                  <span>{movie.language}</span>
+                  <span>{languageLabel(movie.language)}</span>
                 </li>
               </ul>
+            </div>
+
+            <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+              <h3 className="mb-3 text-xl font-bold">Хадмал</h3>
+              <p className="font-semibold">{statusText.label}</p>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{statusText.detail}</p>
+              {audit && (
+                <ul className="mt-3 space-y-1 text-sm text-slate-600 dark:text-slate-300">
+                  <li>
+                    Хамрах хүрээ: {audit.coverage === 'full' ? 'бүтэн' : 'зарим мөр орчуулагдаагүй'}
+                  </li>
+                  <li>
+                    Эх сурвалж: {audit.origin === 'human' ? 'хүний орчуулга' : 'машин орчуулга'}
+                  </li>
+                  <li>Мөрийн тоо: {audit.cues}</li>
+                </ul>
+              )}
+              <p className="mt-3 text-xs text-slate-500">
+                Хадмалын цаг тоглуулагчаас хамаарч зөрж болно — үзэх хуудсан дээр тохируулна уу.
+              </p>
             </div>
 
             {movie.tmdbId && <WhereToWatch tmdbId={movie.tmdbId} />}

@@ -2,16 +2,12 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { movies } from '@/lib/movies';
 import type { Movie } from '@/types/movie';
-import { uniqueFilms } from '@/lib/catalog/identity';
 import { genreList } from '@/lib/i18n/mn';
 
-const FEATURED_SLUGS = ['spider-man-brand-new-day', 'the-odyssey', 'avengers-doomsday'];
-const SERIES_CATEGORIES = new Set(['kdrama', 'western', 'tv', 'series']);
 const HERO_FALLBACK = '/hero-banner.jpg';
 
 function resizeImage(url: string | null | undefined): string {
@@ -19,38 +15,12 @@ function resizeImage(url: string | null | undefined): string {
   return url.replace(/\/p\/w\d+/, '/p/w1280');
 }
 
-function movieRating(movie: Movie): number {
-  return Number.isFinite(movie.rating) ? Number(movie.rating) : 0;
-}
-
-export default function Hero() {
+export default function Hero({ featured }: { featured: Movie[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [failedBackdropSlug, setFailedBackdropSlug] = useState<string | null>(null);
   const touchStartX = useRef<number | null>(null);
-
-  const featured = useMemo(() => {
-    const bySlug = new Map(movies.map((movie) => [movie.slug, movie]));
-    const priority = FEATURED_SLUGS.flatMap((slug) => {
-      const movie = bySlug.get(slug);
-      return movie?.banner ? [movie] : [];
-    });
-    const prioritySlugs = new Set(priority.map((movie) => movie.slug));
-    const additional = movies
-      .filter(
-        (movie) =>
-          movie.banner &&
-          movie.tmdbId !== null &&
-          movie.tmdbId !== undefined &&
-          !prioritySlugs.has(movie.slug) &&
-          !SERIES_CATEGORIES.has(movie.category) &&
-          ['popular', 'top-rated', 'released', 'recently-released'].includes(movie.category),
-      )
-      .sort((a, b) => movieRating(b) - movieRating(a));
-
-    return uniqueFilms([...priority, ...additional]).slice(0, 10);
-  }, []);
 
   const item = featured[activeIndex];
 

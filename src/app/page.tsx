@@ -15,6 +15,10 @@ import {
 } from '@/lib/movies';
 import type { Movie } from '@/types/movie';
 import { uniqueFilms } from '@/lib/catalog/identity';
+import { catalogFacets, toCard } from '@/lib/catalog/query';
+import { heroFeatured } from '@/lib/catalog/featured';
+
+const facets = catalogFacets(movies);
 
 function isVerifiedSeries(movie: Movie): boolean {
   return (
@@ -52,54 +56,54 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-[#0b0906] text-[#e9e2d3]">
       <Header />
-      <Hero />
-      <SearchAndFilters movies={movies} />
+      <Hero featured={heroFeatured(movies)} />
+      <SearchAndFilters genres={facets.genres} years={facets.years} />
       <ContinueWatching />
       <MovieCarousel
         title="Эрэлттэй кинонууд"
-        movies={trendingMovies}
+        movies={trendingMovies.map(toCard)}
         categoryTag="popular"
         seeAllHref="/movies?category=popular"
       />
       <MovieCarousel
         title="Шинээр гарсан"
-        movies={newlyReleased}
+        movies={newlyReleased.map(toCard)}
         categoryTag="recently-released"
         seeAllHref="/movies?category=recently-released"
       />
       <MovieCarousel
         title="Удахгүй гарах"
-        movies={upcoming}
+        movies={upcoming.map(toCard)}
         categoryTag="upcoming"
         seeAllHref="/movies?category=upcoming"
       />
       <MovieCarousel
         title="Алдартай цувралууд"
-        movies={popularTvSeries}
+        movies={popularTvSeries.map(toCard)}
         categoryTag="tv"
         seeAllHref="/movies"
       />
       <MovieCarousel
         title="Шинэ цувралууд"
-        movies={newTvSeries}
+        movies={newTvSeries.map(toCard)}
         categoryTag="tv"
         seeAllHref="/movies"
       />
       <MovieCarousel
         title="Солонгос драм"
-        movies={kdramaSeries}
+        movies={kdramaSeries.map(toCard)}
         categoryTag="kdrama"
         seeAllHref="/movies?category=kdrama"
       />
       <MovieCarousel
         title="Барууны цувралууд"
-        movies={westernSeries}
+        movies={westernSeries.map(toCard)}
         categoryTag="western"
         seeAllHref="/movies?category=western"
       />
       <MovieCarousel
         title="Өндөр үнэлгээтэй кинонууд"
-        movies={highlyRated}
+        movies={highlyRated.map(toCard)}
         categoryTag="top-rated"
         seeAllHref="/movies?category=top-rated"
       />

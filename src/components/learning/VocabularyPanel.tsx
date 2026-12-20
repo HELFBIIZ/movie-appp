@@ -1,9 +1,33 @@
 'use client';
 import { useState } from 'react';
-import { Trash2 } from 'lucide-react';
+import { Download, Trash2, Volume2 } from 'lucide-react';
 import { isDue } from '@/lib/learning/srs';
 import type { LearningItem } from '@/lib/learning/types';
 import RecallPractice from './RecallPractice';
+import {
+  filterByMastery,
+  itemsToCsv,
+  masteryCounts,
+  masteryPercent,
+  type MasteryFilter,
+} from '@/lib/learning/vocabulary';
+import { speakEnglish } from '@/lib/learning/speech';
+
+const FILTERS: [MasteryFilter, string][] = [
+  ['all', 'Бүгд'],
+  ['due', 'Давтах'],
+  ['learning', 'Сурч буй'],
+  ['mastered', 'Цээжилсэн'],
+];
+
+function downloadCsv(items: LearningItem[]) {
+  const url = URL.createObjectURL(
+    new Blob([itemsToCsv(items)], { type: 'text/csv;charset=utf-8' }),
+  );
+  const link = Object.assign(document.createElement('a'), { href: url, download: 'vxnta-ugs.csv' });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export default function VocabularyPanel({
   items,
@@ -18,6 +42,7 @@ export default function VocabularyPanel({
 }) {
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState<LearningItem | null>(null);
+  const [filter, setFilter] = useState<MasteryFilter>('all');
   if (selected)
     return (
       <div>
@@ -37,7 +62,8 @@ export default function VocabularyPanel({
       </div>
     );
   const search = query.toLocaleLowerCase('mn-MN').trim();
-  const words = items.filter((item) =>
+  const counts = masteryCounts(items, now);
+  const words = filterByMastery(items, filter, now).filter((item) =>
     `${item.word} ${item.meaning}`.toLocaleLowerCase('mn-MN').includes(search),
   );
   if (!items.length)
@@ -48,6 +74,26 @@ export default function VocabularyPanel({
     );
   return (
     <div className="p-3">
+      <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">
+        {FILTERS.map(([value, label]) => (
+          <button
+            key={value}
+            type="button"
+            aria-pressed={filter === value}
+            onClick={() => setFilter(value)}
+            className={`rounded-full border px-3 py-1.5 ${filter === value ? 'border-amber-300 text-amber-200' : 'border-white/10 text-slate-400'}`}
+          >
+            {label} {counts[value]}
+          </button>
+        ))}
+        <button
+          type="button"
+          onClick={() => downloadCsv(items)}
+          className="ml-auto inline-flex items-center gap-1 rounded-full border border-white/10 px-3 py-1.5 text-slate-400 hover:text-amber-200"
+        >
+          <Download size={12} aria-hidden="true" /> CSV татах
+        </button>
+      </div>
       {items.length > 5 && (
         <input
           aria-label="Үг хайх"
@@ -62,8 +108,16 @@ export default function VocabularyPanel({
           <li key={item.id} className="rounded-xl bg-white/5 p-4">
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
-                <p className="break-words font-semibold text-amber-200" lang="en">
-                  {item.word}
+                <p className="flex items-center gap-2 break-words font-semibold text-amber-200">
+                  <span lang="en">{item.word}</span>
+                  <button
+                    type="button"
+                    onClick={() => speakEnglish(item.word)}
+                    aria-label={`${item.word} — дуудлага сонсох`}
+                    className="rounded p-1 text-slate-400 hover:text-amber-200"
+                  >
+                    <Volume2 size={14} aria-hidden="true" />
+                  </button>
                 </p>
                 <p className="mt-1 text-sm leading-6 text-slate-300" lang="mn">
                   {item.meaning}
@@ -77,6 +131,19 @@ export default function VocabularyPanel({
               >
                 <Trash2 size={14} />
               </button>
+            </div>
+            <div
+              className="mt-3 h-1 overflow-hidden rounded-full bg-white/10"
+              role="progressbar"
+              aria-label={`${item.word} — цээжилсэн түвшин`}
+              aria-valuenow={masteryPercent(item)}
+              aria-valuemin={0}
+              aria-valuemax={100}
+            >
+              <div
+                className="h-full bg-amber-400/70"
+                style={{ width: `${masteryPercent(item)}%` }}
+              />
             </div>
             <div className="mt-3 flex items-center justify-between gap-3 text-xs text-slate-500">
               <details>

@@ -46,6 +46,16 @@ const GENRES: Record<string, string> = {
   western: 'Вестерн',
   kids: 'Хүүхдийн',
   'tv movie': 'ТВ кино',
+  'action & adventure': 'Тулаант',
+  'sci-fi & fantasy': 'Шинжлэх ухааны уран зөгнөлт',
+  'science-fiction': 'Шинжлэх ухааны уран зөгнөлт',
+  'war & politics': 'Дайны',
+  reality: 'Реалити шоу',
+  soap: 'Олон ангит драм',
+  talk: 'Ток шоу',
+  travel: 'Аялал',
+  anime: 'Аниме',
+  bl: 'BL драм',
 };
 
 export function genreLabel(genre: string): string {
@@ -54,4 +64,29 @@ export function genreLabel(genre: string): string {
 
 export function genreList(genres: string[] | undefined, count = 3): string {
   return (genres || []).slice(0, count).map(genreLabel).join(', ');
+}
+
+const LANGUAGES: Record<string, string> = {
+  english: 'Англи хэлтэй',
+  korean: 'Солонгос',
+  spanish: 'Испани хэлтэй',
+  japanese: 'Япон',
+  italian: 'Итали',
+  chinese: 'Хятад',
+  french: 'Франц',
+  hindi: 'Энэтхэг',
+  russian: 'Орос',
+  indonesian: 'Индонез',
+  danish: 'Дани',
+  norwegian: 'Норвеги',
+  finnish: 'Финланд',
+  portuguese: 'Португал',
+  german: 'Герман',
+  turkish: 'Турк',
+  thai: 'Тайланд',
+};
+
+/** Catalog language as a Mongolian origin label ("Солонгос", "Англи хэлтэй"). */
+export function languageLabel(language: string): string {
+  return LANGUAGES[language.trim().toLowerCase()] ?? language;
 }

@@ -177,6 +177,27 @@ CREATE TABLE IF NOT EXISTS watch_history (
   UNIQUE(user_id, slug)
 );
 CREATE INDEX IF NOT EXISTS idx_watch_user ON watch_history(user_id, watched_at);
+-- Where a signed-in viewer stopped (seconds, episode), for "continue watching"
+-- across devices. Separate table so watch_history (XP/verification) is untouched.
+CREATE TABLE IF NOT EXISTS watch_positions (
+  user_id    TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  slug       TEXT NOT NULL,
+  seconds    INTEGER NOT NULL DEFAULT 0,
+  season     INTEGER,
+  episode    INTEGER,
+  updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (user_id, slug)
+);
+CREATE INDEX IF NOT EXISTS idx_watch_positions_recent ON watch_positions(user_id, updated_at);
+-- Admin decisions about a title's bundled subtitle (VERIFIED only ever comes
+-- from here). Absent row = the status computed from the subtitle audit.
+CREATE TABLE IF NOT EXISTS subtitle_reviews (
+  slug        TEXT PRIMARY KEY,
+  status      TEXT NOT NULL CHECK (status IN ('VERIFIED', 'NEEDS_REVIEW', 'DRAFT_TRANSLATION')),
+  note        TEXT,
+  reviewer_id TEXT REFERENCES users(id) ON DELETE SET NULL,
+  updated_at  TEXT NOT NULL DEFAULT (datetime('now'))
+);
 CREATE TABLE IF NOT EXISTS security_logs (
   id         TEXT PRIMARY KEY,
   user_id    TEXT REFERENCES users(id) ON DELETE SET NULL,

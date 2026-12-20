@@ -39,3 +39,27 @@ test('stored data is validated and links carry the episode', () => {
   assert.equal(formatPosition(3 * 3600 + 120), '3 ц 2 мин');
   assert.equal(formatPosition(20), '');
 });
+
+test('merging the account history keeps the newest entry per title', async () => {
+  const { mergeRecentWatches } = await import('../src/lib/watch/recent.ts');
+  const local = [
+    { slug: 'heat', seconds: 600, at: 3_000 },
+    { slug: 'rocky', seconds: 60, at: 1_000 },
+  ];
+  const remote = [
+    { slug: 'rocky', seconds: 900, at: 2_000 },
+    { slug: 'heat', seconds: 100, at: 500 },
+    { slug: 'new-one', season: 1, episode: 3, at: 2_500 },
+    { slug: '../bad', at: 9_000 },
+    'junk',
+  ];
+  const merged = mergeRecentWatches(local, remote);
+  assert.deepEqual(
+    merged.map((entry) => [entry.slug, entry.seconds ?? entry.episode]),
+    [
+      ['heat', 600],
+      ['new-one', 3],
+      ['rocky', 900],
+    ],
+  );
+});

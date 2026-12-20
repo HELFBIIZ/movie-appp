@@ -620,6 +620,54 @@ export async function upsertWatchRecord({ userId, slug, progress = 0, completed 
   );
   return { ok: true };
 }
+/** Remember where a signed-in viewer stopped; one row per user and title. */
+/** @param {{ userId: string, slug: string, seconds: number, season?: number | null, episode?: number | null }} input */
+export async function saveWatchPosition({ userId, slug, seconds, season = null, episode = null }) {
+  await qRun(
+    `INSERT INTO watch_positions (user_id, slug, seconds, season, episode, updated_at)
+     VALUES (?, ?, ?, ?, ?, datetime('now'))
+     ON CONFLICT(user_id, slug) DO UPDATE SET
+       seconds = excluded.seconds,
+       season = excluded.season,
+       episode = excluded.episode,
+       updated_at = excluded.updated_at`,
+    [userId, slug, Math.max(0, Math.floor(seconds)), season, episode],
+  );
+}
+/** Most recent positions first, for the "continue watching" row. */
+export async function listWatchPositions(userId, limit = 12) {
+  return qAll(
+    `SELECT slug, seconds, season, episode, updated_at AS updatedAt
+       FROM watch_positions WHERE user_id = ?
+      ORDER BY datetime(updated_at) DESC LIMIT ?`,
+    [userId, Math.min(50, Math.max(1, limit))],
+  );
+}
+/** Removing a title from "continue watching" on one device removes it everywhere. */
+export async function forgetWatchPosition(userId, slug) {
+  await qRun(`DELETE FROM watch_positions WHERE user_id = ? AND slug = ?`, [userId, slug]);
+}
+/** Admin subtitle review decisions, keyed by slug. */
+export async function listSubtitleReviews() {
+  return qAll(`SELECT slug, status, note, updated_at AS updatedAt FROM subtitle_reviews`);
+}
+export async function getSubtitleReview(slug) {
+  return qOne(
+    `SELECT slug, status, note, updated_at AS updatedAt FROM subtitle_reviews WHERE slug = ?`,
+    [slug],
+  );
+}
+/** @param {{ slug: string, status: string, note?: string | null, reviewerId: string }} input */
+export async function setSubtitleReview({ slug, status, note = null, reviewerId }) {
+  await qRun(
+    `INSERT INTO subtitle_reviews (slug, status, note, reviewer_id, updated_at)
+     VALUES (?, ?, ?, ?, datetime('now'))
+     ON CONFLICT(slug) DO UPDATE SET
+       status = excluded.status, note = excluded.note,
+       reviewer_id = excluded.reviewer_id, updated_at = excluded.updated_at`,
+    [slug, status, note, reviewerId],
+  );
+}
 export async function logSecurity({ userId = null, type, detail = null, ip = null }) {
   await qRun(
     `INSERT INTO security_logs (id, user_id, type, detail, ip, created_at)

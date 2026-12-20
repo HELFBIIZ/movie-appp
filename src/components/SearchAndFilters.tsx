@@ -1,60 +1,42 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import MovieCarousel from '@/components/MovieCarousel';
-import type { Movie } from '@/types/movie';
 import { genreLabel } from '@/lib/i18n/mn';
-import { bestMatches, createTitleScorer } from '@/lib/search/fuzzy';
-import { uniqueFilms } from '@/lib/catalog/identity';
+import { useCatalog } from '@/components/catalog/useCatalog';
 
 type Props = {
-  movies: Movie[];
+  genres: string[];
+  years: number[];
 };
 
-export default function SearchAndFilters({ movies }: Props) {
+// Searches on the server (/api/catalog), so the homepage does not ship the catalog.
+export default function SearchAndFilters({ genres: genreOptions, years: yearOptions }: Props) {
   const [query, setQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('All');
   const [selectedYear, setSelectedYear] = useState('All');
   const [sortBy, setSortBy] = useState('rating');
 
-  const genres = useMemo(() => {
-    const all = movies.flatMap((movie) => movie.genres || []);
-    return ['All', ...new Set(all)];
-  }, [movies]);
-
-  const years = useMemo(() => {
-    const allYears = movies.map((movie) => movie.year);
-    return ['All', ...[...new Set(allYears)].sort((a, b) => b - a)];
-  }, [movies]);
-
-  const filteredMovies = useMemo(() => {
-    const score = createTitleScorer(query);
-
-    return bestMatches(uniqueFilms(movies), (movie) => score(movie.title))
-      .filter((movie) => {
-        const genreMatch =
-          selectedGenre === 'All' ||
-          (movie.genres || []).some(
-            (genre) => genre.toLocaleLowerCase() === selectedGenre.toLocaleLowerCase(),
-          );
-        const yearMatch = selectedYear === 'All' || movie.year === Number(selectedYear);
-        return genreMatch && yearMatch;
-      })
-      .sort((a, b) => {
-        switch (sortBy) {
-          case 'rating':
-            return (Number(b.rating) || 0) - (Number(a.rating) || 0);
-          case 'year':
-            return b.year - a.year;
-          case 'title':
-            return a.title.localeCompare(b.title);
-          default:
-            return 0;
-        }
-      });
-  }, [movies, query, selectedGenre, selectedYear, sortBy]);
-
+  const genres = ['All', ...genreOptions];
+  const years = ['All', ...yearOptions];
   const hasFilters = Boolean(query.trim()) || selectedGenre !== 'All' || selectedYear !== 'All';
+  const results = useCatalog(
+    {
+      q: query.trim(),
+      genre: selectedGenre === 'All' ? '' : selectedGenre,
+      year: selectedYear === 'All' ? '' : selectedYear,
+      // A typed title is ranked by match quality; filters alone use the chosen order.
+      sort: query.trim() ? '' : sortBy,
+    },
+    { pageSize: 8, enabled: hasFilters },
+  );
+  const filteredMovies = results.items;
+  const seeAll = `/movies?${new URLSearchParams({
+    ...(query.trim() && { q: query.trim() }),
+    ...(selectedGenre !== 'All' && { genre: selectedGenre }),
+    ...(selectedYear !== 'All' && { year: selectedYear }),
+    ...(!query.trim() && { sort: sortBy }),
+  })}`;
 
   return (
     <>
@@ -139,21 +121,21 @@ export default function SearchAndFilters({ movies }: Props) {
 
           {hasFilters && (
             <p className="mt-4 text-sm text-slate-300 animate-fade-in" aria-live="polite">
-              {filteredMovies.length} кино олдлоо.
+              {results.loading ? 'Хайж байна…' : `${results.total} кино олдлоо.`}
             </p>
           )}
         </div>
       </section>
 
-      {hasFilters && filteredMovies.length > 0 && (
+      {hasFilters && !results.loading && filteredMovies.length > 0 && (
         <MovieCarousel
           title="Хайлтын үр дүн"
-          movies={filteredMovies.slice(0, 8)}
+          movies={filteredMovies}
           categoryTag="search"
-          seeAllHref="/movies"
+          seeAllHref={seeAll}
         />
       )}
-      {hasFilters && filteredMovies.length === 0 && (
+      {hasFilters && !results.loading && filteredMovies.length === 0 && (
         <section className="mx-auto max-w-6xl px-4 pb-8" role="status">
           <div className="rounded-2xl border border-dashed border-[#3b4352] bg-[#111821] p-8 text-center text-slate-300">
             Кино олдсонгүй. Өөр нэр эсвэл төрлөөр хайгаад үзээрэй.

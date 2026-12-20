@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useState, useCallback } from 'react';
-import { movies as fallbackMovies } from '@/lib/movies';
+import { fetchCards } from '@/lib/catalog/query';
+import { genreList } from '@/lib/i18n/mn';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { fetchSession } from '@/lib/session-client';
@@ -22,9 +23,18 @@ export default function WatchlistPage() {
       const data = await res.json();
       if (data.favorites?.length) {
         const slugs = data.favorites.map((f) => f.movieId);
-        setWatchlist(fallbackMovies.filter((m) => slugs.includes(m.slug) || slugs.includes(m.id)));
+        setWatchlist(await fetchCards(slugs));
       }
     } catch {}
+  }, []);
+
+  const loadLocal = useCallback(async () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
+      setWatchlist(await fetchCards(Array.isArray(saved) ? saved : []));
+    } catch {
+      setWatchlist([]);
+    }
   }, []);
 
   useEffect(() => {
@@ -33,19 +43,14 @@ export default function WatchlistPage() {
       .then((d) => {
         if (d.me) {
           setIsLoggedIn(true);
-          loadServerFavorites();
+          return loadServerFavorites();
         } else {
-          const saved = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
-          setWatchlist(fallbackMovies.filter((movie) => saved.includes(movie.slug)));
+          return loadLocal();
         }
-        setIsLoaded(true);
       })
-      .catch(() => {
-        const saved = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
-        setWatchlist(fallbackMovies.filter((movie) => saved.includes(movie.slug)));
-        setIsLoaded(true);
-      });
-  }, [loadServerFavorites]);
+      .then(() => setIsLoaded(true))
+      .catch(() => loadLocal().finally(() => setIsLoaded(true)));
+  }, [loadServerFavorites, loadLocal]);
 
   const removeFromWatchlist = async (slug) => {
     setRemovingSlug(slug);
@@ -134,7 +139,7 @@ export default function WatchlistPage() {
               <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Хадгалсан</p>
               <h1 className="text-4xl font-black">Миний жагсаалт</h1>
               <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                {watchlist.length} movies saved
+                {watchlist.length} кино хадгалсан
               </p>
             </div>
             <Link
@@ -176,7 +181,7 @@ export default function WatchlistPage() {
                     </h2>
                   </Link>
                   <p className="text-sm text-slate-500 dark:text-slate-400">
-                    {movie.year} • {movie.genres.slice(0, 2).join(', ')}
+                    {movie.year} • {genreList(movie.genres, 2)}
                   </p>
                 </div>
                 <button

@@ -9,8 +9,3 @@ export function mongolianSubtitleStatus(slug: string): MongolianSubtitleStatus {
   const value = INDEX[canonicalSlug(slug)] ?? INDEX[slug];
   return value === 'full' || value === 'partial' ? value : 'none';
 }
-
-export const SUBTITLE_BADGE: Record<Exclude<MongolianSubtitleStatus, 'none'>, string> = {
-  full: 'МН хадмал',
-  partial: 'МН хадмал (хэсэгчлэн)',
-};

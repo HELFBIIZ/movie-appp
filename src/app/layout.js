@@ -8,6 +8,7 @@ import LevelCheck from '@/components/learning/LevelCheck';
 import { ClerkAvailabilityProvider } from '@/components/ClerkAvailability';
 import EntrySplash from '@/components/EntrySplash';
 import MobileTabBar from '@/components/MobileTabBar';
+import WatchHistorySync from '@/components/watch/WatchHistorySync';
 import { SITE_URL } from '@/lib/site';
 
 const geistSans = Geist({
@@ -27,8 +28,14 @@ const clerkEnabled = Boolean(
   process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY,
 );
 
+export const viewport = {
+  themeColor: '#0b0906',
+};
+
 export const metadata = {
   metadataBase: new URL(SITE_URL),
+  appleWebApp: { capable: true, title: 'Vxnta', statusBarStyle: 'black-translucent' },
+  icons: { apple: '/apple-touch-icon.png' },
   title: 'Vxnta — Кино, цуврал, трейлер',
   description:
     'Vxnta: олон мянган кино, цувралын мэдээлэл, албан ёсны трейлер, үнэлгээ, өөрийн жагсаалт болон кино үзэж англи хэл сурах SceneChain.',
@@ -55,6 +62,7 @@ export default function RootLayout({ children }) {
         </ThemeProvider>
         <HelpButton />
         <MobileTabBar />
+        <WatchHistorySync />
       </body>
     </html>
   );
