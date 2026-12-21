@@ -3,7 +3,7 @@
 //   200 { ok, stats, recent, catalog } · 401/403 UNAUTHENTICATED/FORBIDDEN
 import { NextResponse } from 'next/server';
 import { requireRole, adminOverview } from '../../../../db/index.mjs';
-import { movies, kdramaMovies, westernMovies } from '../../../../lib/movies';
+import { movies, kdramaMovies, westernMovies, getMovieBySlug } from '../../../../lib/movies';
 
 export async function GET(request) {
   const token = request.cookies.get('mn_session')?.value;
@@ -14,7 +14,17 @@ export async function GET(request) {
   return NextResponse.json({
     ok: true,
     stats,
-    recent,
+    recent: {
+      ...recent,
+      topMovies: (recent.topMovies ?? []).map((row) => ({
+        ...row,
+        title: getMovieBySlug(row.slug)?.title ?? row.slug,
+      })),
+      reviews: (recent.reviews ?? []).map((row) => ({
+        ...row,
+        title: getMovieBySlug(row.slug)?.title ?? row.slug,
+      })),
+    },
     catalog: { movies: movies.length, kdramas: kdramaMovies.length, western: westernMovies.length },
   });
 }

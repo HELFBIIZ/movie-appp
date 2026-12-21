@@ -4,9 +4,17 @@ import { useState, useEffect } from 'react';
 
 const REVIEWS_KEY = 'vxnta-user-reviews';
 
+// Ratings are 1–5 stars (the reviews table allows 1–5). Older guest ratings on
+// this device were out of 10; show them on the 5-star scale.
+const toFiveStars = (rating) => (rating > 5 ? Math.ceil(rating / 2) : rating);
+
 function getReviews() {
   try {
-    return JSON.parse(localStorage.getItem(REVIEWS_KEY) || '{}');
+    const all = JSON.parse(localStorage.getItem(REVIEWS_KEY) || '{}');
+    for (const list of Object.values(all))
+      if (Array.isArray(list))
+        for (const review of list) review.rating = toFiveStars(review.rating);
+    return all;
   } catch {
     return {};
   }
@@ -19,7 +27,7 @@ function saveReviews(reviews) {
 function StarInput({ rating, onChange }) {
   return (
     <div className="flex gap-1" role="radiogroup" aria-label="Таны үнэлгээ">
-      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((star) => (
+      {[1, 2, 3, 4, 5].map((star) => (
         <button
           key={star}
           type="button"
@@ -27,7 +35,7 @@ function StarInput({ rating, onChange }) {
           aria-checked={star <= rating}
           aria-label={`${star} од`}
           onClick={() => onChange(star)}
-          className={`text-lg transition-transform hover:scale-125 ${
+          className={`text-2xl transition-transform hover:scale-125 ${
             star <= rating ? 'text-yellow-400' : 'text-slate-300 dark:text-slate-600'
           }`}
         >
@@ -138,7 +146,7 @@ export default function UserReviews({ movieSlug }) {
       ? (ratedReviews.reduce((a, b) => a + b.rating, 0) / ratedReviews.length).toFixed(1)
       : null;
 
-  const ratingDistribution = [10, 9, 8, 7, 6, 5, 4, 3, 2, 1].map((star) => ({
+  const ratingDistribution = [5, 4, 3, 2, 1].map((star) => ({
     star,
     count: ratedReviews.filter((r) => r.rating === star).length,
   }));
@@ -152,12 +160,13 @@ export default function UserReviews({ movieSlug }) {
         <h3 className="mb-2 text-lg font-semibold">Энэ киног үнэлэх</h3>
         <StarInput rating={userRating} onChange={handleRate} />
         <p className="mt-2 text-sm text-slate-500">
-          {userRating > 0 ? `Таны үнэлгээ: ${userRating}/10` : 'Од дээр дарж үнэлнэ үү'}
+          {userRating > 0 ? `Таны үнэлгээ: ${userRating}/5` : 'Од дээр дарж үнэлнэ үү'}
         </p>
 
         <textarea
           value={reviewText}
           onChange={(e) => setReviewText(e.target.value)}
+          aria-label="Сэтгэгдэл"
           placeholder="Сэтгэгдэл бичих (заавал биш)…"
           className="mt-3 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#d6b456] dark:border-slate-700 dark:bg-slate-950 dark:text-white"
           rows={3}
@@ -177,7 +186,7 @@ export default function UserReviews({ movieSlug }) {
         <div className="mb-6 flex items-center gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="text-center">
             <div className="text-4xl font-black text-yellow-400">{avgRating}</div>
-            <div className="text-sm text-slate-500">10-аас</div>
+            <div className="text-sm text-slate-500">5-аас</div>
           </div>
           <div className="flex-1">
             <p className="text-sm font-medium">{ratedReviews.length} үнэлгээ</p>
@@ -218,7 +227,7 @@ export default function UserReviews({ movieSlug }) {
                 <div className="flex items-center gap-2">
                   {rev.rating > 0 && (
                     <span className="rounded-full bg-yellow-100 px-2 py-0.5 text-sm font-semibold text-yellow-700 dark:bg-yellow-500/20 dark:text-yellow-300">
-                      {rev.rating}/10
+                      {rev.rating}/5
                     </span>
                   )}
                   <span className="text-xs text-slate-400">{rev.date}</span>

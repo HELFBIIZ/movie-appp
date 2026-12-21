@@ -48,8 +48,21 @@ export type CatalogQuery = {
 
 export const MAX_PAGE = 96;
 
+// Genre-based, not an official age rating (the catalog has none): family or
+// animated titles without a horror, crime, thriller or war genre.
+const FAMILY_GENRES = new Set(['family', 'animation', 'kids']);
+const NOT_FAMILY = new Set(['horror', 'crime', 'thriller', 'war', 'war & politics']);
+export function isFamilyFriendly(movie: Pick<Movie, 'genres'>) {
+  const genres = (movie.genres ?? []).map((genre) => genre.toLowerCase());
+  return (
+    genres.some((genre) => FAMILY_GENRES.has(genre)) &&
+    !genres.some((genre) => NOT_FAMILY.has(genre))
+  );
+}
+
 function inCategory(movie: Movie, category: string) {
   if (!category) return true;
+  if (category === 'family') return isFamilyFriendly(movie);
   if (['upcoming', 'recently-released', 'released'].includes(category))
     return getReleaseStatus(movie.releaseDate) === category;
   if (category === 'western-modern')

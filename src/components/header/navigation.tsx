@@ -23,6 +23,8 @@ export const genres = [
 export const collections = [
   { label: 'Шинээр гарах', href: '/movies?category=upcoming' },
   { label: 'Өндөр үнэлгээтэй', href: '/movies?category=top-rated' },
+  { label: 'Үзэгчдийн шилдэг', href: '/top' },
+  { label: 'Гэр бүлийн', href: '/movies?category=family' },
   { label: 'Солонгос цуврал', href: '/movies?category=kdrama' },
   { label: 'Өрнөдийн кино', href: '/movies?category=western' },
 ];

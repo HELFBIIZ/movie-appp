@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -15,6 +16,7 @@ export default function ProfilePage() {
   const [avatarUrl, setAvatarUrl] = useState('');
   const [error, setError] = useState(null);
   const [success, setSuccess] = useState(false);
+  const [stats, setStats] = useState(null);
 
   useEffect(() => {
     fetch('/api/profile')
@@ -25,6 +27,7 @@ export default function ProfilePage() {
           return;
         }
         setUser(d.me);
+        setStats(d.stats ?? null);
         setDisplayName(d.me.profile?.displayName || d.me.username);
         setBio(d.me.profile?.bio || '');
         setAvatarUrl(d.me.profile?.avatarUrl || '');
@@ -78,6 +81,41 @@ export default function ProfilePage() {
         <p className="text-sm uppercase tracking-[0.25em] text-[#c9a227]">Бүртгэл</p>
         <h1 className="mt-1 text-3xl font-bold md:text-4xl gradient-text">Профайл</h1>
         <p className="mt-2 text-sm text-slate-400">Бусдад харагдах нэр болон танилцуулгаа засна.</p>
+
+        {stats && (
+          <section aria-label="Миний идэвх" className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {[
+              [stats.watched, 'Үзсэн кино', '/'],
+              [stats.saved, 'Жагсаалтад', '/watchlist'],
+              [stats.reviews, 'Үнэлсэн', '/top'],
+              [stats.level, `Түвшин · ${stats.xp} XP`, null],
+              [stats.streak, 'Дараалсан өдөр', '/learning'],
+            ].map(([value, label, href]) => {
+              const body = (
+                <>
+                  <p className="text-2xl font-bold text-[#e7c779]">{value}</p>
+                  <p className="mt-1 text-xs text-slate-400">{label}</p>
+                </>
+              );
+              const box = 'block rounded-xl border border-slate-800 bg-slate-900 p-4';
+              return href ? (
+                <Link key={label} href={href} className={`${box} hover:border-[#c9a227]/50`}>
+                  {body}
+                </Link>
+              ) : (
+                <div key={label} className={box}>
+                  {body}
+                </div>
+              );
+            })}
+            <Link
+              href="/learning"
+              className="block rounded-xl border border-[#c9a227]/30 bg-[#c9a227]/10 p-4 text-sm text-[#e7c779] hover:border-[#c9a227]"
+            >
+              Миний англи хэл: сурсан үг, давтлага →
+            </Link>
+          </section>
+        )}
 
         {error && (
           <div className="mt-4 rounded-xl border border-red-700 bg-red-950/40 p-3 text-sm text-red-300">
@@ -182,7 +220,18 @@ export default function ProfilePage() {
           <h2 className="text-lg font-semibold">Бүртгэлийн мэдээлэл</h2>
           <div className="mt-3 space-y-2 text-sm text-slate-400">
             <p>
-              Эрх: <span className="text-white font-medium">{user?.roleCode}</span>
+              Эрх:{' '}
+              <span className="text-white font-medium">
+                {{
+                  ADMIN: 'Админ',
+                  SUPER_ADMIN: 'Ерөнхий админ',
+                  MODERATOR: 'Модератор',
+                  USER: 'Энгийн хэрэглэгч',
+                }[user?.roleCode] ?? user?.roleCode}
+              </span>
+            </p>
+            <p>
+              Имэйл: <span className="text-white">{user?.email}</span>
             </p>
           </div>
         </div>

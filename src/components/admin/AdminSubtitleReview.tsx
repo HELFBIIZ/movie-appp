@@ -12,6 +12,7 @@ type Row = {
   source: string;
   issues: Record<string, number>;
   note: string | null;
+  viewers: number;
 };
 type Data = { counts: Record<string, number>; total: number; items: Row[] };
 
@@ -125,6 +126,7 @@ export default function AdminSubtitleReview() {
                 <p className="text-xs text-slate-400">
                   {STATUS[row.status]} · {row.origin === 'human' ? 'хүний' : 'машин'} ·{' '}
                   {row.coverage === 'full' ? 'бүтэн' : 'хэсэгчлэн'} · {row.cues} мөр · {row.source}
+                  {row.viewers > 0 && ` · ${row.viewers} үзэгч`}
                 </p>
                 <p className="text-xs text-slate-500">
                   {Object.entries(row.issues)

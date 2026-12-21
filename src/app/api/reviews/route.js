@@ -17,7 +17,7 @@ export async function POST(request) {
 
   const body = await parseJsonBody(request);
   const slug = reqStr(body?.slug, { min: 1, max: 200 });
-  const rating = intBetween(body?.rating, { min: 1, max: 10 });
+  const rating = intBetween(body?.rating, { min: 1, max: 5 }); // the table allows 1–5
   const text = optStr(body?.text?.trim?.(), { max: 1000 });
   const check = all(slug, rating, text);
   if (check.error) return badInput('Invalid review', check.error.field);

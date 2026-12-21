@@ -7,6 +7,8 @@ import { LearningAccount } from '@/components/learning/LearningAccount';
 import LevelCheck from '@/components/learning/LevelCheck';
 import { ClerkAvailabilityProvider } from '@/components/ClerkAvailability';
 import EntrySplash from '@/components/EntrySplash';
+import StudyReminder from '@/components/learning/StudyReminder';
+import ServiceWorkerRegister from '@/components/ServiceWorkerRegister';
 import MobileTabBar from '@/components/MobileTabBar';
 import WatchHistorySync from '@/components/watch/WatchHistorySync';
 import { SITE_URL } from '@/lib/site';
@@ -63,6 +65,8 @@ export default function RootLayout({ children }) {
         <HelpButton />
         <MobileTabBar />
         <WatchHistorySync />
+        <StudyReminder />
+        <ServiceWorkerRegister />
       </body>
     </html>
   );
