@@ -18,5 +18,11 @@ export default defineConfig([
       'react-hooks/exhaustive-deps': 'error',
     },
   },
+  {
+    // Share cards are drawn to a PNG, where next/image can't be used. The rule
+    // only recognises these files by POSIX paths, so say it here for Windows too.
+    files: ['**/opengraph-image.tsx'],
+    rules: { '@next/next/no-img-element': 'off' },
+  },
   globalIgnores(['.next/**', 'node_modules/**', '.refactor-evidence/**', 'test-results/**']),
 ]);

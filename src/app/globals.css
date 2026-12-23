@@ -577,6 +577,8 @@ html {
 .vx-entry-out {
   opacity: 0;
   visibility: hidden;
+  /* Never block clicks while fading out. */
+  pointer-events: none;
 }
 .vx-entry-logo {
   font-size: clamp(2.25rem, 7vw, 4rem);

@@ -136,6 +136,7 @@ export default function ReferralGiftPanel({ xp }: { xp: number }) {
               value={claimCode}
               onChange={(event) => setClaimCode(event.target.value.toUpperCase())}
               maxLength={16}
+              aria-label="Урилгын код"
               placeholder="VX-XXXXXXXX"
               className="min-w-0 flex-1 rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
             />
@@ -156,6 +157,7 @@ export default function ReferralGiftPanel({ xp }: { xp: number }) {
               value={recipient}
               onChange={(event) => setRecipient(event.target.value)}
               maxLength={100}
+              aria-label="Бэлэг хүлээн авагч"
               placeholder="Хүлээн авагчийн хэрэглэгчийн нэр эсвэл имэйл"
               className="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white outline-none focus:border-amber-400"
             />

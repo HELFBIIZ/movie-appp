@@ -122,3 +122,11 @@ test('separates films from series and finds titles by cast or director', () => {
   assert.equal(queryCatalog(withCast, { q: 'michael mann' }).items[0].slug, 'heat');
   assert.equal(parseCatalogParams(new URLSearchParams('kind=evil')).kind, undefined);
 });
+
+test('family filter keeps family or animated titles without dark genres', async () => {
+  const { isFamilyFriendly } = await import('../src/lib/catalog/query.ts');
+  assert.equal(isFamilyFriendly({ genres: ['Animation', 'Comedy'] }), true);
+  assert.equal(isFamilyFriendly({ genres: ['Family', 'Adventure'] }), true);
+  assert.equal(isFamilyFriendly({ genres: ['Animation', 'Horror'] }), false);
+  assert.equal(isFamilyFriendly({ genres: ['Drama'] }), false);
+});

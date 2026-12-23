@@ -77,9 +77,17 @@ const nextConfig = {
         source: '/:path*',
         headers: securityHeaders,
       },
+      {
+        // Browsers must always check for a newer service worker.
+        source: '/sw.js',
+        headers: [{ key: 'Cache-Control', value: 'no-cache' }],
+      },
     ];
   },
   images: {
+    // Posters rarely change: keep optimized copies for a month instead of
+    // re-encoding them on the server after the default 4 hours.
+    minimumCacheTTL: 2678400,
     remotePatterns: [
       {
         protocol: 'https',

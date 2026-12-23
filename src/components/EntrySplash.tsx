@@ -10,13 +10,10 @@ export default function EntrySplash() {
   const [state, setState] = useState<'shown' | 'leaving' | 'gone'>('shown');
 
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem('vx-entered') === '1';
-      sessionStorage.setItem('vx-entered', '1');
-    } catch {}
-    const leave = setTimeout(() => setState('leaving'), seen ? 0 : 600);
-    const gone = setTimeout(() => setState('gone'), seen ? 300 : 1200);
+    // The page is usable once React has hydrated: fade out at once (holding it
+    // longer only swallowed the visitor's first clicks).
+    const leave = setTimeout(() => setState('leaving'), 0);
+    const gone = setTimeout(() => setState('gone'), 400);
     return () => {
       clearTimeout(leave);
       clearTimeout(gone);

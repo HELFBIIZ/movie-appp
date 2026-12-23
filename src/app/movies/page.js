@@ -9,6 +9,7 @@ const facets = catalogFacets(movies);
 export async function generateMetadata({ searchParams }) {
   const params = new URLSearchParams(await searchParams);
   const parts = [
+    params.get('category') === 'family' && 'Гэр бүлийн',
     params.get('genre') && genreLabel(params.get('genre')),
     params.get('language') && languageLabel(params.get('language')),
     params.get('year') && `${params.get('year')} оны`,

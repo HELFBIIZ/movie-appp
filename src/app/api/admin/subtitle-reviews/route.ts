@@ -1,6 +1,12 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { z } from 'zod';
-import { requireUser, rateLimit, listSubtitleReviews, setSubtitleReview } from '@/db/index.mjs';
+import {
+  requireUser,
+  rateLimit,
+  listSubtitleReviews,
+  setSubtitleReview,
+  viewerCountsBySlug,
+} from '@/db/index.mjs';
 import { getMovieBySlug } from '@/lib/movies';
 import { subtitleAuditEntries, subtitleStatus } from '@/lib/catalog/subtitle-review';
 
@@ -20,6 +26,7 @@ const listQuery = z.object({
   status: z.enum(['ALL', 'VERIFIED', 'NEEDS_REVIEW', 'DRAFT_TRANSLATION']).default('ALL'),
   q: z.string().max(80).default(''),
   offset: z.coerce.number().int().min(0).default(0),
+  sort: z.enum(['views', 'title']).default('views'),
 });
 
 /** Bundled subtitles with their audit and review status, for the admin panel. */
@@ -32,6 +39,7 @@ export async function GET(request: NextRequest) {
   const reviews = new Map(
     ((await listSubtitleReviews()) as Review[]).map((review) => [review.slug, review]),
   );
+  const viewers = (await viewerCountsBySlug().catch(() => new Map())) as Map<string, number>;
   const term = query.data.q.trim().toLowerCase();
   const rows = subtitleAuditEntries().map(([slug, audit]) => {
     const review = reviews.get(slug) ?? null;
@@ -46,17 +54,25 @@ export async function GET(request: NextRequest) {
       issues: audit.issues,
       note: review?.note ?? null,
       reviewedAt: review?.updatedAt ?? null,
+      viewers: viewers.get(slug) ?? 0,
     };
   });
   const counts = rows.reduce<Record<string, number>>((all, row) => {
     all[row.status] = (all[row.status] ?? 0) + 1;
     return all;
   }, {});
-  const filtered = rows.filter(
-    (row) =>
-      (query.data.status === 'ALL' || row.status === query.data.status) &&
-      (!term || row.title.toLowerCase().includes(term) || row.slug.includes(term)),
-  );
+  // Most-watched first, so reviewers check the subtitles people actually see.
+  const filtered = rows
+    .filter(
+      (row) =>
+        (query.data.status === 'ALL' || row.status === query.data.status) &&
+        (!term || row.title.toLowerCase().includes(term) || row.slug.includes(term)),
+    )
+    .sort((a, b) =>
+      query.data.sort === 'views'
+        ? b.viewers - a.viewers || a.title.localeCompare(b.title)
+        : a.title.localeCompare(b.title),
+    );
   return NextResponse.json(
     {
       counts,

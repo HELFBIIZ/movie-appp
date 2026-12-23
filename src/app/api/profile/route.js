@@ -1,5 +1,10 @@
 import { NextResponse } from 'next/server';
-import { getUserBySessionToken, getProfile, updateProfile } from '../../../db/index.mjs';
+import {
+  getUserBySessionToken,
+  getProfile,
+  updateProfile,
+  userActivityStats,
+} from '../../../db/index.mjs';
 
 const COOKIE_NAME = 'mn_session';
 
@@ -12,8 +17,12 @@ async function getUser(request) {
 export async function GET(request) {
   const user = await getUser(request);
   if (!user) return NextResponse.json({ error: { code: 'UNAUTHENTICATED' } }, { status: 401 });
-  const profile = await getProfile(user.id);
+  const [profile, stats] = await Promise.all([
+    getProfile(user.id),
+    userActivityStats(user.id).catch(() => null),
+  ]);
   return NextResponse.json({
+    stats,
     me: {
       id: user.id,
       email: user.email,

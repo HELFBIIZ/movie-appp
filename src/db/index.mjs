@@ -726,6 +726,63 @@ export async function getReviewsBySlug(slug) {
     [slug],
   );
 }
+/**
+ * Titles Vxnta viewers rated highest (average of 1–5 stars, at least
+ * `minVotes` ratings so one vote can't top the list).
+ * @param {number} limit
+ * @param {number} minVotes
+ * @returns {Promise<{slug: string, average: number, votes: number}[]>}
+ */
+export async function topRatedByViewers(limit = 50, minVotes = 2) {
+  const rows = await qAll(
+    `SELECT slug, AVG(rating) AS average, COUNT(*) AS votes FROM reviews
+     GROUP BY slug HAVING COUNT(*) >= ?
+     ORDER BY average DESC, votes DESC LIMIT ?`,
+    [minVotes, limit],
+  );
+  return rows.map((row) => ({
+    slug: String(row.slug),
+    average: Math.round(Number(row.average) * 10) / 10,
+    votes: Number(row.votes),
+  }));
+}
+/**
+ * Read-only activity counts for the viewer's own profile page.
+ * @param {string} userId
+ */
+export async function userActivityStats(userId) {
+  const count = async (sql) => Number((await qOne(sql, [userId]))?.c ?? 0);
+  const [watched, saved, reviews, xp] = await Promise.all([
+    count(`SELECT COUNT(*) AS c FROM (
+       SELECT slug FROM watch_history WHERE user_id = ?1
+       UNION SELECT slug FROM watch_positions WHERE user_id = ?1)`),
+    count(`SELECT COUNT(*) AS c FROM favorites WHERE user_id = ?`),
+    count(`SELECT COUNT(*) AS c FROM reviews WHERE user_id = ?`),
+    qOne(`SELECT xp, level, streak_days AS streak FROM xp_accounts WHERE user_id = ?`, [userId]),
+  ]);
+  return {
+    watched,
+    saved,
+    reviews,
+    xp: Number(xp?.xp ?? 0),
+    level: Number(xp?.level ?? 1),
+    streak: Number(xp?.streak ?? 0),
+  };
+}
+/**
+ * How many viewers opened each title (watch history and cross-device
+ * positions), for ordering admin work by what people actually watch.
+ * @returns {Promise<Map<string, number>>}
+ */
+export async function viewerCountsBySlug() {
+  const rows = await qAll(
+    `SELECT slug, COUNT(DISTINCT user_id) AS viewers FROM (
+       SELECT slug, user_id FROM watch_history
+       UNION ALL SELECT slug, user_id FROM watch_positions)
+     GROUP BY slug`,
+  );
+  return new Map(rows.map((row) => [String(row.slug), Number(row.viewers)]));
+}
 async function getRewardByCode(code) {
   return qOne(
     `SELECT id, code, type, name, description, xp_price AS xpPrice, days, is_active AS isActive
@@ -953,8 +1010,13 @@ export async function adminOverview() {
          FROM reviews r JOIN users u ON u.id = r.user_id ORDER BY r.updated_at DESC LIMIT 5`,
       ),
       topMovies: await all(
-        `SELECT slug, COUNT(*) AS views FROM watch_history
-         GROUP BY slug ORDER BY views DESC LIMIT 5`,
+        `SELECT slug, COUNT(*) AS views, COUNT(DISTINCT user_id) AS viewers FROM watch_history
+         GROUP BY slug ORDER BY viewers DESC, views DESC LIMIT 10`,
+      ),
+      signupsByDay: await all(
+        `SELECT date(created_at) AS day, COUNT(*) AS c FROM users
+         WHERE deleted_at IS NULL AND datetime(created_at) >= datetime('now', '-14 days')
+         GROUP BY day ORDER BY day`,
       ),
     },
   };

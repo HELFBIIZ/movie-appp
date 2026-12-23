@@ -15,6 +15,7 @@ import { CATALOG_PAGE_SIZE, URL_KEYS } from './params';
 const CATEGORY_TITLES = {
   popular: 'Эрэлттэй кинонууд',
   'top-rated': 'Өндөр үнэлгээтэй',
+  family: 'Гэр бүлийн кинонууд (төрлөөр)',
   upcoming: 'Удахгүй гарах',
   released: 'Гарсан кинонууд',
   'recently-released': 'Шинээр гарсан',
