@@ -46,7 +46,6 @@ export default async function MovieShareImage({ params }: { params: Promise<{ sl
       }}
     >
       {poster && (
-        // eslint-disable-next-line @next/next/no-img-element -- Rendered to PNG, not a page.
         <img
           src={poster}
           alt=""
