@@ -2,8 +2,7 @@
 
 import { useEffect, useState, useCallback } from 'react';
 import { fetchSession } from '@/lib/session-client';
-
-const WATCHLIST_KEY = 'moviez-watchlist';
+import { readLocalWatchlist, setAccountWatchlist, writeLocalWatchlist } from '@/lib/watchlist';
 
 export default function WatchlistButton({ movie }) {
   const [isSaved, setIsSaved] = useState(false);
@@ -11,47 +10,42 @@ export default function WatchlistButton({ movie }) {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
-    fetchSession()
-      .then((session) => session.data || {})
-      .then((d) => {
-        if (d.me) {
-          setIsLoggedIn(true);
-          fetch('/api/favorites')
-            .then((r) => r.json())
-            .then((data) => {
-              const favs = data.favorites || [];
-              setIsSaved(favs.some((f) => f.movieId === movie.slug || f.movieId === movie.id));
-            })
-            .catch(() => {});
-        } else {
-          const stored = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
-          setIsSaved(stored.includes(movie.slug));
-        }
-      })
-      .catch(() => {
-        const stored = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
-        setIsSaved(stored.includes(movie.slug));
-      });
+    const load = () =>
+      fetchSession()
+        .then((session) => session.data || {})
+        .then((d) => {
+          if (d.me) {
+            setIsLoggedIn(true);
+            fetch('/api/favorites')
+              .then((r) => r.json())
+              .then((data) => {
+                const favs = data.favorites || [];
+                setIsSaved(favs.some((f) => f.movieId === movie.slug || f.movieId === movie.id));
+              })
+              .catch(() => {});
+          } else {
+            setIsSaved(readLocalWatchlist().includes(movie.slug));
+          }
+        })
+        .catch(() => setIsSaved(readLocalWatchlist().includes(movie.slug)));
+    load();
+    // The guest list moves into the account after sign-in; show the result.
+    window.addEventListener('vxnta:watchlist-change', load);
+    return () => window.removeEventListener('vxnta:watchlist-change', load);
   }, [movie.slug, movie.id]);
 
   const toggleWatchlist = useCallback(async () => {
     setIsAnimating(true);
     if (isLoggedIn) {
-      try {
-        const res = await fetch('/api/favorites', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ slug: movie.slug }),
-        });
-        const data = await res.json();
-        setIsSaved(data.favorited);
-      } catch {}
+      const saved = await setAccountWatchlist(movie.slug, !isSaved);
+      if (saved !== null) setIsSaved(saved);
     } else {
-      const stored = JSON.parse(localStorage.getItem(WATCHLIST_KEY) || '[]');
-      const next = stored.includes(movie.slug)
-        ? stored.filter((slug) => slug !== movie.slug)
-        : [...stored, movie.slug];
-      localStorage.setItem(WATCHLIST_KEY, JSON.stringify(next));
+      const stored = readLocalWatchlist();
+      writeLocalWatchlist(
+        stored.includes(movie.slug)
+          ? stored.filter((slug) => slug !== movie.slug)
+          : [...stored, movie.slug],
+      );
       setIsSaved(!isSaved);
     }
     setTimeout(() => setIsAnimating(false), 600);

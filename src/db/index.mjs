@@ -1747,6 +1747,40 @@ export async function toggleFavorite(userId, movieSlug) {
   return { favorited: true };
 }
 
+/**
+ * Idempotent save/unsave (unlike toggleFavorite, repeating it cannot flip the
+ * result, so a stale tab or a second device can't re-add a removed title).
+ * @param {string} userId
+ * @param {string} movieSlug
+ * @param {boolean} saved
+ */
+export async function setFavorite(userId, movieSlug, saved) {
+  if (!saved) {
+    await qRun(`DELETE FROM favorites WHERE user_id = ? AND movie_id = ?`, [userId, movieSlug]);
+    return { favorited: false };
+  }
+  await qRun(`INSERT OR IGNORE INTO movies (id, slug, title) VALUES (?, ?, ?)`, [
+    movieSlug,
+    movieSlug,
+    movieSlug,
+  ]);
+  await qRun(
+    `INSERT OR IGNORE INTO favorites (id, user_id, movie_id, created_at) VALUES (?, ?, ?, datetime('now'))`,
+    [crypto.randomUUID(), userId, movieSlug],
+  );
+  return { favorited: true };
+}
+
+/**
+ * Adds a device's guest list to the account; titles already saved are kept as they are.
+ * @param {string} userId
+ * @param {string[]} slugs
+ */
+export async function addFavorites(userId, slugs) {
+  for (const slug of slugs) await setFavorite(userId, slug, true);
+  return listFavorites(userId);
+}
+
 // ────────────────────────────────────────────────────────────────────────
 // PROFILE — display name, bio, avatar.
 // ────────────────────────────────────────────────────────────────────────

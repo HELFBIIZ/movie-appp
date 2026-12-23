@@ -202,9 +202,17 @@ export function catalogFacets(all: Movie[]) {
 
 /** Browser helper: cards for specific slugs, in the given order. */
 export async function fetchCards(slugs: string[]): Promise<MovieCard[]> {
-  const wanted = slugs.filter((slug) => /^[a-z0-9-]{1,120}$/.test(slug)).slice(0, MAX_PAGE);
-  if (!wanted.length) return [];
-  const response = await fetch(catalogUrl({ slugs: wanted.join(',') }, 0, MAX_PAGE));
-  if (!response.ok) throw new Error(String(response.status));
-  return ((await response.json()) as { items: MovieCard[] }).items;
+  const wanted = [...new Set(slugs.filter((slug) => /^[a-z0-9-]{1,120}$/.test(slug)))];
+  // Long lists (e.g. a big watchlist) are fetched in page-sized batches.
+  const batches = Array.from({ length: Math.ceil(wanted.length / MAX_PAGE) }, (_, index) =>
+    wanted.slice(index * MAX_PAGE, (index + 1) * MAX_PAGE),
+  );
+  const pages = await Promise.all(
+    batches.map(async (batch) => {
+      const response = await fetch(catalogUrl({ slugs: batch.join(',') }, 0, MAX_PAGE));
+      if (!response.ok) throw new Error(String(response.status));
+      return ((await response.json()) as { items: MovieCard[] }).items;
+    }),
+  );
+  return pages.flat();
 }
